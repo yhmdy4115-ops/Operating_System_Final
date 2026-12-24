@@ -43,8 +43,9 @@
     </div>
     <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
 <a class="nav-link active" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
-<a class="nav-link" href="banker.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
-<a class="nav-link" href="page-replacement.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرات 8–9 · الذاكرة</span><span class="tag">9 درجات</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 · الذاكرة</span><span class="tag">8 أسئلة</span></a>
+<a class="nav-link" href="lecture-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 9 · Page Replacement</span><span class="tag">9 درجات</span></a>
 </div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
 <a href="#i-exam">خريطة الامتحان</a>
@@ -53,7 +54,7 @@
 <a href="#i-how">إزاي تستخدم الموقع</a>
 <a href="#i-note">قبل ما تعتمد على أي حاجة هنا</a>
 </nav></div>
-<div class="nav-group"><p class="gl">المحاضرات · لسه</p>
+<div class="nav-group"><p class="gl">محاضرات لسه</p>
 <span class="nav-link dim"><span class="n">1</span><span class="nm" style="padding-inline-start:2px">مقدمة في الـ OS</span><span class="tag soon">قريبًا</span></span>
 <span class="nav-link dim"><span class="n">2</span><span class="nm" style="padding-inline-start:2px">أنواع الأنظمة و Dual-mode</span><span class="tag soon">قريبًا</span></span>
 <span class="nav-link dim"><span class="n">3</span><span class="nm" style="padding-inline-start:2px">خدمات النظام و System Calls</span><span class="tag soon">قريبًا</span></span>
@@ -65,6 +66,10 @@
   <div class="scrim" id="scrim"></div>
 
   <main class="content">
+<div class="mbar">
+  <a href="https://drive.google.com/drive/folders/1Wr3NPSOmygunAQ0V625OJfN7vl9sy0eE" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.5h8.5A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span><b>درايف المادة</b><span class="who">سلايدات وملفات د. وائل</span></span></a>
+  <a href="https://drive.google.com/drive/folders/1I2zNRMewhOB1jNP7eYWkj_Fp38wTBtb9" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2.5h8.5A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></span><span><b>درايف ياسمين</b><span class="who">ملخصات إضافية</span></span></a>
+</div>
 <div class="hero" id="top">
   <span class="eyebrow">OPERATING SYSTEMS · FINAL</span>
   <h1>مراجعة الـ OS للفاينل</h1>
@@ -89,23 +94,30 @@
 <p>يعني إيه ده عملياً؟ <b>30% من الدرجة</b> في سؤالين أنت عارف شكلهم قبل ما تدخل، ومش محتاجين حفظ · محتاجين إنك تعمل جدول صح. لو اتدربت على الجدولين بإيدك 3 أو 4 مرات، الـ 15 درجة دول بيبقوا أسهل حاجة في الورقة.</p>
 </section>
 <section class="sec" id="i-start"><div class="sec-head"><span class="sec-num">02</span><h2>ابدأ من هنا</h2><button class="mark" data-mark="index#i-start" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="cards">
-<a class="card" href="banker.html">
+<a class="card" href="lecture-7.html">
   <div class="c-top"><span class="c-badge">6 MARKS</span></div>
   <h3>محاضرة 7 · Deadlocks و Banker</h3>
   <p>خريطة المحاضرة كاملة، شرح الشروط الأربعة والرسم البياني، الـ Banker بـ 3 أمثلة محلولة (فيهم واحد بـ 4 أنواع موارد)، حالة طلب بيتوافق عليه وحالة بيترفض، وملخص للمراجعة.</p>
   <div class="c-foot"><span>12 قسم · خريطة تفاعلية · تجربة عملية · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
 </a>
-<a class="card" href="page-replacement.html">
+<a class="card" href="lecture-8.html">
+  <div class="c-top"><span class="c-badge">MCQ</span></div>
+  <h3>محاضرة 8 · إدارة الذاكرة</h3>
+  <p>العنوان المنطقي والفيزيائي، الـ MMU والحماية، التخصيص المتصل و first/best/worst fit، الـ fragmentation بنوعيها، الـ paging والترجمة لـ p و d، الـ segmentation، وبتات العنوان · كله بأرقام السلايد محلولة.</p>
+  <div class="c-foot"><span>14 قسم · خريطة تفاعلية · تجربة عملية · 14 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" href="lecture-9.html">
   <div class="c-top"><span class="c-badge">9 MARKS</span></div>
-  <h3>محاضرات 8–9 · الذاكرة</h3>
-  <p>من العنوان المنطقي للـ page fault: خريطة المحاضرتين، FIFO و Optimal و LRU على نفس الـ reference string بتاع الدكتور بجداول 22 خطوة، Belady's anomaly، سؤال الشيت من 1 لـ 7 فريمات، وملخص.</p>
-  <div class="c-foot"><span>12 قسم · خريطة تفاعلية · تجربة عملية · 20 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+  <h3>محاضرة 9 · Page Replacement</h3>
+  <p>الذاكرة الافتراضية والـ page fault، وقواعد العد، وخوارزميات FIFO و Optimal و LRU على نفس الـ reference string بتاع الدكتور بجداول 22 خطوة، Belady's anomaly، وسؤال الشيت من 1 لـ 7 فريمات.</p>
+  <div class="c-foot"><span>11 قسم · خريطة تفاعلية · تجربة عملية · 6 MCQ</span><span class="arrow"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
 </a>
 </div></section>
 <section class="sec" id="i-plan"><div class="sec-head"><span class="sec-num">03</span><h2>المنهج · إيه اللي في الفاينل</h2><button class="mark" data-mark="index#i-plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
-<p>فولدر السلايدز فيه المحاضرات 1، 2، 3، 4، 5، 7، و 8–9 (مفيش محاضرة 6). الصفحتين اللي فاتحين دلوقتي هما اللي عليهم الـ 15 درجة مقالي؛ باقي المحاضرات جاية.</p>
+<p>فولدر السلايدز فيه المحاضرات 1، 2، 3، 4، 5، 7، 8، و 9 (مفيش محاضرة 6). الصفحات اللي فاتحة دلوقتي هي 7 و8 و9، وعليهم الـ 15 درجة مقالي؛ باقي المحاضرات جاية.</p>
 <div class="lec on"><span class="n">7</span><span class="t"><b>Deadlocks + Banker's Algorithm</b><span>الشروط الأربعة، الرسم البياني، Prevention، Banker كامل، Detection و Recovery · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
-<div class="lec on"><span class="n">8–9</span><span class="t"><b>Memory + Page Replacement</b><span>عنوان منطقي وفيزيائي، Paging و Segmentation، Virtual Memory، FIFO / Optimal / LRU · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">8</span><span class="t"><b>Memory Management</b><span>عنوان منطقي وفيزيائي، MMU، first/best/worst fit، fragmentation، Paging، Segmentation، بتات العنوان · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
+<div class="lec on"><span class="n">9</span><span class="t"><b>Virtual Memory + Page Replacement</b><span>Page fault، FIFO / Optimal / LRU، Belady's anomaly، سؤال الشيت · خريطة + ملخص + MCQ</span></span><span class="st">متاح</span></div>
 <div class="lec"><span class="n">1</span><span class="t"><b>مقدمة في الـ OS</b><span>مكونات الحاسب، أنواع الأنظمة، طبقات السوفت وير، المقاطعات، هرمية التخزين</span></span><span class="st">لسه</span></div>
 <div class="lec"><span class="n">2</span><span class="t"><b>أنواع الأنظمة</b><span>Uni/Multi-programming، Multitasking، Dual-mode، الحماية والأمان، Virtualization، Cloud</span></span><span class="st">لسه</span></div>
 <div class="lec"><span class="n">3</span><span class="t"><b>خدمات النظام</b><span>System Calls وأنواعها، Policy vs Mechanism، هياكل الـ OS</span></span><span class="st">لسه</span></div>
@@ -128,7 +140,7 @@
 <p>ولو لقيت أي حاجة مش واضحة أو مش مظبوطة، قول عليها · تتصلح في دقايق.</p>
 </section>
 <div class="foot">
-<p><b>المصدر:</b> سلايدز د. وائل (محاضرات 1، 2، 3، 4، 5، 7، 8–9)، ملفات الـ Summary and MCQs، وملف Review of essay questions and multiple-choice questions for the final exam.</p>
+<p><b>المصدر:</b> سلايدز د. وائل (محاضرات 1، 2، 3، 4، 5، 7، 8، 9)، ملفات الـ Summary and MCQs، وملف Review of essay questions and multiple-choice questions for the final exam.</p>
 <div class="row"><span>الموقع شغال من غير إنترنت</span><span>·</span><span>الخطوط محفوظة جوه الفولدر</span><span>·</span><span>تقدمك محفوظ في المتصفح بس</span></div>
 </div>
   </main>
