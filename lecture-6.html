@@ -7,7 +7,7 @@
 <title>مراجعة الميدتيرم · 100 سؤال بإجاباتهم | مراجعة OS</title>
 <meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالمصري، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
 <link rel="stylesheet" href="assets/style.css">
-<script>try{if(JSON.parse(localStorage.getItem('osfinal.v1.en'))){document.documentElement.className+=' pre-en';}}catch(e){}</script>
+<script>try{var d=document.documentElement;if(JSON.parse(localStorage.getItem('osfinal.v1.en'))){d.className+=' pre-en';}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}}catch(e){}</script>
 </head>
 <body data-page="lecture-6">
 <div class="bg-fx" aria-hidden="true"></div>
@@ -20,7 +20,8 @@
   </a>
   <span class="spacer"></span>
   <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-  <button class="icon-btn" id="enBtn" aria-label="إخفاء الشرح العربي" aria-pressed="false" style="font-family:var(--f-la);font-size:12px;font-weight:700">EN</button>
+  <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والغامق" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic-moon" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="ic-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg></button>
+  <button class="icon-btn" id="enBtn" aria-label="تبديل لغة الصفحة" aria-pressed="false" style="font-family:var(--f-la);font-size:12px;font-weight:700">EN</button>
   <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
 </header>
 
@@ -52,8 +53,7 @@
 <a class="nav-link" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 5 · CPU Scheduling</span><span class="tag">20 MCQ</span></a>
 <a class="nav-link active" href="lecture-6.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الميدتيرم</span><span class="tag">100 MCQ</span></a>
 <a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
-<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 · الذاكرة</span><span class="tag">8 أسئلة</span></a>
-<a class="nav-link" href="lecture-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 9 · Page Replacement</span><span class="tag">9 درجات</span></a>
+<a class="nav-link" href="lecture-8-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 و9 · الذاكرة</span><span class="tag">20 سؤال</span></a>
 <a class="nav-link" href="lecture-10.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">مراجعة الفاينل</span><span class="tag">15 درجة</span></a>
 </div>
 <div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
@@ -511,7 +511,7 @@
   <li><b>محاضرة 5 مختلفة</b>: دي حساب، فحلها على ورقة بجدول Gantt. لو الأرقام طلعت زي الإجابة، خلاص.</li>
   <li><b>آخر لفة</b>: راجع «الأخطاء الشائعة» في كل صفحة محاضرة، واقرأ سؤال واحد من كل موضوع بسرعة للتأكيد.</li>
 </ol>
-<div class="media"><div class="media-item"><span class="mi-ic">✎</span><span class="mi-body"><b>Revision MCQs for Midterm</b><span>PDF · 735 KB · 100 سؤال بإجاباتهم</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es/view" target="_blank" rel="noopener">فتح</a></span></div></div><div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>الميدتيرم في الملف ده <b>100 سؤال</b> على 5 محاضرات: 20 لكل واحدة. لو حلّيتهم كلهم مرة واحدة قبل الامتحان وعرفت ليه كل إجابة صح، مش هتلاقي سؤال في الورقة مش شبههم.</p></div></section>
+<div class="media-wrap"><div class="mat-h doc"><span class="mat-ic">◆</span>مواد الدكتور<span class="mat-note">الفيديو والملخصات والأسئلة زي ما هو عملها</span></div><div class="media"><div class="media-item"><span class="mi-ic">✎</span><span class="mi-body"><span class="mat-badge">أسئلة الدكتور</span><b>أسئلة الميدتيرم</b><span>PDF · 735 KB · 100 سؤال بإجاباتهم</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es/view" target="_blank" rel="noopener">فتح</a></span></div></div></div><div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>الميدتيرم في الملف ده <b>100 سؤال</b> على 5 محاضرات: 20 لكل واحدة. لو حلّيتهم كلهم مرة واحدة قبل الامتحان وعرفت ليه كل إجابة صح، مش هتلاقي سؤال في الورقة مش شبههم.</p></div></section>
   </main>
 </div>
 
