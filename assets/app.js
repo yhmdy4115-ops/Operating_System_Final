@@ -201,51 +201,49 @@
   /* ---------------- lecture video player ---------------- */
   $$('.vplayer').forEach(function (vp) {
     var full = vp.querySelector('.vp-full');
-    var nextBtn = vp.querySelector('.vp-next');
-    var partsBtn = vp.querySelector('.vp-parts');
     var frame = vp.querySelector('.vp-frame');
-    var ifr = frame && frame.querySelector('iframe');
-    var list = vp.querySelector('.vp-parts-list');
+    var video = vp.querySelector('video');
+    var embed = vp.querySelector('.vp-embed');
+    var ifr = embed && embed.querySelector('iframe');
     var hint = vp.querySelector('.vp-hint');
-    var now = vp.querySelector('.vp-now');
     var parts = [];
     try { parts = JSON.parse(vp.getAttribute('data-parts') || '[]'); } catch (e) { parts = []; }
     var cur = -1;
 
-    function label(i) {
-      if (now && parts.length) {
-        now.hidden = false;
-        now.textContent = 'الجزء ' + parts[i].n + ' من ' + parts.length;
-      }
-      if (nextBtn) nextBtn.hidden = !(i < parts.length - 1);
-      $$('.vrow', vp).forEach(function (r) {
-        r.classList.toggle('playing', +r.getAttribute('data-i') === i);
-      });
-    }
-
-    function show(i) {
-      if (!parts.length || !ifr) return;
-      cur = Math.max(0, Math.min(i, parts.length - 1));
-      frame.hidden = false;
-      ifr.setAttribute('src', 'https://drive.google.com/file/d/' + parts[cur].id + '/preview');
+    function fallback(i) {
+      if (!ifr || !embed) return;
+      embed.hidden = false;
+      if (video) video.hidden = true;
+      ifr.setAttribute('src', 'https://drive.google.com/file/d/' + parts[i].id + '/preview');
       if (hint) hint.hidden = false;
-      label(cur);
     }
 
+    function play(i) {
+      if (!parts.length || !video || i >= parts.length) return;
+      cur = i;
+      frame.hidden = false;
+      if (embed) embed.hidden = true;
+      video.hidden = false;
+      if (hint) hint.hidden = true;
+      video.src = 'https://drive.usercontent.google.com/download?id=' + parts[cur].id + '&export=download&confirm=t';
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+
+    if (video) {
+      video.addEventListener('ended', function () { play(cur + 1); });
+      video.addEventListener('error', function () { if (cur >= 0) fallback(cur); });
+    }
     if (full) full.addEventListener('click', function () {
       full.setAttribute('aria-pressed', 'true');
-      show(cur >= 0 ? cur : 0);
-    });
-    if (nextBtn) nextBtn.addEventListener('click', function () {
-      if (cur < parts.length - 1) show(cur + 1);
-    });
-    $$('.vp-play', vp).forEach(function (b) {
-      b.addEventListener('click', function () { show(+b.getAttribute('data-i')); });
-    });
-    if (partsBtn && list) partsBtn.addEventListener('click', function () {
-      var open = list.hidden;
-      list.hidden = !open;
-      partsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!parts.length && video && !video.getAttribute('src')) {
+        frame.hidden = false;
+        video.load();
+        var pr2 = video.play();
+        if (pr2 && pr2.catch) pr2.catch(function () {});
+        return;
+      }
+      play(0);
     });
   });
 
