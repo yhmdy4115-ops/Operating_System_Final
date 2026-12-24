@@ -264,7 +264,10 @@
 
   /* ---------------- english mode ---------------- */
   var enBtn = $('#enBtn');
-  var DICT = {
+  var I18N = window.OS_I18N || {};
+  var EN_SKIP = { SCRIPT: 1, STYLE: 1, SVG: 1, NOSCRIPT: 1 };
+
+  var COMMON = {
     'الصفحات': 'Pages',
     'المحاضرات': 'Lectures',
     'في الصفحة دي': 'On this page',
@@ -273,60 +276,91 @@
     'افتح الكل': 'Expand all',
     'اقفل الكل': 'Collapse all',
     'اضغط على أي عقدة تفتحها': 'Tap any node to open it',
-    'كل جزء بيتنزّل لوحده، تشوفه على الموبايل في أي وقت من غير إنترنت.': 'Each clip downloads on its own and plays offline.',
     'تم': 'Done',
     'تحميل': 'Download',
     'فتح': 'Open',
     'بحث في المحتوى': 'Search',
-    'شرح بالعامية': 'Colloquial explanation',
     'المصدر:': 'Source:',
     'في الفولدر': 'in the folder',
     'ملف المراجعة': 'Revision file',
-    'الصفحة الرئيسية': 'Home',
     'المنهج': 'Curriculum',
-    'ملف المراجعة والفيديوهات': 'Revision file and videos',
-    'بنك الـ MCQ': 'MCQ bank',
-    'خطة ليلة الامتحان': 'Exam-eve plan',
-    'خريطة المراجعة': 'Revision map',
-    'الملف ده إيه': 'What this file is',
-    'الورقة شكلها إيه': 'What the paper looks like',
-    'خريطة الامتحان': 'Exam map',
-    'ابدأ من هنا': 'Start here',
-    'إزاي تستخدم الموقع': 'How to use the site',
-    'قبل ما تعتمد على أي حاجة هنا': 'Before you rely on anything here',
-    'المنهج · إيه اللي في الفاينل': 'Curriculum · what is in the final'
+    'مراجعة الفاينل': 'Final revision',
+    'مراجعة الميدتيرم': 'Midterm revision'
   };
 
-  function swapText(el, on) {
-    for (var i = 0; i < el.childNodes.length; i++) {
-      var node = el.childNodes[i];
-      if (node.nodeType !== 3) continue;
-      var txt = node.nodeValue.trim();
-      if (!txt) continue;
-      if (!node.__ar) node.__ar = txt;
-      var en = DICT[node.__ar];
-      if (!en) continue;
-      node.nodeValue = on ? en : node.__ar;
+  function dict() {
+    var p = (document.body && document.body.getAttribute('data-page')) || 'index';
+    var page = I18N[p] || {}, out = {}, k;
+    for (k in COMMON) out[k] = COMMON[k];
+    for (k in page) out[k] = page[k];
+    return out;
+  }
+
+  function walkText(on, d) {
+    var nodes = [], n;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    while ((n = walker.nextNode())) {
+      var par = n.parentNode;
+      if (!par || EN_SKIP[par.nodeName]) continue;
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(function (node) {
+      if (node.__ar === undefined) node.__ar = node.nodeValue;
+      var src = node.__ar, t = src.trim();
+      if (!on) { node.nodeValue = src; return; }
+      var en = d[t];
+      if (en === undefined) { node.nodeValue = src; return; }
+      var i = src.indexOf(t);
+      node.nodeValue = src.slice(0, i) + en + src.slice(i + t.length);
+    });
+  }
+
+  function walkAttrs(on, d) {
+    ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (attr) {
+      $$('[' + attr + ']').forEach(function (el) {
+        var key = '__a_' + attr;
+        if (el[key] === undefined) el[key] = el.getAttribute(attr);
+        var src = el[key];
+        if (src === null) return;
+        if (!on) { el.setAttribute(attr, src); return; }
+        var en = d[src.trim()];
+        if (en !== undefined) el.setAttribute(attr, en);
+      });
+    });
+  }
+
+  function chromeLabels(on) {
+    var t = document.documentElement.getAttribute('data-theme') === 'light';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', on ? (t ? 'Switch to dark mode' : 'Switch to light mode') : (t ? 'الوضع الغامق' : 'الوضع الفاتح'));
+      themeBtn.setAttribute('title', on ? (t ? 'Switch to dark mode' : 'Switch to light mode') : (t ? 'الوضع الغامق' : 'الوضع الفاتح'));
+    }
+    if (menuBtn) menuBtn.setAttribute('aria-label', on ? 'Menu' : 'القائمة');
+    var sb = $('#searchBtn');
+    if (sb) sb.setAttribute('aria-label', on ? 'Search the content' : 'بحث في المحتوى');
+    if (enBtn) {
+      enBtn.textContent = on ? 'عربي' : 'EN';
+      enBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      enBtn.setAttribute('aria-label', on ? 'التبديل للعربي' : 'Switch the site to English');
     }
   }
 
   function applyEn(on) {
-    document.documentElement.classList.toggle('pre-en', on);
-    document.body.classList.toggle('en-only', on);
+    var d = dict();
+    document.documentElement.classList.toggle('lang-en', on);
+    document.documentElement.setAttribute('data-lang', on ? 'en' : 'ar');
     writeJSON(LS_EN, on);
-    if (enBtn) {
-      enBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      enBtn.setAttribute('aria-label', on ? 'التبديل للعربي' : 'إخفاء الشرح العربي');
-    }
-    var targets = $$('.gl, .nav-link .nm, .mark, .dl-btn, .open-btn, .mm-btn, .mm-hint, .vhint, #searchBtn, .chip, .nav-sub a, .sr-foot, .side-foot');
-    targets.forEach(function (el) { swapText(el, on); });
+    walkText(on, d);
+    walkAttrs(on, d);
+    chromeLabels(on);
     var si = $('#searchInput');
     if (si) si.placeholder = on ? 'Search the pages…' : 'دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)';
   }
 
-  applyEn(document.documentElement.classList.contains('pre-en'));
+  applyEn(readJSON(LS_EN, false) === true);
   if (enBtn) enBtn.addEventListener('click', function () {
-    applyEn(!document.documentElement.classList.contains('pre-en'));
+    applyEn(!document.documentElement.classList.contains('lang-en'));
   });
 
   /* ---------------- MCQs ---------------- */
