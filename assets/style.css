@@ -1718,3 +1718,20 @@ html[data-theme="light"] .paper .ltr{color:#0f1a2b}
 :root[data-theme="light"] .tbl tbody tr:nth-child(even) td,:root[data-theme="light"] .tbl tbody tr:nth-child(even) th{background:#f8fbff}
 :root[data-theme="light"] .tbl-wrap{border-color:rgba(15,26,43,.18)}
 @media (max-width:520px){.tbl th,.tbl td{padding:8px 9px}}
+
+/* light theme: table cells and letter chips */
+:root[data-theme="light"] .tbl th,
+:root[data-theme="light"] .tbl thead th{background:#e9eff9; color:#0f1a2b}
+:root[data-theme="light"] .tbl tbody th{background:#f2f6fc; color:#0f1a2b}
+:root[data-theme="light"] .tbl td{background:#ffffff; color:#1d2b42}
+:root[data-theme="light"] .tbl tbody tr:nth-child(even) td{background:#f8fbff}
+:root[data-theme="light"] .opt .ltr{background:rgba(15,26,43,.08); color:#33415c}
+:root[data-theme="light"] .opt.right .ltr{background:#0f7a52; color:#ffffff}
+:root[data-theme="light"] .opt.wrong .ltr{background:#c22a3d; color:#ffffff}
+:root[data-theme="light"] .where{color:#8a5200}
+:root[data-theme="light"] .qbox,
+:root[data-theme="light"] .qbox *{color:#0f1a2b}
+:root[data-theme="light"] .refstring span,
+:root[data-theme="light"] .refstrip span,
+:root[data-theme="light"] .mono{color:#0f1a2b}
+:root[data-theme="light"] .pr-ref{color:#55637c}
