@@ -922,6 +922,7 @@ a.mm-leaf:hover{background:rgba(53,214,196,.1); color:#d8fff8; border-color:rgba
 }
 
 .op{unicode-bidi:isolate; display:inline-block; font-family:var(--f-la); direction:ltr; white-space:nowrap}
+.op.wrap{white-space:normal; max-width:100%}
 
 /* ==================== arabic gloss under questions ==================== */
 .qt-ar{
