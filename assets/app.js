@@ -388,7 +388,9 @@
     if (si) si.placeholder = on ? 'Search the pages…' : 'دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)';
   }
 
-  applyEn(readJSON(LS_EN, false) === true);
+  writeJSON(LS_EN, false);
+  document.documentElement.classList.remove('lang-en', 'pre-en');
+  document.documentElement.setAttribute('data-lang', 'ar');
   if (enBtn) enBtn.addEventListener('click', function () {
     applyEn(!document.documentElement.classList.contains('lang-en'));
   });
