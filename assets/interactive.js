@@ -335,8 +335,99 @@
     at = 1; render();
   }
 
+
+  /* ======================================================================
+     LECTURE 8: address split + first/best/worst fit
+     ====================================================================== */
+  function initL8(box) {
+    var psEl = $('#l8Ps', box), laEl = $('#l8La', box), reqEl = $('#l8Req', box);
+    var holesEls = box.querySelectorAll('[data-l8h]');
+
+    function p2(n) { return n > 0 && (n & (n - 1)) === 0; }
+
+    function renderAddr() {
+      var ps = parseInt(psEl.value, 10), la = parseInt(laEl.value, 10);
+      var out = $('#l8AddrOut', box);
+      if (!(ps > 0) || !(la >= 0)) {
+        out.innerHTML = '<p class="pg-idle">اكتب مقاس صفحة أكبر من صفر، وعنوان من صفر وطالع.</p>';
+        return;
+      }
+      var p = Math.floor(la / ps), d = la % ps;
+      var bits = p2(ps) ? Math.round(Math.log(ps) / Math.LN2) : null;
+      var h = '<div class="pg-check"><span class="ck-ar">رقم الصفحة p =</span>' +
+              '<span class="ck">' + la + ' ÷ ' + ps + ' = ' + p + '</span></div>' +
+              '<div class="pg-check"><span class="ck-ar">الـ offset d =</span>' +
+              '<span class="ck">' + la + ' mod ' + ps + ' = ' + d + '</span></div>' +
+              '<div class="pg-check"><span class="ck-ar">يعني العنوان في الصفحة</span>' +
+              '<span class="ck">' + p + '</span><span class="ck-ar">عند البايت</span>' +
+              '<span class="ck">' + d + '</span><span class="ck-ar">جواها.</span></div>';
+      if (bits !== null) {
+        h += '<div class="pg-check"><span class="ck-ar">ومقاس الصفحة قوة للـ 2، فالـ offset بياخد</span>' +
+             '<span class="ck">' + bits + ' bits</span></div>';
+      } else {
+        h += '<div class="pg-check"><span class="ck-ar">ملاحظة: ' + ps +
+             ' مش قوة للـ 2، وده مش مسموح في الـ paging الحقيقي.</span></div>';
+      }
+      out.innerHTML = h;
+    }
+
+    function renderFit() {
+      var req = parseInt(reqEl.value, 10);
+      var holes = [];
+      for (var i = 0; i < holesEls.length; i++) {
+        holes.push(parseInt(holesEls[i].value, 10) || 0);
+      }
+      var out = $('#l8FitOut', box);
+      if (!(req > 0)) {
+        out.innerHTML = '<p class="pg-idle">اكتب حجم طلب أكبر من صفر.</p>';
+        return;
+      }
+      var fits = [], maxH = -1, maxI = -1;
+      for (var k = 0; k < holes.length; k++) {
+        if (holes[k] >= req) fits.push(k);
+        if (holes[k] > maxH) { maxH = holes[k]; maxI = k; }
+      }
+      function line(name, idx, why) {
+        return '<div class="pg-check"><span class="ck-ar">' + name + '</span>' +
+               '<span class="ck">' + (idx === -1 ? 'مفيش hole تكفي' : 'H' + (idx + 1) + ' (' + holes[idx] + ')') +
+               '</span><span class="ck-ar">' + why + '</span></div>';
+      }
+      var h = '';
+      if (!fits.length) {
+        h += '<div class="pg-check"><span class="ck-ar">مفيش أي hole كبيرة كفاية للطلب ده، فالعملية تستنى.</span></div>';
+      } else {
+        var first = fits[0], best = fits[0];
+        for (var j = 1; j < fits.length; j++) if (holes[fits[j]] < holes[best]) best = fits[j];
+        h += line('First-fit:', first, 'أول hole في الترتيب تكفي، والباقي فيها ' + (holes[first] - req));
+        h += line('Best-fit:', best, 'أصغر hole تكفي، والباقي فيها ' + (holes[best] - req));
+        h += line('Worst-fit:', maxI >= req ? maxI : -1,
+                  maxI >= req ? 'أكبر hole موجودة، والباقي فيها ' + (holes[maxI] - req)
+                              : 'أكبر hole مش كفاية');
+      }
+      out.innerHTML = h;
+    }
+
+    box.addEventListener('input', function (e) {
+      if (e.target === psEl || e.target === laEl) renderAddr();
+      else if (e.target === reqEl || e.target.hasAttribute('data-l8h')) renderFit();
+    });
+    box.addEventListener('change', function (e) {
+      if (e.target === psEl || e.target === laEl) renderAddr();
+      else if (e.target === reqEl || e.target.hasAttribute('data-l8h')) renderFit();
+    });
+    $('#l8Reset', box).addEventListener('click', function () {
+      psEl.value = 1024; laEl.value = 2500; reqEl.value = 300;
+      var seed = [150, 400, 250, 350, 700];
+      for (var i = 0; i < holesEls.length; i++) holesEls[i].value = seed[i];
+      renderAddr(); renderFit();
+    });
+    renderAddr(); renderFit();
+  }
+
   var b = document.getElementById('bankerPlay');
   if (b) initBanker(b);
   var p = document.getElementById('prPlay');
   if (p) initPr(p);
+  var l8 = document.getElementById('l8Play');
+  if (l8) initL8(l8);
 })();
