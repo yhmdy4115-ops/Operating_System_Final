@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 5 · CPU Scheduling | مراجعة OS</title>
+<meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالمصري، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(JSON.parse(localStorage.getItem('osfinal.v1.en'))){document.documentElement.className+=' pre-en';}}catch(e){}</script>
+</head>
+<body data-page="lecture-5">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">OS</span>
+    <span class="bt"><b>مراجعة OS</b><span>OPERATING SYSTEMS · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="enBtn" aria-label="إخفاء الشرح العربي" aria-pressed="false" style="font-family:var(--f-la);font-size:12px;font-weight:700">EN</button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · الأساسيات</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · الأنواع والـ Dual-mode</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · خدمات النظام</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · العمليات</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link active" href="lecture-5.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 5 · CPU Scheduling</span><span class="tag">19 MCQ</span></a>
+<a class="nav-link" href="https://drive.google.com/file/d/10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es/view" target="_blank" rel="noopener"><span class="n">6</span><span class="nm" style="padding-inline-start:2px">مراجعة الميدتيرم</span><span class="tag">مراجعة</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 · الذاكرة</span><span class="tag">8 أسئلة</span></a>
+<a class="nav-link" href="lecture-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 9 · Page Replacement</span><span class="tag">9 درجات</span></a>
+<a class="nav-link" href="https://drive.google.com/file/d/1kn5OyN2HuVIk6AyWIsz-thQNOs1o1kaN/view" target="_blank" rel="noopener"><span class="n">10</span><span class="nm" style="padding-inline-start:2px">مراجعة الفاينل</span><span class="tag">مراجعة</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l5-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l5-map">المحاضرة في نظرة واحدة</a>
+<a href="#l5-crit">معايير الجدولة الخمسة</a>
+<a href="#l5-form">المعادلتين اللي كل حاجة مبنية عليهم</a>
+<a href="#l5-fcfs">FCFS: اللي يدخل الأول ياخد الـ CPU</a>
+<a href="#l5-convoy">Convoy effect</a>
+<a href="#l5-sjf">SJF: أقصر شغل الأول</a>
+<a href="#l5-srtf">SRTF: نفس المثال بس استباقي</a>
+<a href="#l5-rr">Round Robin: كل واحد شريحة</a>
+<a href="#l5-q">الـ quantum وعلاقته بالـ context switch</a>
+<a href="#l5-pri">Priority Scheduling</a>
+<a href="#l5-starve">Starvation و Aging</a>
+<a href="#l5-recap">ملخص المحاضرة قبل ما تقفل</a>
+<a href="#l5-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. وائل وملفات الـ Summary والـ MCQs وملف المراجعة النهائي.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">LECTURE 5 · CPU SCHEDULING</span><h1>CPU Scheduling</h1><p class="lead">لما أكتر من عملية جاهزة في نفس الوقت، مين ياخد الـ CPU؟ المحاضرة دي بتديك <b>FCFS</b> و<b>SJF/SRTF</b> و<b>Round Robin</b> و<b>Priority</b>، والحسابات اللي بتتحسب بيها: <b>TAT</b> و<b>WT</b>. وكل مثال محلول هنا محسوب بالكود مش منقول.</p><div class="chips"><span class="chip"><span class="n">19</span> MCQ</span><span class="chip t"><span class="n">12</span> قسم</span><span class="chip v"><span class="n">14</span> فيديو شرح</span></div><div class="pbar" data-pagebar="lecture-5"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="l5-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2><button class="mark" data-mark="lecture-5#l5-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>أسئلة المحاضرة دي <b>حسابية</b>، مش تعريفات بس. كل سؤال بيديك عمليات و<b>burst</b> و<b>arrival</b>، ويسألك عن:</p>
+<ul>
+  <li><b>average waiting time</b> أو <b>average turnaround time</b>،</li>
+  <li><b>completion time</b> لعملية معينة،</li>
+  <li>أو <b>waiting time</b> / <b>turnaround time</b> لعملية واحدة.</li>
+</ul>
+<p>والخوارزمية بتتحدد في السؤال: FCFS · SJF · SRTF · RR · Priority.</p>
+<div class="tip" data-label="اللي لازم تعمله في كل سؤال">
+<p>ارسم <b>Gantt chart</b> صغير الأول (مين بيشتغل من إمتى لإمتى)، وبعدها <b>Completion</b> لكل عملية، وبعدها التعويض في المعادلتين. من غير الجدول، الأرقام بتتلخبط.</p>
+</div></section>
+<section class="sec" id="l5-map"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرة في نظرة واحدة</h2><button class="mark" data-mark="lecture-5#l5-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">محاضرة 5 · CPU Scheduling</div><div class="mm-tree"><details class="mm-node" open><summary>معايير الجدولة</summary><div class="mm-kids"><span class="mm-leaf">CPU utilization · Throughput</span><span class="mm-leaf">Turnaround · Waiting · Response time</span><a class="mm-leaf" href="#l5-form">التحسين: max للأول اتنين وmin للتلاتة</a></div></details><details class="mm-node"><summary>FCFS</summary><div class="mm-kids"><span class="mm-leaf">non-preemptive: اللي يدخل الأول ياخد الـ CPU لحد ما يخلص</span><a class="mm-leaf" href="#l5-convoy">Convoy effect</a></div></details><details class="mm-node"><summary>SJF</summary><div class="mm-kids"><span class="mm-leaf">أقصر CPU burst بعد كده</span><a class="mm-leaf" href="#l5-srtf">Non-preemptive مقابل SRTF (preemptive)</a></div></details><details class="mm-node"><summary>Round Robin</summary><div class="mm-kids"><span class="mm-leaf">time quantum 10-100 ms</span><span class="mm-leaf">كل عملية تاخد شريحة وبعدها تروح آخر الطابور</span><a class="mm-leaf" href="#l5-q">العلاقة بين q و context switch</a></div></details><details class="mm-node"><summary>Priority Scheduling</summary><div class="mm-kids"><span class="mm-leaf">أصغر رقم = أولوية أعلى</span><span class="mm-leaf">preemptive و non-preemptive</span><a class="mm-leaf" href="#l5-starve">Starvation وعلاجها بـ Aging</a></div></details><details class="mm-node"><summary>الحسابات</summary><div class="mm-kids"><span class="mm-leaf">TAT = Completion − Arrival</span><span class="mm-leaf">WT = TAT − Burst</span></div></details></div></div>
+<h3>مواد المحاضرة الأصلية</h3>
+<div class="media"><div class="media-item"><span class="mi-ic">▶</span><span class="mi-body"><b>فيديو محاضرة 5</b><span>MP4 · 219 MB · تنزيل مباشر</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1XuILbCkxa9byYvDvOjYmbTQkOKFP2h3J&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1XuILbCkxa9byYvDvOjYmbTQkOKFP2h3J/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▤</span><span class="mi-body"><b>سلايدات محاضرة 5</b><span>PowerPoint · 1.7 MB · المرجع الأساسي</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1fabXI2x5Sdn8nej26jv04cmp2wbEGlwg&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1fabXI2x5Sdn8nej26jv04cmp2wbEGlwg/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▥</span><span class="mi-body"><b>أسئلة د. وائل (MCQs) · محاضرة 5</b><span>PDF · 20 سؤال بإجاباتهم</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=12P8BqzPgZeA95FPzSzSpeIpbv9qfO5XX&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/12P8BqzPgZeA95FPzSzSpeIpbv9qfO5XX/view" target="_blank" rel="noopener">فتح</a></span></div></div><div class="vlist-wrap"><div class="vlist-head"><b>فيديوهات الشرح، جزء جزء</b><a class="open-btn" href="https://drive.google.com/drive/folders/1kuWqjBlu1mFLjVItGnPNLa_YLoZIzrb1" target="_blank" rel="noopener">فتح الفولدر كله</a></div><div class="vlist"><div class="vrow"><span class="vn">01</span><span class="vt">مقدمة المحاضرة<span class="vm">MP4 · 3.4 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1JFE_7Mldk2idt5mhQntVPCLAUY58wY52&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">02</span><span class="vt">معايير الجدولة<span class="vm">MP4 · 8.9 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1Q0hheP8RWO4y5aMLoGUuyqDOSsHXOfT7&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">03</span><span class="vt">Gantt Chart و TAT و WT<span class="vm">MP4 · 10.5 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1cuYNekIHeuiBZLCXNkzQli7ysOxb5OhZ&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">04</span><span class="vt">FCFS: الحالة الأولى<span class="vm">MP4 · 7.5 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1vGdedcIXLB2ckCKW6anpNe1hPK7uufiY&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">05</span><span class="vt">FCFS: الحالة التانية والـ convoy effect<span class="vm">MP4 · 8.6 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1hcFKzKNN3EDCzqNDmHUL8cqLYjxOy_SR&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">06</span><span class="vt">SJF: الفكرة<span class="vm">MP4 · 8.1 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1RXBXLda7RzAUHtR527E8p_N8CwJ4zGgz&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">07</span><span class="vt">SJF غير استباقي: مثال 1<span class="vm">MP4 · 5.8 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1jPyhE3o16l3A_qq53ZmO_9-15O0-6Au-&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">08</span><span class="vt">SJF غير استباقي: مثال 2<span class="vm">MP4 · 7.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1hhe4_NYbwdlxbhBcbVwHO9XfX7JotMSR&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">09</span><span class="vt">SRTF: SJF الاستباقي<span class="vm">MP4 · 8.2 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1dAgdQiovzGeuNCr5MaRpIT4mAL79665a&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">10</span><span class="vt">Round Robin: الفكرة والـ quantum<span class="vm">MP4 · 5.1 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1Cp2ZW-BqwgasIE1as_vslqbOKEcY126T&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">11</span><span class="vt">Round Robin: المثال الكامل<span class="vm">MP4 · 9.6 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1N80hADs88U5tmjsXLU4fvOrHj2m1RPH4&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">12</span><span class="vt">Priority Scheduling<span class="vm">MP4 · 9.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=178cjF5J-lCmTaM1srvLN6Rycs2rCUDqS&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">13</span><span class="vt">Priority الاستباقي والـ Aging<span class="vm">MP4 · 10.5 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1koDtHeayiuGrj4s9hHvs5d1lrzGFdb1X&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">14</span><span class="vt">مراجعة سريعة للمحاضرة<span class="vm">MP4 · 8.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1A-o1JcziU1XqyB7MJAefrg3sHtyJSHQ-&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div></div><p class="vhint">كل جزء بيتنزّل لوحده، تشوفه على الموبايل في أي وقت من غير إنترنت.</p></div></section>
+<section class="sec" id="l5-crit"><div class="sec-head"><span class="sec-num">03</span><h2>معايير الجدولة الخمسة</h2><button class="mark" data-mark="lecture-5#l5-crit" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المعيار</th><th>معناه</th><th>الهدف</th></tr></thead><tbody><tr><th class="txt"><span class="en">CPU utilization</span></th><td class="txt">تخلي الـ <span class="en">CPU</span> مشغول قدر الإمكان</td><td><b><span class="en">max</span></b></td></tr><tr><th class="txt"><span class="en">Throughput</span></th><td class="txt">عدد العمليات اللي بتخلص في وحدة وقت</td><td><b><span class="en">max</span></b></td></tr><tr><th class="txt"><span class="en">Turnaround time</span></th><td class="txt">الوقت الكلي لتنفيذ عملية من البداية للنهاية</td><td><b><span class="en">min</span></b></td></tr><tr><th class="txt"><span class="en">Waiting time</span></th><td class="txt">الوقت اللي قعدته العملية مستنية في الـ <span class="en">ready queue</span></td><td><b><span class="en">min</span></b></td></tr><tr><th class="txt"><span class="en">Response time</span></th><td class="txt">من لحظة تقديم الطلب لأول استجابة</td><td><b><span class="en">min</span></b></td></tr></tbody></table></div><div class="tip" data-label="الاتجاه بيتسأل">
+<p>أول اتنين <b>بنزوّدهم</b> (utilization و throughput)، وتلاتة <b>بنقللهم</b> (turnaround · waiting · response). السؤال بيقلبهم عليك.</p>
+</div></section>
+<section class="sec" id="l5-form"><div class="sec-head"><span class="sec-num">04</span><h2>المعادلتين اللي كل حاجة مبنية عليهم</h2><button class="mark" data-mark="lecture-5#l5-form" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>قبل أي خوارزمية، محتاج <b>Gantt chart</b>: شريط أفقي بيوضح كل عملية شغالة من إمتى لإمتى.</p>
+<div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
+<p><b>Turnaround time (TAT) = Completion − Arrival</b></p>
+<p><b>Waiting time (WT) = TAT − Burst</b></p>
+<p>وبديل مباشر: <b>WT = Completion − Arrival − Burst</b>.</p>
+</div>
+<p>والمتوسط = مجموع القيم ÷ عدد العمليات.</p>
+<div class="warn" data-label="اللي بيوقّع الناس">
+<p>الـ <b>arrival</b> بيطرح في الـ TAT، مش بيتنسى. لو كل العمليات بتوصل في نفس الوقت (arrival = 0)، الـ TAT بيبقى هو الـ completion، وده اللي بيخلي الأمثلة السهلة سهلة.</p>
+</div></section>
+<section class="sec" id="l5-fcfs"><div class="sec-head"><span class="sec-num">05</span><h2>FCFS: اللي يدخل الأول ياخد الـ CPU</h2><button class="mark" data-mark="lecture-5#l5-fcfs" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p><b>First Come First Served</b>: العملية اللي توصل الأول تاخد الـ CPU، وتفضل ماسكاه لحد ما تخلص أو تطلب I/O. يعني <b>non-preemptive</b>.</p>
+<h3>الحالة 1 (من السلايد): P1(24) · P2(3) · P3(3)</h3>
+<div class="gantt"><span class="gcell"><b>P1</b><i>0-24</i></span><span class="gcell"><b>P2</b><i>24-27</i></span><span class="gcell"><b>P3</b><i>27-30</i></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P1</span></th><td class="num">0</td><td class="num">24</td><td class="num">24</td><td class="num">24</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">0</td><td class="num">3</td><td class="num">27</td><td class="num">27</td><td class="num">24</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">0</td><td class="num">3</td><td class="num">30</td><td class="num">30</td><td class="num">27</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 27 · متوسط الـ <span class="en">WT</span> = 17</p>
+<h3>الحالة 2: نفس العمليات بترتيب تاني P2(3) · P3(3) · P1(24)</h3>
+<div class="gantt"><span class="gcell"><b>P2</b><i>0-3</i></span><span class="gcell"><b>P3</b><i>3-6</i></span><span class="gcell"><b>P1</b><i>6-30</i></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P2</span></th><td class="num">0</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">0</td><td class="num">3</td><td class="num">6</td><td class="num">6</td><td class="num">3</td></tr><tr><th class="txt"><span class="en">P1</span></th><td class="num">0</td><td class="num">24</td><td class="num">30</td><td class="num">30</td><td class="num">6</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 13 · متوسط الـ <span class="en">WT</span> = 3</p>
+<p>نفس العمليات بالظبط، بس المتوسط نزل من 17 لـ 3. السبب: <b>الصغيرة اشتغلت الأول</b>.</p>
+</section>
+<section class="sec" id="l5-convoy"><div class="sec-head"><span class="sec-num">06</span><h2>Convoy effect</h2><button class="mark" data-mark="lecture-5#l5-convoy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الحالة 1 مثال على <b>convoy effect</b>: كل العمليات التانية بتستنى عملية واحدة طويلة تخلص قبلها. وده بيقلل استخدام الـ CPU والأجهزة، لأن الـ CPU مشغول بحاجة واحدة والأجهزة ممكن تكون فاضية.</p>
+<p>والحالة 2 بتوضح إن الاستخدام ممكن يبقى أعلى لو العمليات القصيرة اشتغلت الأول.</p>
+<div class="warn" data-label="خصيصتين لازم تفتكرهم في FCFS">
+<p>1) <b>non-preemptive</b>: الـ CPU مايتسحبش من العملية لحد ما تسيبه (تنتهي أو تطلب I/O).</p>
+<p>2) <b>convoy effect</b>: عملية طويلة بتعطّل اللي وراها، والمتوسط بيبقى سيء.</p>
+</div></section>
+<section class="sec" id="l5-sjf"><div class="sec-head"><span class="sec-num">07</span><h2>SJF: أقصر شغل الأول</h2><button class="mark" data-mark="lecture-5#l5-sjf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p><b>Shortest Job First</b>: لما الـ CPU يفضى، ياخده العملية اللي عندها <b>أصغر CPU burst</b> جاي. لو فيه تعادل، بنستخدم <b>FCFS</b>.</p>
+<ul>
+  <li><b>Non-preemptive</b>: العملية تاخد الـ CPU وتخلص (مش بتتسحب).</li>
+  <li><b>Preemptive (SRTF)</b>: لو وصلت عملية جديدة وقتها أقصر من <b>المتبقي</b> من العملية الشغالة، بتسحب الـ CPU.</li>
+</ul>
+<h3>مثال 1 (non-preemptive): كلهم arrival = 0</h3>
+<p>P1(6) · P2(4) · P3(1) · P4(5)</p>
+<div class="gantt"><span class="gcell"><b>P3</b><i>0-1</i></span><span class="gcell"><b>P2</b><i>1-5</i></span><span class="gcell"><b>P4</b><i>5-10</i></span><span class="gcell"><b>P1</b><i>10-16</i></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P3</span></th><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">1</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">5</td><td class="num">10</td><td class="num">10</td><td class="num">5</td></tr><tr><th class="txt"><span class="en">P1</span></th><td class="num">6</td><td class="num">16</td><td class="num">16</td><td class="num">10</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 8 · متوسط الـ <span class="en">WT</span> = 4</p>
+<h3>مثال 2 (non-preemptive) مع arrival مختلفة</h3>
+<p>P1<span class="en">(0,7)</span> · P2<span class="en">(2,4)</span> · P3<span class="en">(4,1)</span> · P4<span class="en">(5,4)</span></p>
+<div class="gantt"><span class="gcell"><b>P1</b><i>0-7</i></span><span class="gcell"><b>P3</b><i>7-8</i></span><span class="gcell"><b>P2</b><i>8-12</i></span><span class="gcell"><b>P4</b><i>12-16</i></span></div>
+<p>P1 بدأت لوحدها في t=0، فمينفعش تتسحب حتى لما وصلت P3 (أقصر منها) في t=4. ده الفرق بين SJF العادي و<b>SRTF</b>.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P1</span></th><td class="num">0</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">4</td><td class="num">1</td><td class="num">8</td><td class="num">4</td><td class="num">3</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">2</td><td class="num">4</td><td class="num">12</td><td class="num">10</td><td class="num">6</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">5</td><td class="num">4</td><td class="num">16</td><td class="num">11</td><td class="num">7</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 8 · متوسط الـ <span class="en">WT</span> = 4</p></section>
+<section class="sec" id="l5-srtf"><div class="sec-head"><span class="sec-num">08</span><h2>SRTF: نفس المثال بس استباقي</h2><button class="mark" data-mark="lecture-5#l5-srtf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>نفس بيانات مثال 2، بس دلوقتي كل ما توصل عملية جديدة، بنقارن <b>burst</b> بتاعها بـ <b>المتبقي</b> من العملية الشغالة. لو الأقصر، بتسحب الـ CPU.</p>
+<div class="gantt"><span class="gcell"><b>P1</b><i>0-2</i></span><span class="gcell"><b>P2</b><i>2-4</i></span><span class="gcell"><b>P3</b><i>4-5</i></span><span class="gcell"><b>P2</b><i>5-7</i></span><span class="gcell"><b>P4</b><i>7-11</i></span><span class="gcell"><b>P1</b><i>11-16</i></span></div>
+<h3>الخطوات</h3>
+<ol>
+  <li><b>t=0</b>: P1 شغالة (7).</li>
+  <li><b>t=2</b>: P2 وصلت (4 &lt; 5 المتبقي من P1) ⇒ تسحب. P1 فضل لها 5.</li>
+  <li><b>t=4</b>: P3 وصلت (1 &lt; 2 المتبقي من P2) ⇒ تسحب. P3 تخلص في t=5.</li>
+  <li><b>t=5</b>: P4 وصلت (4)، والمتبقي: P1=5 · P2=2 · P4=4 ⇒ P2 تكمل وتخلص في t=7.</li>
+  <li><b>t=7</b>: P4 (4) أقصر من P1 (5) ⇒ P4 من 7 لـ 11.</li>
+  <li><b>t=11</b>: P1 من 11 لـ 16.</li>
+</ol>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P1</span></th><td class="num">0</td><td class="num">7</td><td class="num">16</td><td class="num">16</td><td class="num">9</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">2</td><td class="num">4</td><td class="num">7</td><td class="num">5</td><td class="num">1</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">1</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">5</td><td class="num">4</td><td class="num">11</td><td class="num">6</td><td class="num">2</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 7 · متوسط الـ <span class="en">WT</span> = 3 (أقل من <span class="en">SJF</span> غير الاستباقي)</p></section>
+<section class="sec" id="l5-rr"><div class="sec-head"><span class="sec-num">09</span><h2>Round Robin: كل واحد شريحة</h2><button class="mark" data-mark="lecture-5#l5-rr" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>كل عملية بتاخد وحدة صغيرة من الـ CPU اسمها <b>time quantum</b> (عادة من 10 لـ 100 مللي ثانية). لما الوقت يخلص، العملية <b>بتتسحب</b> وتروح <b>آخر الـ ready queue</b>.</p>
+<p>ولو فيه <b>n</b> عملية والـ quantum = <b>q</b>، كل عملية بتاخد <b>1/n</b> من الـ CPU في شرائح أقصاها q، ومفيش عملية بتستنى أكتر من <b>(n−1)·q</b>.</p>
+<h3>المثال الكامل: q = 20</h3>
+<p>P1(53) · P2(17) · P3(68) · P4(24) وكلهم arrival = 0.</p>
+<div class="gantt"><span class="gcell"><b>P1</b><i>0-20</i></span><span class="gcell"><b>P2</b><i>20-37</i></span><span class="gcell"><b>P3</b><i>37-57</i></span><span class="gcell"><b>P4</b><i>57-77</i></span><span class="gcell"><b>P1</b><i>77-97</i></span><span class="gcell"><b>P3</b><i>97-117</i></span><span class="gcell"><b>P4</b><i>117-121</i></span><span class="gcell"><b>P1</b><i>121-134</i></span><span class="gcell"><b>P3</b><i>134-154</i></span><span class="gcell"><b>P3</b><i>154-162</i></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P2</span></th><td class="num">17</td><td class="num">37</td><td class="num">37</td><td class="num">20</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">24</td><td class="num">121</td><td class="num">121</td><td class="num">97</td></tr><tr><th class="txt"><span class="en">P1</span></th><td class="num">53</td><td class="num">134</td><td class="num">134</td><td class="num">81</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">68</td><td class="num">162</td><td class="num">162</td><td class="num">94</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 113.5 · متوسط الـ <span class="en">WT</span> = 73</p>
+<p>لاحظ إن P2 خلصت بسرعة (37) لأنها أقصر واحدة، لكن P3 استنت كتير لأنها أطول واحدة. الـ RR عادل في <b>الاستجابة</b>، مش في <b>الـ turnaround</b>.</p>
+</section>
+<section class="sec" id="l5-q"><div class="sec-head"><span class="sec-num">10</span><h2>الـ quantum وعلاقته بالـ context switch</h2><button class="mark" data-mark="lecture-5#l5-q" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>اختيار الـ q هو المقايضة الأساسية في الـ RR:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>لو الـ q</th><th>بيحصل إيه</th></tr></thead><tbody><tr><th class="txt">كبير جداً</th><td>الخوارزمية بتقرب من <b><span class="en">FCFS</span></b>: مفيش تفاعل كويس، وأول عملية بتقعد وقت طويل</td></tr><tr><th class="txt">صغير جداً</th><td><b><span class="en">context switches</span></b> كتيرة، وكل تبديل وقته <span class="en">overhead</span>، فالـ <span class="en">CPU</span> بيضيع جزء من وقته في التبديل</td></tr><tr><th class="txt">مناسب</th><td>استجابة سريعة مع أقل قدر من الـ <span class="en">overhead.</span> المدى الشائع 10-100 مللي ثانية</td></tr></tbody></table></div><div class="tip" data-label="سؤال متوقع">
+<p>«إيه اللي بيحصل لو الـ time quantum صغير جداً؟» الإجابة: <b>context switch overhead</b> بيزيد. ولو كبير جداً: RR يبقى زي <b>FCFS</b>.</p>
+</div></section>
+<section class="sec" id="l5-pri"><div class="sec-head"><span class="sec-num">11</span><h2>Priority Scheduling</h2><button class="mark" data-mark="lecture-5#l5-pri" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>كل عملية ليها <b>رقم أولوية</b> (integer)، والـ CPU بيتاخد للعملية صاحبة <b>أعلى أولوية</b>، والاصطلاح هنا: <b>أصغر رقم = أولوية أعلى</b>.</p>
+<ul>
+  <li><b>Preemptive</b>: عملية جديدة بأولوية أعلى تسحب الـ CPU فورًا.</li>
+  <li><b>Non-preemptive</b>: الشغالة تكمل.</li>
+  <li><b>SJF هو priority scheduling</b> بس بأولوية = عكس الـ burst المتوقع.</li>
+</ul>
+<h3>مثال (non-preemptive)</h3>
+<p>P1(10, pri 3) · P2(1, pri 1) · P3(2, pri 4) · P4(1, pri 5) · P5(5, pri 2)</p>
+<div class="gantt"><span class="gcell"><b>P2</b><i>0-1</i></span><span class="gcell"><b>P5</b><i>1-6</i></span><span class="gcell"><b>P1</b><i>6-16</i></span><span class="gcell"><b>P3</b><i>16-18</i></span><span class="gcell"><b>P4</b><i>18-19</i></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Priority</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P2</span></th><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P5</span></th><td class="num">2</td><td class="num">5</td><td class="num">6</td><td class="num">6</td><td class="num">1</td></tr><tr><th class="txt"><span class="en">P1</span></th><td class="num">3</td><td class="num">10</td><td class="num">16</td><td class="num">16</td><td class="num">6</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">4</td><td class="num">2</td><td class="num">18</td><td class="num">18</td><td class="num">16</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">5</td><td class="num">1</td><td class="num">19</td><td class="num">19</td><td class="num">18</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">WT</span> = 8.2</p></section>
+<section class="sec" id="l5-starve"><div class="sec-head"><span class="sec-num">12</span><h2>Starvation و Aging</h2><button class="mark" data-mark="lecture-5#l5-starve" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>مشكلة الـ priority: العمليات بأولوية منخفضة ممكن <b>ما تتنفذش أبداً</b> لو فيه دايمًا عمليات بأولوية أعلى بتوصل. ده اسمه <b>starvation</b>.</p>
+<div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
+<p><b>الحل: Aging</b> · كل ما الوقت يعدي، الأولوية بتزيد (الرقم يقل) للعملية المستنية، فبتتحرك تدريجياً ناحية التنفيذ.</p>
+</div>
+<p>وفيه نسخة بتجمع <b>Priority + Round Robin</b>: بتختار أعلى أولوية، والعمليات اللي بنفس الأولوية بتتقاسم الـ CPU بالـ RR.</p>
+</section>
+<section class="sec" id="l5-recap"><div class="sec-head"><span class="sec-num">13</span><h2>ملخص المحاضرة قبل ما تقفل</h2><button class="mark" data-mark="lecture-5#l5-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="recap"><h4>الصورة الكبيرة في 5 سطور</h4>
+<ol>
+  <li>الجدولة بتختار <b>مين ياخد الـ CPU</b> من العمليات الجاهزة، والهدف: utilization و throughput أعلى، وturnaround و waiting و response أقل.</li>
+  <li><b>TAT = Completion − Arrival</b> و<b>WT = TAT − Burst</b>: المعادلتين دول أساس كل سؤال.</li>
+  <li><b>FCFS</b> non-preemptive وفيه <b>convoy effect</b>؛ <b>SJF</b> بياخد الأقصر؛ <b>SRTF</b> بيسحب لو وصل أقصر.</li>
+  <li><b>Round Robin</b> بيدي كل عملية <b>time quantum</b>، وq صغير جداً ⇒ context switches كتيرة، وكبير جداً ⇒ زي FCFS.</li>
+  <li><b>Priority</b>: أصغر رقم = أعلى أولوية، ومشكلتها <b>starvation</b> وعلاجها <b>aging</b>.</li>
+</ol>
+</div>
+<h3>الخوارزميات جنب بعض</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الخوارزمية</th><th>القاعدة</th><th>Preemptive؟</th><th>المشكلة</th></tr></thead><tbody><tr><th class="txt"><span class="en">FCFS</span></th><td class="txt">اللي يدخل الأول</td><td class="txt">لأ</td><td><span class="en">convoy effect</span></td></tr><tr><th class="txt"><span class="en">SJF</span></th><td class="txt">أصغر <span class="en">burst</span></td><td class="txt">لأ</td><td>محتاج تعرف الـ <span class="en">burst</span> مقدماً</td></tr><tr><th class="txt"><span class="en">SRTF</span></th><td class="txt">أصغر <b>متبقي</b></td><td class="txt">أيوة</td><td><span class="en">context switches</span> أكتر</td></tr><tr><th class="txt"><span class="en">Round Robin</span></th><td class="txt">شريحة <span class="en">q</span> لكل واحد</td><td class="txt">أيوة</td><td><span class="en">overhead</span> لو <span class="en">q</span> صغير</td></tr><tr><th class="txt"><span class="en">Priority</span></th><td class="txt">أعلى أولوية (أصغر رقم)</td><td class="txt">الاتنين</td><td><span class="en">starvation</span> ⇒ <span class="en">aging</span></td></tr></tbody></table></div>
+<h3>أسئلة استرجاع سريع (جاوب قبل ما تفتح)</h3>
+<details class="recall"><summary>1. إيه معايير الجدولة الخمسة؟</summary><div class="ans">CPU utilization · throughput · turnaround · waiting · response.</div></details><details class="recall"><summary>2. أنهي معيارين بنزوّدهم والتلاتة التانية بنقللهم؟</summary><div class="ans">بنزوّد utilization و throughput، وبنقلل turnaround و waiting و response.</div></details><details class="recall"><summary>3. إزاي أحسب TAT و WT؟</summary><div class="ans"><b>TAT = Completion − Arrival</b> · <b>WT = TAT − Burst</b>.</div></details><details class="recall"><summary>4. إيه هو الـ convoy effect؟</summary><div class="ans">عمليات قصيرة بتستنى عملية طويلة تخلص، فالمتوسط بيبقى سيء والاستخدام أقل.</div></details><details class="recall"><summary>5. FCFS preemptive ولا لأ؟</summary><div class="ans"><b>non-preemptive</b>: العملية تفضل ماسكة الـ CPU لحد ما تسيبه.</div></details><details class="recall"><summary>6. إيه الفرق بين SJF و SRTF؟</summary><div class="ans">SJF بيختار الأقصر ومش بيسحب. SRTF بيسحب لو وصلت عملية وقتها أقصر من المتبقي.</div></details><details class="recall"><summary>7. في SRTF، إمتى العملية بتتسحب؟</summary><div class="ans">لما توصل عملية جديدة وقتها (burst) أقصر من <b>المتبقي</b> من الشغالة.</div></details><details class="recall"><summary>8. إيه هو الـ time quantum؟</summary><div class="ans">الوحدة الصغيرة اللي بتاخدها العملية في RR، عادة 10-100 مللي ثانية، وبعدها تروح آخر الطابور.</div></details><details class="recall"><summary>9. لو الـ q صغير جداً بيحصل إيه؟</summary><div class="ans"><b>Context switches</b> كتيرة، ووقتها overhead، فالـ CPU بيضيع جزء من وقته.</div></details><details class="recall"><summary>10. لو الـ q كبير جداً؟</summary><div class="ans">الـ RR بيقرب من <b>FCFS</b>، والتفاعل بيقل.</div></details><details class="recall"><summary>11. في Priority، أصغر رقم معناه إيه؟</summary><div class="ans"><b>أعلى أولوية</b>.</div></details><details class="recall"><summary>12. إيه هي starvation وإيه علاجها؟</summary><div class="ans">عملية أولويتها منخفضة ممكن ما تتنفذش أبداً. العلاج <b>aging</b>: الأولوية بتزيد مع الوقت.</div></details><details class="recall"><summary>13. SJF علاقته بالـ priority إيه؟</summary><div class="ans">SJF هو priority scheduling بأولوية = <b>عكس</b> الـ burst المتوقع.</div></details><details class="recall"><summary>14. أقصى وقت انتظار في RR لعملية؟</summary><div class="ans"><b>(n−1)·q</b> لو فيه n عملية والـ quantum q.</div></details>
+<h3>أخطاء بتضيع الدرجة</h3>
+<ul>
+  <li><b>تنسى تطرح الـ arrival</b> في الـ TAT.</li>
+  <li><b>تحسب الـ WT من الـ completion</b> على طول بدل TAT − Burst.</li>
+  <li><b>تخلط SJF بـ SRTF</b>: واحد مش بيسحب والتاني بيسحب.</li>
+  <li><b>تنسى إن العملية اللي بتخلص في الـ RR بتخرج من الطابور</b> ومش بترجع تاني.</li>
+  <li><b>تعكس الأولويات</b>: الأصغر هو الأعلى.</li>
+</ul>
+<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>ارسم <b>Gantt chart</b> الأول، وبعدها <b>TAT = Completion − Arrival</b> و<b>WT = TAT − Burst</b>. وكل خوارزمية سؤالها واحد: <b>FCFS</b> مين جه الأول، <b>SJF/SRTF</b> مين الأقصر، <b>RR</b> شريحة لكل واحد، <b>Priority</b> أصغر رقم الأول.</p></div></section>
+<section class="sec" id="l5-qa"><div class="sec-head"><span class="sec-num">14</span><h2>أسئلة الامتحان بإجاباتها</h2><button class="mark" data-mark="lecture-5#l5-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><p>أسئلة د. وائل على المحاضرة دي، بنفس صياغته، وتحتها سطر عربي، والإجابة الصحيحة مع سببها. كل إجابة هنا اتحسبت بالكود.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">19 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Three processes arrive simultaneously: P1 (BT=16), P2 (BT=4), P3 (BT=4). Using FCFS (order P1, P2, P3), what is the average waiting time?</span><span class="ar-q">FCFS بترتيب P1 ثم P2 ثم P3: متوسط وقت الانتظار كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 12</span></li><li class="opt"><span class="ltr">B) 8</span></li><li class="opt"><span class="ltr">C) 16</span></li><li class="opt"><span class="ltr">D) 20</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>P1 تستنى 0، P2 تستنى 16، P3 تستنى 20 ⇒ (0+16+20)/3 = <b>12</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Three processes arrive simultaneously: P1 (BT=6), P2 (BT=18), P3 (BT=3). Using FCFS (order P1, P2, P3), what is the average turnaround time?</span><span class="ar-q">FCFS: متوسط الـ turnaround time كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 19</span></li><li class="opt"><span class="ltr">B) 15</span></li><li class="opt"><span class="ltr">C) 23</span></li><li class="opt"><span class="ltr">D) 27</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الـ completion: 6 · 24 · 27 ⇒ TAT نفسها (arrival = 0) ⇒ (6+24+27)/3 = <b>19</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">FCFS: P1 (AT=0, BT=5), P2 (AT=2, BT=7), P3 (AT=3, BT=4). What is the waiting time of P2?</span><span class="ar-q">FCFS: وقت انتظار P2 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 3</span></li><li class="opt"><span class="ltr">B) 5</span></li><li class="opt"><span class="ltr">C) 0</span></li><li class="opt"><span class="ltr">D) 7</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>P1 من 0 لـ 5، فـ P2 بتبدأ 5. WT = 5 − 2 = <b>3</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">FCFS: P1 (AT=0, BT=8), P2 (AT=1, BT=3), P3 (AT=4, BT=6). What is the turnaround time of P3?</span><span class="ar-q">FCFS: الـ turnaround بتاع P3 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 13</span></li><li class="opt"><span class="ltr">B) 9</span></li><li class="opt"><span class="ltr">C) 17</span></li><li class="opt"><span class="ltr">D) 6</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P1 (0-8) · P2 (8-11) · P3 (11-17). TAT = 17 − 4 = <b>13</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Four processes arrive simultaneously: P1 (BT=9), P2 (BT=5), P3 (BT=7), P4 (BT=3). Using FCFS, what is the completion time of P3?</span><span class="ar-q">FCFS: وقت انتهاء P3 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 21</span></li><li class="opt"><span class="ltr">B) 14</span></li><li class="opt"><span class="ltr">C) 24</span></li><li class="opt"><span class="ltr">D) 9</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>9 + 5 = 14، وبعدها P3 مدتها 7 ⇒ completion = <b>21</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">Four processes arrive simultaneously: P1 (BT=7), P2 (BT=2), P3 (BT=5), P4 (BT=10). Using non-preemptive SJF, what is the average waiting time?</span><span class="ar-q">SJF غير استباقي: متوسط وقت الانتظار كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 5.75</span></li><li class="opt"><span class="ltr">B) 4</span></li><li class="opt"><span class="ltr">C) 7.25</span></li><li class="opt"><span class="ltr">D) 6.5</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P2(2) · P3(5) · P1(7) · P4(10). الأوقات: 0 · 2 · 7 · 14 ⇒ (0+2+7+14)/4 = <b>5.75</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">P1 (AT=0, BT=8), P2 (AT=2, BT=4), P3 (AT=3, BT=2), P4 (AT=5, BT=5). Using non-preemptive SJF, what is the average turnaround time?</span><span class="ar-q">SJF غير استباقي: متوسط الـ turnaround كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 10.25</span></li><li class="opt"><span class="ltr">B) 8.5</span></li><li class="opt"><span class="ltr">C) 12</span></li><li class="opt"><span class="ltr">D) 9.75</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P1(0-8) · P3(8-10) · P2(10-14) · P4(14-19). TAT: 8 · 12 · 7 · 14 ⇒ المتوسط <b>10.25</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">P1 (AT=0, BT=9), P2 (AT=1, BT=5), P3 (AT=3, BT=2), P4 (AT=5, BT=4). Using preemptive SJF (SRTF), what is the average waiting time?</span><span class="ar-q">SRTF: متوسط وقت الانتظار كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 4</span></li><li class="opt"><span class="ltr">B) 2.75</span></li><li class="opt"><span class="ltr">C) 5.5</span></li><li class="opt"><span class="ltr">D) 3.25</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: P1(0-1) · P2(1-3) · P3(3-5) · P2(5-8) · P4(8-12) · P1(12-18). WT: P1=9 · P2=2 · P3=0 · P4=3 ⇒ <b>4</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">P1 (AT=0, BT=10), P2 (AT=2, BT=6), P3 (AT=5, BT=2), P4 (AT=7, BT=4). Using SRTF, what is the completion time of P3?</span><span class="ar-q">SRTF: وقت انتهاء P3 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 7</span></li><li class="opt"><span class="ltr">B) 5</span></li><li class="opt"><span class="ltr">C) 10</span></li><li class="opt"><span class="ltr">D) 14</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>P3 توصل في 5 ومدتها 2 وبتسحب الـ CPU على طول ⇒ تخلص في <b>7</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Four processes arrive simultaneously: P1 (BT=3), P2 (BT=6), P3 (BT=1), P4 (BT=4). Using non-preemptive SJF, what is the waiting time of P2?</span><span class="ar-q">SJF غير استباقي: وقت انتظار P2 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 8</span></li><li class="opt"><span class="ltr">B) 4</span></li><li class="opt"><span class="ltr">C) 6</span></li><li class="opt"><span class="ltr">D) 1</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P3(1) · P1(3) · P4(4) · P2(6) ⇒ P2 تستنى 1+3+4 = <b>8</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">Three processes arrive simultaneously: P1 (BT=14), P2 (BT=6), P3 (BT=10). Using Round Robin with q=5, what is the average waiting time?</span><span class="ar-q">RR بـ quantum = 5: متوسط وقت الانتظار كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 15.67</span></li><li class="opt"><span class="ltr">B) 12</span></li><li class="opt"><span class="ltr">C) 18.33</span></li><li class="opt"><span class="ltr">D) 10</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: P1(0-5) · P2(5-10) · P3(10-15) · P1(15-20) · P2(20-21) · P3(21-26) · P1(26-30). الانتهاء: 30 · 21 · 26 ⇒ WT: 16 · 15 · 16 ⇒ المتوسط <b>15.67</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">Three processes arrive simultaneously: P1 (BT=24), P2 (BT=8), P3 (BT=16). Using Round Robin with q=8, what is the average turnaround time?</span><span class="ar-q">RR بـ quantum = 8: متوسط الـ turnaround كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 34.67</span></li><li class="opt"><span class="ltr">B) 28</span></li><li class="opt"><span class="ltr">C) 40</span></li><li class="opt"><span class="ltr">D) 30.67</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: P1(0-8) · P2(8-16) · P3(16-24) · P1(24-32) · P3(32-40) · P1(40-48). الانتهاء: 48 · 16 · 40 ⇒ TAT: 48 · 16 · 40 ⇒ المتوسط <b>34.67</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Four processes arrive simultaneously: P1 (BT=17), P2 (BT=9), P3 (BT=13), P4 (BT=6). Using Round Robin with q=7, what is the completion time of P2?</span><span class="ar-q">RR بـ quantum = 7: وقت انتهاء P2 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 36</span></li><li class="opt"><span class="ltr">B) 27</span></li><li class="opt"><span class="ltr">C) 42</span></li><li class="opt"><span class="ltr">D) 14</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: P1(0-7) · P2(7-14) · P3(14-21) · P4(21-27) · P1(27-34) · P2(34-36) ⇒ P2 خلصت في <b>36</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">Three processes arrive simultaneously: P1 (BT=11), P2 (BT=5), P3 (BT=8). Using Round Robin with q=4, what is the waiting time of P3?</span><span class="ar-q">RR بـ quantum = 4: وقت انتظار P3 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 13</span></li><li class="opt"><span class="ltr">B) 8</span></li><li class="opt"><span class="ltr">C) 17</span></li><li class="opt"><span class="ltr">D) 4</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: P1(0-4) · P2(4-8) · P3(8-12) · P1(12-16) · P2(16-17) · P3(17-21) · P1(21-24). P3 خلصت في 21 وburst 8 ⇒ WT = 21 − 8 = <b>13</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">Four processes arrive simultaneously: P1 (BT=9, Priority=3), P2 (BT=2, Priority=1), P3 (BT=5, Priority=4), P4 (BT=3, Priority=2). Using non-preemptive priority, what is the average waiting time?</span><span class="ar-q">Priority غير استباقي: متوسط وقت الانتظار كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 5.25</span></li><li class="opt"><span class="ltr">B) 4</span></li><li class="opt"><span class="ltr">C) 6.5</span></li><li class="opt"><span class="ltr">D) 7</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P2(1) · P4(2) · P1(3) · P3(4). WT: 0 · 2 · 5 · 10 ⇒ المتوسط <b>5.25</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">P1 (BT=7, Priority=2), P2 (BT=4, Priority=4), P3 (BT=10, Priority=1), P4 (BT=5, Priority=3). Using non-preemptive priority, what is the average turnaround time?</span><span class="ar-q">Priority غير استباقي: متوسط الـ turnaround كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 18.75</span></li><li class="opt"><span class="ltr">B) 15</span></li><li class="opt"><span class="ltr">C) 21.5</span></li><li class="opt"><span class="ltr">D) 16.25</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P3(1) · P1(2) · P4(3) · P2(4). TAT: 10 · 21 · 17 · 27 ⇒ المتوسط <b>18.75</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">P1 (BT=6, Priority=3), P2 (BT=3, Priority=1), P3 (BT=8, Priority=4), P4 (BT=4, Priority=2). Using non-preemptive priority, what is the completion time of P1?</span><span class="ar-q">Priority غير استباقي: وقت انتهاء P1 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 13</span></li><li class="opt"><span class="ltr">B) 7</span></li><li class="opt"><span class="ltr">C) 21</span></li><li class="opt"><span class="ltr">D) 9</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الترتيب: P2(3) · P4(4) · P1(6) ⇒ completion = 3+4+6 = <b>13</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">P1 (AT=0, BT=8, Priority=3), P2 (AT=1, BT=4, Priority=2), P3 (AT=3, BT=2, Priority=1), P4 (AT=5, BT=5, Priority=4). Using preemptive priority, what is the average waiting time?</span><span class="ar-q">Priority استباقي: متوسط وقت الانتظار كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 4.25</span></li><li class="opt"><span class="ltr">B) 3</span></li><li class="opt"><span class="ltr">C) 5.5</span></li><li class="opt"><span class="ltr">D) 2.75</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>الجدول: P1(0-1) · P2(1-3) · P3(3-5) · P2(5-7) · P4(7-12) · P1(12-18). WT: 6 · 2 · 0 · 9 ⇒ <b>4.25</b>.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 19</span><span class="qs"><span class="en-q">P1 (AT=0, BT=6, Priority=2), P2 (AT=2, BT=5, Priority=1), P3 (AT=4, BT=3, Priority=4), P4 (AT=5, BT=4, Priority=3). Using preemptive priority, what is the completion time of P2?</span><span class="ar-q">Priority استباقي: وقت انتهاء P2 كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) 7</span></li><li class="opt"><span class="ltr">B) 5</span></li><li class="opt"><span class="ltr">C) 9</span></li><li class="opt"><span class="ltr">D) 12</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>P2 بتسحب الـ CPU في 2، وتخلص في <b>7</b>.</p></div></details></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/interactive.js"></script>
+</body>
+</html>
