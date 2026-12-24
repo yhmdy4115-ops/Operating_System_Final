@@ -53,6 +53,7 @@
 <a href="#p-recipe">طريقة بناء الجدول: 4 خطوات</a>
 <a href="#p-algos">الخوارزميات التلاتة: قاعدة كل واحدة</a>
 <a href="#p-doctor">سؤال د. وائل: الـ string كامل في 3 فريمات</a>
+<a href="#p-play">جرّب بنفسك: امشي على الـ string خطوة خطوة</a>
 <a href="#p-belady">Belady's Anomaly: لما زيادة الفريمات تزوّد الـ faults</a>
 <a href="#p-sheet">سؤال الشيت: من فريم واحد لـ 7 فريمات</a>
 <a href="#p-calc">أساسيات الحساب اللي بتيجي في الـ MCQ</a>
@@ -71,7 +72,7 @@
   <div class="scrim" id="scrim"></div>
 
   <main class="content">
-<div class="hero" id="top"><span class="eyebrow">LECTURES 8–9 · 9 MARKS</span><h1>Memory &amp; Page Replacement</h1><p class="lead">من العنوان المنطقي اللي الـ CPU بيولّده، لحد الـ page fault والـ victim اللي بنختاره. وآخر جزء في المحاضرة، الـ <b>Page Replacement</b>، هو السؤال المقالي التاني في الورقة: 9 درجات، 3 خوارزميات على نفس الـ reference string.</p><div class="chips"><span class="chip"><span class="n">9</span> درجات مقالي</span><span class="chip t"><span class="n">20</span> MCQ</span><span class="chip v"><span class="n">11</span> قسم</span></div><div class="pbar" data-pagebar="page-replacement"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<div class="hero" id="top"><span class="eyebrow">LECTURES 8–9 · 9 MARKS</span><h1>Memory &amp; Page Replacement</h1><p class="lead">من العنوان المنطقي اللي الـ CPU بيولّده، لحد الـ page fault والـ victim اللي بنختاره. وآخر جزء في المحاضرة، الـ <b>Page Replacement</b>، هو السؤال المقالي التاني في الورقة: 9 درجات، 3 خوارزميات على نفس الـ reference string.</p><div class="chips"><span class="chip"><span class="n">9</span> درجات مقالي</span><span class="chip t"><span class="n">20</span> MCQ</span><span class="chip v"><span class="n">12</span> قسم</span></div><div class="pbar" data-pagebar="page-replacement"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
 <section class="sec" id="p-why"><div class="sec-head"><span class="sec-num">01</span><h2>السؤال ده 9 درجات: 3 خوارزميات × 3 درجات</h2><button class="mark" data-mark="page-replacement#p-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
 <p>السؤال التاني في الورقة بيجيب لك reference string وعدد فريمات، وبعدين:</p>
 <div class="qbox">1- Calculate the number of page faults using FIFO, Optimal, and LRU algorithms; (Using 3 Frames)
@@ -142,7 +143,41 @@
 </div>
 <p>عشان تتأكد إنك مشيت صح: الـ Optimal بيطلع دايماً أقل رقم أو يساويه، لأن مفيش خوارزمية تعرف المستقبل زيه. لو طلع عندك Optimal أكبر من LRU، يبقى فيه غلط في الجدول.</p>
 </section>
-<section class="sec" id="p-belady"><div class="sec-head"><span class="sec-num">07</span><h2>Belady's Anomaly: لما زيادة الفريمات تزوّد الـ faults</h2><button class="mark" data-mark="page-replacement#p-belady" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<section class="sec" id="p-play"><div class="sec-head"><span class="sec-num">07</span><h2>جرّب بنفسك: امشي على الـ string خطوة خطوة</h2><button class="mark" data-mark="page-replacement#p-play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>نفس الخوارزميات اللي فوق، بس هنا أنت اللي بتحركها. اختار الخوارزمية والفريمات، واضغط «التالي» وتابع الفريمات والـ victim والعدّاد بيتغيروا قدامك، مع سطر بيقول ليه الصفحة دي هي اللي خرجت.</p>
+
+<div class="play" id="prPlay">
+  <div class="play-head"><span class="play-tag">تجربة تفاعلية</span>
+    <p class="play-tip">اختار الخوارزمية وعدد الفريمات، واضغط «التالي» خطوة خطوة. جرّب نفس الـ string بـ FIFO و LRU وشوف مين بيطرد إيه. وجرّب 4 فريمات بدل 3 على نفس الـ string.</p>
+  </div>
+  <div class="pr-ctl">
+    <div class="seg" role="group" aria-label="الخوارزمية">
+      <button type="button" class="seg-b on" data-algo="fifo">FIFO</button>
+      <button type="button" class="seg-b" data-algo="opt">Optimal</button>
+      <button type="button" class="seg-b" data-algo="lru">LRU</button>
+    </div>
+    <label class="av-in">فريمات<input class="pin" id="prFrames" type="number" min="1" max="7" value="3"></label>
+  </div>
+  <label class="pr-ref">الـ reference string (أرقام بينهم مسافة)<input id="prRef" type="text" value="7 0 1 2 0 3 0 4 2 3 0 3 0 3 2 1 2 0 1 7 0 1"></label>
+  <div class="pr-stage">
+    <div id="prStrip" class="refstrip"></div>
+    <div id="prFramesBox" class="frames"></div>
+    <div id="prVerdict" class="pr-verdict"></div>
+    <div id="prWhy" class="pr-why"></div>
+    <div id="prCounts" class="pr-counts"></div>
+  </div>
+  <div class="pr-btns">
+    <button type="button" class="btn sm" id="prPrev">رجّع</button>
+    <button type="button" class="btn pri sm" id="prNext">التالي</button>
+    <button type="button" class="btn sm" id="prReset">من الأول</button>
+  </div>
+</div>
+<div class="tip" data-label="جرّب الحاجات دي">
+<p><b>1)</b> خلّي الفريمات 3 وبدّل بين FIFO و LRU على نفس الـ string: الاتنين بيدّوا نفس الرقم؟ وليه؟</p>
+<p><b>2)</b> زوّد الفريمات لـ 4 في FIFO، وشوف العدّاد بيقل ولا بيزيد. ده الـ Belady اللي في القسم اللي جاي.</p>
+<p><b>3)</b> امسح الـ string واكتب واحد من عندك، وتأكد إن الـ Optimal دايمًا أقل رقم أو يساويه.</p>
+</div></section>
+<section class="sec" id="p-belady"><div class="sec-head"><span class="sec-num">08</span><h2>Belady's Anomaly: لما زيادة الفريمات تزوّد الـ faults</h2><button class="mark" data-mark="page-replacement#p-belady" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
 <p>البديهي إنك لو زوّدت فريمات، الأخطاء تقل. في <b>FIFO</b> ده مش مضمون. نفس الـ string، 3 فريمات، وبعدين 4، وشوف:</p>
 <div class="refstring"><span>1</span><span>2</span><span>3</span><span>4</span><span>1</span><span>2</span><span>5</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
 <h3>FIFO بـ 3 فريمات (9 faults)</h3>
@@ -156,7 +191,7 @@
 <div class="note" data-label="اللي بيتسأل في الامتحان">
 <p><b>What is Belady's anomaly?</b> زيادة عدد الفريمات بتزوّد عدد الـ page faults. بيحصل في FIFO، ومابيحصلش في LRU ولا Optimal. ولو السؤال عايز مثال: نفس الـ string اللي فوق، 3 فريمات = 9، و4 فريمات = 10.</p>
 </div></section>
-<section class="sec" id="p-sheet"><div class="sec-head"><span class="sec-num">08</span><h2>سؤال الشيت: من فريم واحد لـ 7 فريمات</h2><button class="mark" data-mark="page-replacement#p-sheet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<section class="sec" id="p-sheet"><div class="sec-head"><span class="sec-num">09</span><h2>سؤال الشيت: من فريم واحد لـ 7 فريمات</h2><button class="mark" data-mark="page-replacement#p-sheet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
 <p>السؤال التاني في ملف الدكتور:</p>
 <div class="qbox">Consider the following page reference string: 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6.<br>
 How many page faults would occur for LRU, FIFO and Optimal, assuming one, two, three, four, five, six, or seven frames? All frames are initially empty.
@@ -180,7 +215,7 @@ How many page faults would occur for LRU, FIFO and Optimal, assuming one, two, t
   <li><b>FIFO</b> هو اللي فيه الحركة الغريبة: من 5 لـ 6 فريمات الرقم فضل 10 زي ما هو، يعني الفريم الزيادة مارجّعش أي مكسب. وفي نفس الوقت LRU نزل من 8 لـ 7، و Optimal كان 7 في الحالتين.</li>
 </ul>
 </section>
-<section class="sec" id="p-calc"><div class="sec-head"><span class="sec-num">09</span><h2>أساسيات الحساب اللي بتيجي في الـ MCQ</h2><button class="mark" data-mark="page-replacement#p-calc" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<section class="sec" id="p-calc"><div class="sec-head"><span class="sec-num">10</span><h2>أساسيات الحساب اللي بتيجي في الـ MCQ</h2><button class="mark" data-mark="page-replacement#p-calc" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
 <p>ده مش جزء من سؤال المقالي، ده الحسابات اللي بتتسأل في الـ MCQ. كلها قواعد صغيرة، وأغلب الأخطاء فيها من استعجال مش من فهم.</p>
 <h3>1) رقم الصفحة والـ offset</h3>
 <p><b>p = العنوان ÷ مقاس الصفحة</b> (قسمة صحيحة بدون باقي)، و <b>d = الباقي</b> (mod). الـ p هو الصفحة، والـ d هو المكان جواها.</p>
@@ -198,7 +233,7 @@ How many page faults would occur for LRU, FIFO and Optimal, assuming one, two, t
 <div class="tip" data-label="الخلاصة اللي تتسأل">
 <p>Paging بيمنع <b>external</b> fragmentation وبيعمل <b>internal</b>. Segmentation العكس. الـ page هو البلوك المنطقي والـ frame هو البلوك الفيزيائي، وبنفس المقاس. ومقاس الصفحة قوة 2 عشان العنوان يتقسم بتات من غير حساب.</p>
 </div></section>
-<section class="sec" id="p-recap"><div class="sec-head"><span class="sec-num">10</span><h2>ملخص المحاضرة قبل ما تقفل</h2><button class="mark" data-mark="page-replacement#p-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="recap"><h4>الصورة الكبيرة في 5 سطور</h4>
+<section class="sec" id="p-recap"><div class="sec-head"><span class="sec-num">11</span><h2>ملخص المحاضرة قبل ما تقفل</h2><button class="mark" data-mark="page-replacement#p-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="recap"><h4>الصورة الكبيرة في 5 سطور</h4>
 <ol>
   <li>البرنامج بيشتغل بعناوين <b>منطقية</b>، والـ <b>MMU</b> بيترجمها لعناوين فيزيائية وقت التشغيل.</li>
   <li>التخصيص المتصل بسيط، بس بيخلّي الذاكرة مقطّعة (<b>external fragmentation</b>).</li>
@@ -223,7 +258,7 @@ How many page faults would occur for LRU, FIFO and Optimal, assuming one, two, t
   <li><b>تكتب الرقم من غير جدول.</b> الدرجة على الخطوات.</li>
 </ul>
 <div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>كل الجدول بيمشي بقاعدتين: <b>أول وصول = fault</b>، و<b>الصفحة الموجودة = hit</b>. والفرق بين التلات خوارزميات هو <b>مين اللي بيخرج</b>: FIFO أقدم <b>دخول</b>، LRU أقدم <b>استخدام</b>، Optimal الأبعد <b>استخداماً في المستقبل</b>. وامشي على الـ string رقم رقم، وعدّ الـ Fault في الآخر.</p></div></section>
-<section class="sec" id="p-qa"><div class="sec-head"><span class="sec-num">11</span><h2>أسئلة الامتحان بإجاباتها</h2><button class="mark" data-mark="page-replacement#p-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><p>سؤال مقالي جديد تحلّه بإيدك (والإجابة كاملة تحت)، وبعده أسئلة الاختيار من متعدد بتاعة المحاضرتين 8 و9.</p>
+<section class="sec" id="p-qa"><div class="sec-head"><span class="sec-num">12</span><h2>أسئلة الامتحان بإجاباتها</h2><button class="mark" data-mark="page-replacement#p-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><p>سؤال مقالي جديد تحلّه بإيدك (والإجابة كاملة تحت)، وبعده أسئلة الاختيار من متعدد بتاعة المحاضرتين 8 و9.</p>
 <div class="qhead"><h3>أسئلة مقالي</h3><span class="qscore">3 أسئلة</span></div>
 <details class="qa-box"><summary><span class="qtag">ESSAY</span><span class="qs"><span class="en-q">1- Calculate the number of page faults using FIFO, Optimal, and LRU. Reference string: 4, 1, 2, 4, 2, 3, 1, 5, 4, 2, 1, 3 (3 frames).</span><span class="ar-q">احسب عدد الـ page faults بالتلات خوارزميات على الـ string ده بـ 3 فريمات.</span></span></summary>
 <div class="qa-body">
@@ -279,5 +314,6 @@ How many page faults would occur for LRU, FIFO and Optimal, assuming one, two, t
 
 <script src="assets/search-index.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/interactive.js"></script>
 </body>
 </html>
