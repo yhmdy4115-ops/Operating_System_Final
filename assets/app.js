@@ -198,6 +198,26 @@
   });
   paintProgress();
 
+  /* ---------------- collapsible sidebar ---------------- */
+  var LS_SIDE = 'osfinal.v1.side';
+  var sideBtn = $('#sideBtn'), sideHandle = $('#sideHandle');
+
+  function applySide(hidden) {
+    document.documentElement.classList.toggle('side-hidden', hidden);
+    try { localStorage.setItem(LS_SIDE, hidden ? 'true' : 'false'); } catch (e) {}
+    if (sideBtn) {
+      sideBtn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      sideBtn.setAttribute('aria-label', hidden ? 'إظهار القائمة' : 'إخفاء القائمة');
+      sideBtn.setAttribute('title', hidden ? 'إظهار القائمة' : 'إخفاء القائمة');
+    }
+  }
+
+  applySide(document.documentElement.classList.contains('side-hidden'));
+  if (sideBtn) sideBtn.addEventListener('click', function () {
+    applySide(!document.documentElement.classList.contains('side-hidden'));
+  });
+  if (sideHandle) sideHandle.addEventListener('click', function () { applySide(false); });
+
   /* ---------------- theme (light / dark) ---------------- */
   var LS_THEME = 'osfinal.v1.theme';
   var themeBtn = $('#themeBtn');
