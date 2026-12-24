@@ -198,18 +198,77 @@
   });
   paintProgress();
 
-  /* ---------------- english-only mode ---------------- */
-  var enBtn = $('#enBtn');
-  var enOn = readJSON(LS_EN, false);
-  function applyEn(on) {
-    document.body.classList.toggle('en-only', on);
-    if (enBtn) enBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  /* ---------------- theme (light / dark) ---------------- */
+  var LS_THEME = 'osfinal.v1.theme';
+  var themeBtn = $('#themeBtn');
+
+  function applyTheme(mode) {
+    var light = mode === 'light';
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    writeJSON(LS_THEME, light ? 'light' : 'dark');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
+      themeBtn.setAttribute('aria-label', light ? 'الوضع الغامق' : 'الوضع الفاتح');
+      themeBtn.setAttribute('title', light ? 'الوضع الغامق' : 'الوضع الفاتح');
+    }
   }
-  applyEn(!!enOn);
+
+  var storedTheme = readJSON(LS_THEME, null);
+  applyTheme(storedTheme === 'light' ? 'light' : 'dark');
+
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    applyTheme(light ? 'dark' : 'light');
+  });
+
+  /* ---------------- english mode ---------------- */
+  var enBtn = $('#enBtn');
+  var DICT = {
+    'الصفحات': 'Pages',
+    'المحاضرات': 'Lectures',
+    'في الصفحة دي': 'On this page',
+    'الرئيسية': 'Home',
+    'فتح الفولدر كله': 'Open folder',
+    'افتح الكل': 'Expand all',
+    'اقفل الكل': 'Collapse all',
+    'اضغط على أي عقدة تفتحها': 'Tap any node to open it',
+    'كل جزء بيتنزّل لوحده، تشوفه على الموبايل في أي وقت من غير إنترنت.': 'Each clip downloads on its own and plays offline.',
+    'تم': 'Done',
+    'تحميل': 'Download',
+    'فتح': 'Open',
+    'بحث في المحتوى': 'Search'
+  };
+
+  function swapText(el, on) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var node = el.childNodes[i];
+      if (node.nodeType !== 3) continue;
+      var txt = node.nodeValue.trim();
+      if (!txt) continue;
+      if (!node.__ar) node.__ar = txt;
+      var en = DICT[node.__ar];
+      if (!en) continue;
+      node.nodeValue = on ? en : node.__ar;
+    }
+  }
+
+  function applyEn(on) {
+    document.documentElement.classList.toggle('pre-en', on);
+    document.body.classList.toggle('en-only', on);
+    writeJSON(LS_EN, on);
+    if (enBtn) {
+      enBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      enBtn.setAttribute('aria-label', on ? 'التبديل للعربي' : 'إخفاء الشرح العربي');
+    }
+    var targets = $$('.gl, .nav-link .nm, .mark, .dl-btn, .open-btn, .mm-btn, .mm-hint, .vhint, #searchBtn');
+    targets.forEach(function (el) { swapText(el, on); });
+    var si = $('#searchInput');
+    if (si) si.placeholder = on ? 'Search the pages…' : 'دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)';
+  }
+
+  applyEn(document.documentElement.classList.contains('pre-en'));
   if (enBtn) enBtn.addEventListener('click', function () {
-    enOn = !document.body.classList.contains('en-only');
-    writeJSON(LS_EN, enOn);
-    applyEn(enOn);
+    applyEn(!document.documentElement.classList.contains('pre-en'));
   });
 
   /* ---------------- MCQs ---------------- */
