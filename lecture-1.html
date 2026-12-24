@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 1 · مقدمة في الـ Operating System | مراجعة OS</title>
+<meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالمصري، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(JSON.parse(localStorage.getItem('osfinal.v1.en'))){document.documentElement.className+=' pre-en';}}catch(e){}</script>
+</head>
+<body data-page="lecture-1">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">OS</span>
+    <span class="bt"><b>مراجعة OS</b><span>OPERATING SYSTEMS · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="enBtn" aria-label="إخفاء الشرح العربي" aria-pressed="false" style="font-family:var(--f-la);font-size:12px;font-weight:700">EN</button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+<a class="nav-link active" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · الأساسيات</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 · الذاكرة</span><span class="tag">8 أسئلة</span></a>
+<a class="nav-link" href="lecture-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 9 · Page Replacement</span><span class="tag">9 درجات</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l1-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l1-map">المحاضرة في نظرة واحدة</a>
+<a href="#l1-def">الـ OS يعني إيه، وبيعمل إيه</a>
+<a href="#l1-comp">مكونات الحاسب الأربعة</a>
+<a href="#l1-types">أنواع أنظمة التشغيل</a>
+<a href="#l1-layers">طبقات سوفت وير النظام</a>
+<a href="#l1-org">تنظيم الحاسب: bus و controller و driver</a>
+<a href="#l1-int">الـ Interrupt: النظام كله مبني عليه</a>
+<a href="#l1-cycle">الـ Interrupt handling: PC و vector و ISR</a>
+<a href="#l1-storage">هرمية التخزين: سرعة وسعة وسعر</a>
+<a href="#l1-recap">ملخص المحاضرة قبل ما تقفل</a>
+<a href="#l1-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div>
+<div class="nav-group"><p class="gl">محاضرات لسه</p>
+<span class="nav-link dim"><span class="n">2</span><span class="nm" style="padding-inline-start:2px">أنواع الأنظمة و Dual-mode</span><span class="tag soon">قريبًا</span></span>
+<span class="nav-link dim"><span class="n">3</span><span class="nm" style="padding-inline-start:2px">خدمات النظام و System Calls</span><span class="tag soon">قريبًا</span></span>
+<span class="nav-link dim"><span class="n">4</span><span class="nm" style="padding-inline-start:2px">العمليات و PCB</span><span class="tag soon">قريبًا</span></span>
+<span class="nav-link dim"><span class="n">5</span><span class="nm" style="padding-inline-start:2px">CPU Scheduling</span><span class="tag soon">قريبًا</span></span>
+</div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. وائل وملفات الـ Summary والـ MCQs وملف المراجعة النهائي.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">LECTURE 1 · BASIC CONCEPTS</span><h1>مقدمة في الـ Operating System</h1><p class="lead">أول محاضرة بتبني كل اللي بعدها: يعني إيه نظام تشغيل، مكونات الحاسب، طبقات السوفت وير، والـ <b>interrupt</b> اللي النظام كله مبني عليه، وهرمية التخزين. المحاضرة دي أسئلتها <b>مباشرة</b>: تعريفات ومقارنات، مش حسابات.</p><div class="chips"><span class="chip"><span class="n">20</span> MCQ</span><span class="chip t"><span class="n">9</span> أقسام</span><span class="chip v"><span class="n">سلايدات</span> ود. وائل</span></div><div class="pbar" data-pagebar="lecture-1"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="l1-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2><button class="mark" data-mark="lecture-1#l1-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>محاضرة 1 مش فيها حسابات ولا خوارزميات. كل أسئلتها <b>تعريفات ومقارنات</b>، وكلها من السلايدات حرفياً:</p>
+<ul>
+  <li><b>تعريف الـ OS</b> ووظايفه الخمسة.</li>
+  <li><b>الأربعة مكونات</b> للحاسب، وإيه اللي مش منهم (زي الـ middleware).</li>
+  <li><b>أنواع الأنظمة</b>: desktop، mobile، server، real-time، embedded.</li>
+  <li><b>الطبقات</b>: kernel مقابل system programs مقابل middleware.</li>
+  <li><b>Controller</b> (هاردوير) مقابل <b>driver</b> (سوفت وير).</li>
+  <li><b>Interrupt</b>: hardware مقابل software، والـ PC والـ vector والـ ISR.</li>
+  <li><b>هرمية التخزين</b>: الأسرع والأصغر، والـ volatile.</li>
+</ul>
+<div class="tip" data-label="أسرع طريقة تثبّت المحاضرة">
+<p>الأسئلة كلها بتحوم حوالين <b>فروق</b>: هاردوير/سوفت وير، kernel/برنامج عادي، hardware/software interrupt، volatile/non-volatile. لو عرفت الفرق، الإجابة بتظهر لوحدها.</p>
+</div></section>
+<section class="sec" id="l1-map"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرة في نظرة واحدة</h2><button class="mark" data-mark="lecture-1#l1-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>افتح أي عقدة بالضغط عليها. اللي بلون مختلف بيوديك للشرح بتاعه.</p>
+<div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">محاضرة 1 · أساسيات الـ OS</div><div class="mm-tree"><details class="mm-node" open><summary>تعريف الـ OS</summary><div class="mm-kids"><span class="mm-leaf">سوفت وير نظامي بيدير الهاردوير والسوفت وير</span><span class="mm-leaf">خمس وظايف: hardware · software · resources · services · interface</span><span class="mm-leaf">«مدير الحاسب»</span></div></details><details class="mm-node"><summary>مكونات الحاسب الأربعة</summary><div class="mm-kids"><span class="mm-leaf">Hardware · OS · Application programs · Users</span><span class="mm-leaf">الـ OS بيوزّع استخدام الهاردوير بين التطبيقات والمستخدمين</span></div></details><details class="mm-node"><summary>أنواع أنظمة التشغيل</summary><div class="mm-kids"><span class="mm-leaf">Desktop · Mobile · Server</span><span class="mm-leaf">Real-Time (RTOS) · Embedded</span></div></details><details class="mm-node"><summary>طبقات سوفت وير النظام</summary><div class="mm-kids"><span class="mm-leaf">Kernel: الشغال طول الوقت</span><span class="mm-leaf">System programs · Middleware · Application programs</span></div></details><details class="mm-node"><summary>تنظيم الحاسب</summary><div class="mm-kids"><span class="mm-leaf">CPU و device controllers على bus مشترك</span><span class="mm-leaf">Controller = هاردوير · Driver = سوفت وير</span><span class="mm-leaf">local buffer لكل controller</span></div></details><details class="mm-node"><summary>الـ Interrupt</summary><div class="mm-kids"><span class="mm-leaf">Hardware مقابل Software (trap/exception)</span><a class="mm-leaf" href="#l1-cycle">دورة I/O كاملة بست خطوات</a><a class="mm-leaf" href="#l1-handle">PC · interrupt vector · ISR</a></div></details><details class="mm-node"><summary>هرمية التخزين</summary><div class="mm-kids"><span class="mm-leaf">Registers → Cache → RAM → Secondary → Tertiary</span><span class="mm-leaf">كل ما تنزل: سعة أكبر وسرعة أقل</span><span class="mm-leaf">Volatile مقابل Non-volatile</span></div></details></div></div>
+<h3>مواد المحاضرة الأصلية</h3>
+<div class="media"><div class="media-item"><span class="mi-ic">▶</span><span class="mi-body"><b>فيديو محاضرة 1</b><span>MP4 · 247 MB · تنزيل مباشر</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1CmHrUAjq6ZzSggO1IrQVJ8Nf34SncZUk&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1CmHrUAjq6ZzSggO1IrQVJ8Nf34SncZUk/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▤</span><span class="mi-body"><b>سلايدات محاضرة 1</b><span>PowerPoint · 8.6 MB · المرجع الأساسي</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=11_Omk1AwmWI_lLIu2oEVlN9TiGihqxR0&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/11_Omk1AwmWI_lLIu2oEVlN9TiGihqxR0/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▥</span><span class="mi-body"><b>ملخص د. وائل + MCQs · محاضرة 1</b><span>PDF · 20 سؤال بإجاباتهم</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1m7UNwPpWW0YYBF-8-2mRML8zHSP4SBTC&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1m7UNwPpWW0YYBF-8-2mRML8zHSP4SBTC/view" target="_blank" rel="noopener">فتح</a></span></div></div></section>
+<section class="sec" id="l1-def"><div class="sec-head"><span class="sec-num">03</span><h2>الـ OS يعني إيه، وبيعمل إيه</h2><button class="mark" data-mark="lecture-1#l1-def" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>التعريف الحرفي في السلايد:</p>
+<div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
+<p>An Operating System (OS) is <b>system software</b> that manages computer hardware and software resources and provides services for application programs and users.</p>
+<p>The Operating System is <b>the manager of the computer</b>.</p>
+</div>
+<p>ومن التعريف ده بيطلع خمس وظايف، كل واحدة كلمة زيادة:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الوظيفة</th><th>معناها</th></tr></thead><tbody><tr><th class="txt"><span class="en">Manages hardware</span></th><td class="txt">بيتحكم في الـ <span class="en">CPU</span> والذاكرة والتخزين وأجهزة الـ <span class="en">I</span>/<span class="en">O</span></td></tr><tr><th class="txt"><span class="en">Manages software</span></th><td class="txt">بيتحكم في طريقة تشغيل البرامج</td></tr><tr><th class="txt"><span class="en">Manages resources</span></th><td class="txt">بيقرر الموارد تتقسم بين البرامج إزاي</td></tr><tr><th class="txt"><span class="en">Provides services</span></th><td class="txt">بيخلي البرامج تقرأ ملفات وتستخدم أجهزة</td></tr><tr><th class="txt"><span class="en">Provides an interface</span></th><td class="txt">واجهة بين المستخدم والبرامج والجهاز</td></tr></tbody></table></div><div class="warn" data-label="الفرق اللي بيتسأل">
+<p><b>Manages resources</b> غير <b>manages hardware</b>. الأولانية عن <b>التقسيم</b> بين البرامج (مين ياخد كام)، والتانية عن <b>التحكم</b> في الجهاز نفسه. سؤال «مين بيقرر الموارد تتقسم إزاي» إجابته manages resources.</p>
+</div></section>
+<section class="sec" id="l1-comp"><div class="sec-head"><span class="sec-num">04</span><h2>مكونات الحاسب الأربعة</h2><button class="mark" data-mark="lecture-1#l1-comp" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>السلايد بتقسم أي نظام حاسب لأربعة مكونات، والـ OS هو اللي بينهم:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المكوّن</th><th>دوره</th></tr></thead><tbody><tr><th class="txt"><span class="en">Hardware</span></th><td class="txt">المصادر الأساسية: <b><span class="en">CPU</span> · <span class="en">memory</span> · <span class="en">I</span>/<span class="en">O devices</span></b></td></tr><tr><th class="txt"><span class="en">Operating system</span></th><td class="txt">بيتحكم وينسّق استخدام الهاردوير بين التطبيقات والمستخدمين</td></tr><tr><th class="txt"><span class="en">Application programs</span></th><td class="txt">بتحدد طريقة استخدام الموارد لحل مشاكل المستخدم: <span class="en">word processors</span> · <span class="en">compilers</span> · <span class="en">browsers</span> · <span class="en">databases</span> · <span class="en">games</span></td></tr><tr><th class="txt"><span class="en">Users</span></th><td class="txt">الناس، والأجهزة، وأجهزة الكمبيوتر التانية</td></tr></tbody></table></div><div class="warn" data-label="الفخ في السؤال">
+<p>الـ <b>middleware</b> بيتحط غلط على إنه مكوّن خامس. هو مش من الأربعة: هو <b>طبقة سوفت وير</b> بتوصل التطبيقات بالـ OS (تفاصيلها في القسم اللي بعده).</p>
+</div></section>
+<section class="sec" id="l1-types"><div class="sec-head"><span class="sec-num">05</span><h2>أنواع أنظمة التشغيل</h2><button class="mark" data-mark="lecture-1#l1-types" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>الغرض</th><th>أمثلة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Desktop OS</span></th><td class="txt">أجهزة الكمبيوتر الشخصية واللابتوب</td><td class="txt"><span class="en">Windows</span> · <span class="en">macOS</span> · <span class="en">Linux</span></td></tr><tr><th class="txt"><span class="en">Mobile OS</span></th><td class="txt">الموبايلات والتابلت</td><td class="txt"><span class="en">Android</span> · <span class="en">iOS</span></td></tr><tr><th class="txt"><span class="en">Server OS</span></th><td class="txt">السيرفرات وخدمات الشبكة</td><td class="txt"><span class="en">Windows Server</span></td></tr><tr><th class="txt"><span class="en">Real-Time OS</span> (<span class="en">RTOS</span>)</th><td class="txt">أنظمة محتاجة استجابة <b>سريعة ومتوقعة</b></td><td class="txt"><span class="en">FreeRTOS</span> · <span class="en">VxWorks</span></td></tr><tr><th class="txt"><span class="en">Embedded OS</span></th><td class="txt">أجهزة مخصصة وأنظمة ذكية</td><td class="txt"><span class="en">Embedded Linux</span></td></tr></tbody></table></div>
+<p>خد بالك من كلمة <b>predictable</b> في الـ RTOS: مش بس «سريع»، ده كمان <b>متوقَّع</b>، يعني الاستجابة بتحصل في وقت معروف مسبقاً. وده اللي بيفرّقه عن أي نظام تاني.</p>
+</section>
+<section class="sec" id="l1-layers"><div class="sec-head"><span class="sec-num">06</span><h2>طبقات سوفت وير النظام</h2><button class="mark" data-mark="lecture-1#l1-layers" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>أربع طبقات، من جوه لبره:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الطبقة</th><th>إيه هي</th></tr></thead><tbody><tr><th class="txt"><span class="en">Kernel</span></th><td class="txt">الجزء الأساسي والشغال <b>طول الوقت</b>، بيدير الـ <span class="en">CPU</span> والذاكرة والأجهزة والحماية. «<span class="en">The one program running at all times on the computer</span>»</td></tr><tr><th class="txt"><span class="en">System programs</span></th><td class="txt">برامج بتيجي مع النظام بس <b>مش جزء من الـ <span class="en">kernel</span></b>: <span class="en">shells</span> و <span class="en">utilities</span> و <span class="en">services</span></td></tr><tr><th class="txt"><span class="en">Middleware</span></th><td class="txt">جسر بين التطبيقات والـ <span class="en">OS</span>: <span class="en">database</span> · <span class="en">networking</span> · <span class="en">messaging</span> · <span class="en">multimedia</span> · <span class="en">graphics</span></td></tr><tr><th class="txt"><span class="en">Application programs</span></th><td class="txt">برامج المستخدم العادية اللي مالهاش علاقة بتشغيل النظام نفسه: <span class="en">browsers</span> · <span class="en">games</span> · <span class="en">office</span></td></tr></tbody></table></div><div class="tip" data-label="إزاي تفرّق بينهم في سؤال">
+<p><b>Kernel</b> = شغال دايمًا وجوه النظام. <b>System programs</b> = من النظام بس مش جواه. <b>Middleware</b> = واسطة بين التطبيق والـ OS. <b>Applications</b> = بتاعة المستخدم.</p>
+</div></section>
+<section class="sec" id="l1-org"><div class="sec-head"><span class="sec-num">07</span><h2>تنظيم الحاسب: bus و controller و driver</h2><button class="mark" data-mark="lecture-1#l1-org" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>التشغيل في النظام: CPU أو أكتر، و<b>device controllers</b>، كلهم موصولين بـ <b>bus</b> مشترك بيوصلهم بالذاكرة المشتركة. والـ CPU والأجهزة بيشتغلوا <b>في نفس الوقت</b> وبيتنافسوا على دورات الذاكرة.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المفهوم</th><th>نوعه</th><th>تعريفه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Device controller</span></th><td class="txt"><b>هاردوير</b></td><td class="txt">وحدة بتفهم الإشارات الجاية والرايحة من وإلى الـ <span class="en">CPU</span></td></tr><tr><th class="txt"><span class="en">Device driver</span></th><td class="txt"><b>سوفت وير</b></td><td class="txt">برنامج بيدير ويتحكم في جهاز معين موصول بالحاسب</td></tr><tr><th class="txt"><span class="en">Local buffer</span></th><td class="txt">ذاكرة صغيرة في الـ <span class="en">controller</span></td><td class="txt">بيحفظ فيها البيانات، والـ <span class="en">I</span>/<span class="en">O</span> بيحصل من الجهاز للـ <span class="en">buffer</span> ده</td></tr><tr><th class="txt"><span class="en">Bus</span></th><td class="txt">مسار مشترك</td><td class="txt">بيوصل الـ <span class="en">CPU</span> والـ <span class="en">controllers</span> بالذاكرة</td></tr></tbody></table></div>
+<h3>خطوات التشغيل</h3>
+<ol>
+  <li>الـ CPU والأجهزة بيشتغلوا في نفس الوقت.</li>
+  <li>كل controller مسؤول عن نوع جهاز واحد.</li>
+  <li>لكل نوع controller فيه <b>device driver</b> في الـ OS بيديره.</li>
+  <li>الـ CPU بينقل البيانات من وإلى الذاكرة الرئيسية من وإلى الـ local buffers.</li>
+  <li>لما الـ controller يخلص، بيعمل <b>interrupt</b> يقول للـ CPU إنه خلص.</li>
+</ol>
+<div class="warn" data-label="السؤال اللي بيتكرر">
+<p><b>Controller = هاردوير · Driver = سوفت وير.</b> لو السؤال قال «software program that manages a device» يبقى الـ driver، ولو قال «hardware unit» يبقى الـ controller.</p>
+</div></section>
+<section class="sec" id="l1-int"><div class="sec-head"><span class="sec-num">08</span><h2>الـ Interrupt: النظام كله مبني عليه</h2><button class="mark" data-mark="lecture-1#l1-int" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>«An operating system is <b>interrupt driven</b>». الـ interrupt إشارة بتيجي للـ CPU من جهاز خارجي (غالباً I/O)، بتقوله: <b>سيب اللي في إيدك ونفّذ الجزء المناسب من نظام التشغيل</b>.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>مين بيعمله</th><th>أمثلة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Hardware interrupt</span></th><td class="txt">جهاز خارجي</td><td class="txt">ضغطة كيبورد · وصول بيانات على كارت الشبكة · انتهاء نقل من الديسك</td></tr><tr><th class="txt"><span class="en">Software interrupt</span> (<span class="en">trap</span> / <span class="en">exception</span>)</th><td class="txt">البرنامج نفسه</td><td class="txt">القسمة على صفر</td></tr></tbody></table></div>
+<h3>دورة I/O كاملة (الست خطوات)</h3>
+<ol>
+  <li>الـ CPU شغال على عملية (user process).</li>
+  <li>العملية تطلب عملية I/O.</li>
+  <li>الجهاز ينقل البيانات ويحطها في <b>local buffer</b> بتاع الـ controller.</li>
+  <li>لما النقل يخلص، الجهاز يبعت <b>interrupt</b> للـ CPU.</li>
+  <li>الـ CPU يوقف العملية الحالية وينفّذ <b>ISR</b>.</li>
+  <li>الـ CPU يرجّع العملية اللي كانت شغالة تكمل من نفس النقطة.</li>
+</ol>
+<div class="tip" data-label="الترتيب بيتسأل">
+<p>لو السؤال سأل «الـ CPU بيعمل إيه أول ما الإشارة توصل؟» الإجابة: <b>يوقف العملية الحالية</b> (مش يكملها، ومش يبدأ I/O جديد).</p>
+</div></section>
+<section class="sec" id="l1-cycle"><div class="sec-head"><span class="sec-num">09</span><h2>الـ Interrupt handling: PC و vector و ISR</h2><button class="mark" data-mark="lecture-1#l1-cycle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>عشان النظام يرجع لمكانه بعد الـ interrupt، محتاج تلات حاجات:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحاجة</th><th>إيه هي</th><th>ليه مهمة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Program Counter</span> (<span class="en">PC</span>)</th><td class="txt">ريجستر فيه <b>عنوان التعليمة الجاية</b></td><td class="txt">بيخلي التنفيذ يرجع للترتيب الصح بعد المقاطعة</td></tr><tr><th class="txt"><span class="en">Interrupt vector</span></th><td class="txt">جدول في الذاكرة فيه <b>عناوين كل الـ <span class="en">ISRs</span></b></td><td class="txt">الـ <span class="en">CPU</span> بيستخدمه يلاقي المعالج الصح بسرعة</td></tr><tr><th class="txt"><span class="en">ISR</span></th><td class="txt">دالة في الـ <span class="en">OS</span> بتنفّذ ردًا على الـ <span class="en">interrupt</span></td><td class="txt">بتعالج الحدث وبعدها بترجع التحكم للبرنامج</td></tr></tbody></table></div>
+<h3>بداية تشغيل الجهاز (bootstrap)</h3>
+<p>أول ما الجهاز بيشتغل، الـ CPU بيلاقي عنوان في مكان ثابت، بينفّذ منه برنامج صغير اسمه <b>bootstrap loader</b>، وده اللي بيحمّل نظام التشغيل من التخزين للذاكرة ويبدأ تشغيله.</p>
+</section>
+<section class="sec" id="l1-storage"><div class="sec-head"><span class="sec-num">10</span><h2>هرمية التخزين: سرعة وسعة وسعر</h2><button class="mark" data-mark="lecture-1#l1-storage" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الهرمية بتنظّم أنواع التخزين حسب <b>السرعة والسعة والسعر</b>:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المستوى</th><th>إيه هو</th><th>السرعة والسعة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Registers</span></th><td class="txt">جوه الـ <span class="en">CPU</span>، للبيانات والتعليمات الفورية</td><td class="txt"><b>الأسرع والأصغر</b></td></tr><tr><th class="txt"><span class="en">Cache</span></th><td class="txt">ذاكرة سريعة جداً بتحفظ البيانات المتكررة</td><td class="txt">أسرع من <span class="en">RAM</span> وأصغر</td></tr><tr><th class="txt"><span class="en">Main Memory</span> (<span class="en">RAM</span>)</th><td class="txt">البرامج والبيانات المستخدمة حالياً</td><td class="txt">أسرع بس أصغر من التخزين الثانوي</td></tr><tr><th class="txt"><span class="en">Secondary Storage</span></th><td class="txt"><span class="en">SSD</span> و <span class="en">HDD</span>: تخزين دائم أكبر</td><td class="txt">أبطأ وأكبر</td></tr><tr><th class="txt"><span class="en">Tertiary Storage</span></th><td class="txt">أقراص ضوئية وشرائط مغناطيسية، للنسخ الاحتياطي والمدى الطويل</td><td class="txt">الأبطأ والأكبر</td></tr></tbody></table></div>
+<h3>القاعدتين اللي بيتسألوا</h3>
+<ul>
+  <li><b>لما تنزل</b> في الهرمية: السعة تزيد والسرعة تقل.</li>
+  <li><b>لما تطلع</b>: السرعة تزيد والسعة تقل.</li>
+</ul>
+<h3>Volatile مقابل Non-volatile</h3>
+<ul>
+  <li><b>Volatile</b> (بيفقد محتواه لما الكهربا تقطع): <b>Registers · Cache · RAM</b>.</li>
+  <li><b>Non-volatile</b> (بيحفظ بدون كهربا): <b>SSD · HDD · أقراص ضوئية · شرائط</b>.</li>
+</ul>
+<div class="warn" data-label="أشهر غلطة">
+<p>الـ <b>cache</b> دايمًا بيتنسى في سؤال الـ volatile، والـ <b>SSD</b> بيتحط غلط معاهم. القاعدة: أي حاجة جوه الماذربورد وبتضيع بالكهربا = volatile.</p>
+</div></section>
+<section class="sec" id="l1-recap"><div class="sec-head"><span class="sec-num">11</span><h2>ملخص المحاضرة قبل ما تقفل</h2><button class="mark" data-mark="lecture-1#l1-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="recap"><h4>الصورة الكبيرة في 5 سطور</h4>
+<ol>
+  <li>الـ <b>OS</b> سوفت وير نظامي بيدير الهاردوير والسوفت وير، وبيقدم خدمات وواجهة، وهو «مدير الحاسب».</li>
+  <li>الحاسب أربعة مكونات: <b>Hardware · OS · Applications · Users</b>.</li>
+  <li>السوفت وير طبقات: <b>Kernel</b> (شغال دايمًا) · system programs · middleware · applications.</li>
+  <li>الـ <b>controller</b> هاردوير وفيه local buffer، والـ <b>driver</b> سوفت وير، والـ <b>interrupt</b> هو اللي بيبلّغ الـ CPU.</li>
+  <li>التخزين <b>هرمي</b>: كل ما تنزل السعة تزيد والسرعة تقل، وفيه <b>volatile</b> (registers · cache · RAM) وغير volatile.</li>
+</ol>
+</div>
+<h3>كل فكرة في المحاضرة، وليه مهمة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الفكرة</th><th>ليه مهمة، وفين بتظهر</th></tr></thead><tbody><tr><th class="txt">تعريف الـ <span class="en">OS</span></th><td class="txt">سؤال التعريف المباشر<span class="where"><span class="en">MCQ</span> 1</span></td></tr><tr><th class="txt">وظايف الـ <span class="en">OS</span> الخمسة</th><td class="txt">وظيفة مش من الوظايف + مين بيقسّم الموارد<span class="where"><span class="en">MCQ</span> 2 و 3</span></td></tr><tr><th class="txt">المكونات الأربعة</th><td class="txt">مكوّن غلط بيتحط معاهم (<span class="en">middleware</span>)<span class="where"><span class="en">MCQ</span> 4</span></td></tr><tr><th class="txt">دور التطبيقات</th><td class="txt">البرامج بتحل مشاكل المستخدم<span class="where"><span class="en">MCQ</span> 5</span></td></tr><tr><th class="txt">أنواع الأنظمة</th><td class="txt">الـ <span class="en">RTOS</span> بسرعة واستجابة متوقعة<span class="where"><span class="en">MCQ</span> 6</span></td></tr><tr><th class="txt">الـ <span class="en">Kernel</span></th><td class="txt">الشغال طول الوقت<span class="where"><span class="en">MCQ</span> 7</span></td></tr><tr><th class="txt"><span class="en">System programs</span></th><td class="txt">من النظام بس مش من الـ <span class="en">kernel</span><span class="where"><span class="en">MCQ</span> 8</span></td></tr><tr><th class="txt"><span class="en">Middleware</span></th><td class="txt">الجسر بين التطبيق والـ <span class="en">OS</span><span class="where"><span class="en">MCQ</span> 9</span></td></tr><tr><th class="txt"><span class="en">Controller</span> و <span class="en">driver</span></th><td class="txt">هاردوير مقابل سوفت وير<span class="where"><span class="en">MCQ</span> 10</span></td></tr><tr><th class="txt"><span class="en">Local buffer</span></th><td class="txt">كل <span class="en">controller</span> عنده واحد<span class="where"><span class="en">MCQ</span> 11</span></td></tr><tr><th class="txt"><span class="en">Interrupt</span></th><td class="txt">إزاي الجهاز بيبلّغ الـ <span class="en">CPU</span><span class="where"><span class="en">MCQ</span> 12</span></td></tr><tr><th class="txt"><span class="en">Hardware</span> و <span class="en">software interrupt</span></th><td class="txt">القسمة على صفر <span class="en">exception</span><span class="where"><span class="en">MCQ</span> 13</span></td></tr><tr><th class="txt"><span class="en">Interrupt vector</span> و <span class="en">ISR</span> و <span class="en">PC</span></th><td class="txt">تلات أسئلة تعريفات<span class="where"><span class="en">MCQ</span> 14 و 15 و 16</span></td></tr><tr><th class="txt">ترتيب دورة الـ <span class="en">interrupt</span></th><td class="txt">الـ <span class="en">CPU</span> بيوقف العملية الأول<span class="where"><span class="en">MCQ</span> 17</span></td></tr><tr><th class="txt">هرمية التخزين</th><td class="txt">الأسرع والأصغر، واتجاه الهرمية<span class="where"><span class="en">MCQ</span> 18 و 19</span></td></tr><tr><th class="txt"><span class="en">Volatile</span></th><td class="txt"><span class="en">registers</span> و <span class="en">cache</span> و <span class="en">RAM</span><span class="where"><span class="en">MCQ</span> 20</span></td></tr></tbody></table></div>
+<h3>الفروق اللي بتيجي في الأسئلة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الاتنين</th><th>الفرق في سطر</th></tr></thead><tbody><tr><th class="txt"><span class="en">Controller</span> مقابل <span class="en">Driver</span></th><td class="txt"><span class="en">Controller</span> <b>هاردوير</b> بيفهم الإشارات · <span class="en">Driver</span> <b>سوفت وير</b> بيدير الجهاز</td></tr><tr><th class="txt"><span class="en">Hardware</span> مقابل <span class="en">Software interrupt</span></th><td class="txt">الأول من جهاز خارجي · التاني من البرنامج نفسه (<span class="en">trap</span>/<span class="en">exception</span>)</td></tr><tr><th class="txt"><span class="en">Kernel</span> مقابل <span class="en">System programs</span></th><td class="txt">الـ <span class="en">kernel</span> شغال طول الوقت · <span class="en">system programs</span> بتيجي مع النظام بس مش جواه</td></tr><tr><th class="txt"><span class="en">Volatile</span> مقابل <span class="en">Non-volatile</span></th><td class="txt">الأول بيفقد محتواه بالكهربا (<span class="en">registers</span> · <span class="en">cache</span> · <span class="en">RAM</span>) · التاني بيحفظ</td></tr><tr><th class="txt"><span class="en">Manages hardware</span> مقابل <span class="en">Manages resources</span></th><td class="txt">الأول تحكم في الجهاز · التاني تقسيم الموارد بين البرامج</td></tr></tbody></table></div>
+<h3>أسئلة استرجاع سريع (جاوب قبل ما تفتح)</h3>
+<details class="recall"><summary>1. عرّف الـ OS بجملة واحدة.</summary><div class="ans">سوفت وير نظامي بيدير موارد الهاردوير والسوفت وير، وبيقدم خدمات وواجهة للبرامج والمستخدمين: مدير الحاسب.</div></details><details class="recall"><summary>2. إيه الأربعة مكونات؟ وإيه اللي مش منهم؟</summary><div class="ans">Hardware · OS · Application programs · Users. الـ <b>middleware</b> مش منهم، هو طبقة سوفت وير.</div></details><details class="recall"><summary>3. مين بيقرر الموارد تتقسم بين البرامج إزاي؟</summary><div class="ans"><b>Manages resources</b>، مش manages hardware.</div></details><details class="recall"><summary>4. أنهي جزء من الـ OS شغال طول الوقت؟</summary><div class="ans"><b>Kernel</b>، وبيدير الـ CPU والذاكرة والأجهزة والحماية.</div></details><details class="recall"><summary>5. الـ middleware بيعمل إيه؟</summary><div class="ans">جسر بين التطبيقات والـ OS: database و networking و messaging و multimedia و graphics.</div></details><details class="recall"><summary>6. الـ controller إيه والـ driver إيه؟</summary><div class="ans">Controller <b>هاردوير</b> بيفهم إشارات الـ CPU · Driver <b>سوفت وير</b> بيدير الجهاز.</div></details><details class="recall"><summary>7. الـ controller بيبلّغ الـ CPU إنه خلص إزاي؟</summary><div class="ans">بـ <b>interrupt</b>، والـ OS كله interrupt driven.</div></details><details class="recall"><summary>8. مثال على software interrupt؟</summary><div class="ans"><b>القسمة على صفر</b> (trap/exception). الكيبورد والشبكة والديسك دول hardware.</div></details><details class="recall"><summary>9. إيه هو الـ interrupt vector؟</summary><div class="ans">جدول في الذاكرة فيه عناوين كل الـ <b>ISRs</b>، الـ CPU بيستخدمه يلاقي المعالج الصح.</div></details><details class="recall"><summary>10. الـ PC بيحمل إيه؟</summary><div class="ans">عنوان <b>التعليمة الجاية</b>، وده اللي بيرجّع التنفيذ لمكانه بعد الـ interrupt.</div></details><details class="recall"><summary>11. الـ CPU بيعمل إيه أول ما الـ interrupt يوصل؟</summary><div class="ans"><b>يوقف العملية الحالية</b> وينفّذ الـ ISR، وبعدها يرجّعها تكمل.</div></details><details class="recall"><summary>12. أسرع وأصغر مستوى تخزين؟</summary><div class="ans"><b>Registers</b>، وبعدها cache ثم RAM ثم secondary ثم tertiary.</div></details><details class="recall"><summary>13. لما تنزل في الهرمية بيحصل إيه؟</summary><div class="ans">السعة تزيد والسرعة تقل (والسعر للبايت يقل).</div></details><details class="recall"><summary>14. أنهي تخزين volatile؟</summary><div class="ans"><b>Registers · Cache · RAM</b>. الـ SSD والـ HDD والأقراص والتايب مش volatile.</div></details>
+<h3>أخطاء بتضيع الدرجة</h3>
+<ul>
+  <li><b>تخلط controller بـ driver.</b> واحد هاردوير وواحد سوفت وير.</li>
+  <li><b>تحسب الـ middleware من المكونات الأربعة.</b> مش منهم.</li>
+  <li><b>تقول إن الـ CPU بيكمل العملية أول ما الإشارة توصل.</b> الأول يوقفها وينفّذ الـ ISR.</li>
+  <li><b>تنسى الـ cache</b> في سؤال الـ volatile، أو تحط الـ SSD معاهم.</li>
+  <li><b>تخلط بين الـ RTOS والـ server.</b> الـ RTOS استجابته <b>متوقعة</b>، مش بس سريعة.</li>
+</ul>
+<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>الـ <b>OS</b> مدير الحاسب: أربعة مكونات (hardware · OS · applications · users)، طبقات سوفت وير (kernel شغال دايمًا)، <b>controller هاردوير وdriver سوفت وير</b>، و<b>interrupt</b> هو اللي بيحرّك كل حاجة، والتخزين <b>هرمي</b>: تنزل ⇒ سعة أكبر وسرعة أقل.</p></div></section>
+<section class="sec" id="l1-qa"><div class="sec-head"><span class="sec-num">12</span><h2>أسئلة الامتحان بإجاباتها</h2><button class="mark" data-mark="lecture-1#l1-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><p>أسئلة د. وائل على المحاضرة دي، بنفس صياغته، وتحتها سطر عربي، والإجابة الصحيحة مع سببها.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">20 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">What is an Operating System?</span><span class="ar-q">إيه هو الـ Operating System؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Application software</span></li><li class="opt right"><span class="ltr">B) Manager of the computer</span></li><li class="opt"><span class="ltr">C) Hardware component</span></li><li class="opt"><span class="ltr">D) Programming language</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ OS هو <b>مدير الحاسب</b>: سوفت وير نظامي بيدير الهاردوير والموارد ويقدم خدمات للبرامج والمستخدمين.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Which is NOT a main function of an OS?</span><span class="ar-q">أنهي واحدة مش من وظايف الـ OS الأساسية؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Managing hardware</span></li><li class="opt"><span class="ltr">B) Managing resources</span></li><li class="opt"><span class="ltr">C) Providing services</span></li><li class="opt right"><span class="ltr">D) Compiling source code</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>ترجمة الكود (compiling) شغل الـ compiler، مش وظيفة من وظايف الـ OS. الوظايف: hardware و software و resources و services و interface.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Which OS function decides how resources are shared among programs?</span><span class="ar-q">أنهي وظيفة هي اللي بتحدد الموارد بتتقسم بين البرامج إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Manages hardware</span></li><li class="opt"><span class="ltr">B) Manages software</span></li><li class="opt right"><span class="ltr">C) Manages resources</span></li><li class="opt"><span class="ltr">D) Provides services</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Manages resources</b>: بيقرر الموارد تتقسم بين البرامج إزاي. الـ hardware وظيفة تانية (بيتحكم في الـ CPU والذاكرة والأجهزة نفسها).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Which is NOT one of the four components of a computer system?</span><span class="ar-q">أنهي واحدة مش من الأربعة مكونات للحاسب؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Hardware</span></li><li class="opt"><span class="ltr">B) Users</span></li><li class="opt right"><span class="ltr">C) Middleware</span></li><li class="opt"><span class="ltr">D) Applications</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>الأربعة: <b>Hardware · Operating system · Application programs · Users</b>. الـ middleware طبقة سوفت وير جوه نظام التشغيل، مش مكوّن من الأربعة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">What is the role of application programs?</span><span class="ar-q">إيه دور الـ application programs؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Solve user problems</span></li><li class="opt"><span class="ltr">B) Coordinate hardware use</span></li><li class="opt"><span class="ltr">C) Store cached data</span></li><li class="opt"><span class="ltr">D) Handle interrupt requests</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>البرامج التطبيقية بتحدد طريقة استخدام موارد النظام لحل مشاكل المستخدم: word processors، compilers، browsers، games.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">Which OS type is designed for fast and predictable responses?</span><span class="ar-q">أنهي نوع نظام تشغيل مصمم لاستجابة سريعة ومتوقعة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Desktop OS</span></li><li class="opt"><span class="ltr">B) Server OS</span></li><li class="opt"><span class="ltr">C) Mobile OS</span></li><li class="opt right"><span class="ltr">D) Real-Time OS</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p><b>Real-Time OS (RTOS)</b> زي FreeRTOS و VxWorks: استجابة سريعة وقابلة للتوقع، مش مجرد سرعة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">Which part of the OS is always running?</span><span class="ar-q">أنهي جزء في الـ OS شغال طول الوقت؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Kernel</span></li><li class="opt"><span class="ltr">B) Shell</span></li><li class="opt"><span class="ltr">C) Middleware</span></li><li class="opt"><span class="ltr">D) Application</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Kernel</b>: «The one program running at all times on the computer»، وبيدير الـ CPU والذاكرة والأجهزة والحماية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Which best describes system programs?</span><span class="ar-q">إيه أفضل وصف للـ system programs؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Kernel parts</span></li><li class="opt right"><span class="ltr">B) OS utilities</span></li><li class="opt"><span class="ltr">C) User games</span></li><li class="opt"><span class="ltr">D) Bridge software</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>System programs</b> برامج بتيجي مع النظام بس مش جزء من الـ kernel: shells و utilities و services.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">What is the purpose of middleware?</span><span class="ar-q">إيه وظيفة الـ middleware؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Store files permanently</span></li><li class="opt"><span class="ltr">B) Handle hardware interrupts</span></li><li class="opt right"><span class="ltr">C) Bridge applications and OS</span></li><li class="opt"><span class="ltr">D) Schedule CPU processes</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Middleware</b> جسر بين التطبيقات والـ OS، بيقدم خدمات مشتركة: database، networking، messaging، multimedia، graphics.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">What is a device controller?</span><span class="ar-q">إيه هو الـ device controller؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Hardware unit</span></li><li class="opt"><span class="ltr">B) Software program</span></li><li class="opt"><span class="ltr">C) CPU register</span></li><li class="opt"><span class="ltr">D) Memory table</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Device controller</b> وحدة <b>هاردوير</b> بتفهم الإشارات الجاية والرايحة من وإلى الـ CPU. الـ device driver هو السوفت وير.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">What does each device controller have?</span><span class="ar-q">كل device controller عنده إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Program counter</span></li><li class="opt"><span class="ltr">B) Interrupt vector</span></li><li class="opt"><span class="ltr">C) Boot loader</span></li><li class="opt right"><span class="ltr">D) Local buffer</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>كل controller ليه <b>local buffer</b> بيحفظ فيه البيانات، والـ I/O بيحصل من الجهاز للـ buffer ده.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">How does a device controller inform the CPU that it has finished?</span><span class="ar-q">الـ controller بيعرّف الـ CPU إنه خلص إزاي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Resetting the CPU</span></li><li class="opt right"><span class="ltr">B) Causing an interrupt</span></li><li class="opt"><span class="ltr">C) Copying to disk</span></li><li class="opt"><span class="ltr">D) Halting the device</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيعمل <b>interrupt</b>، والـ OS مبني على الفكرة دي (interrupt driven).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">Which is an example of a software interrupt (trap/exception)?</span><span class="ar-q">أنهي مثال لـ software interrupt (trap/exception)؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Pressing a key</span></li><li class="opt"><span class="ltr">B) Ethernet packet arrival</span></li><li class="opt right"><span class="ltr">C) Division by zero</span></li><li class="opt"><span class="ltr">D) Disk transfer completion</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>القسمة على صفر</b> exception من البرنامج. باقي الأمثلة (keyboard، Ethernet، disk) كلها <b>hardware</b> interrupts.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">What is the interrupt vector?</span><span class="ar-q">إيه هو الـ interrupt vector؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Table of ISR addresses</span></li><li class="opt"><span class="ltr">B) Buffer of device data</span></li><li class="opt"><span class="ltr">C) Register of instruction addresses</span></li><li class="opt"><span class="ltr">D) Signal sent by devices</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p>جدول في الذاكرة فيه <b>عناوين كل الـ ISRs</b>، والـ CPU بيستخدمه عشان يلاقي المعالج الصح.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">What is an Interrupt Service Routine (ISR)?</span><span class="ar-q">إيه هو الـ ISR؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) A CPU register</span></li><li class="opt"><span class="ltr">B) A storage device</span></li><li class="opt"><span class="ltr">C) A device controller</span></li><li class="opt right"><span class="ltr">D) An interrupt handler</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p><b>ISR</b> دالة في الـ OS بتنفذ ردًا على الـ interrupt، وبعدها بترجع التحكم للبرنامج اللي كان شغال.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">What does the Program Counter (PC) hold?</span><span class="ar-q">الـ Program Counter بيحمل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Current ISR address</span></li><li class="opt right"><span class="ltr">B) Next instruction address</span></li><li class="opt"><span class="ltr">C) Running process count</span></li><li class="opt"><span class="ltr">D) Free memory size</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>PC</b> ريجستر فيه <b>عنوان التعليمة الجاية</b>، وده اللي بيخلي التنفيذ يرجع لمكانه الصح بعد الـ interrupt.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">What does the CPU do immediately after a device signals an interrupt?</span><span class="ar-q">الـ CPU بيعمل إيه أول ما جهاز يبعت interrupt؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Resumes the process</span></li><li class="opt"><span class="ltr">B) Starts new I/O</span></li><li class="opt right"><span class="ltr">C) Stops current process</span></li><li class="opt"><span class="ltr">D) Loads new program</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>بيوقف العملية الحالية، ينفذ الـ ISR، وبعدين يرجع يكمل العملية من نفس النقطة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">Which storage level is the fastest and smallest?</span><span class="ar-q">أنهي مستوى تخزين هو الأسرع والأصغر؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Registers</span></li><li class="opt"><span class="ltr">B) Cache</span></li><li class="opt"><span class="ltr">C) RAM</span></li><li class="opt"><span class="ltr">D) SSD</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Registers</b> جوه الـ CPU، أسرع وأصغر حاجة. وبعدها cache ثم RAM ثم secondary ثم tertiary.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 19</span><span class="qs"><span class="en-q">What happens when moving down the storage hierarchy?</span><span class="ar-q">لما تنزل في هرمية التخزين بيحصل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Faster and smaller</span></li><li class="opt"><span class="ltr">B) Slower and smaller</span></li><li class="opt"><span class="ltr">C) Faster and larger</span></li><li class="opt right"><span class="ltr">D) Slower and larger</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p>كل ما تنزل: <b>السعة تزيد والسرعة تقل</b> (والسعر للبايت يقل). وكل ما تطلع: السرعة تزيد والسعة تقل.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 20</span><span class="qs"><span class="en-q">Which list contains only volatile storage?</span><span class="ar-q">أنهي قائمة كلها volatile؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) SSDs, HDDs, tapes</span></li><li class="opt right"><span class="ltr">B) Registers, cache, RAM</span></li><li class="opt"><span class="ltr">C) RAM, HDDs, disks</span></li><li class="opt"><span class="ltr">D) Cache, SSDs, tapes</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Registers و cache و RAM</b> بيفقدوا محتواهم لما الكهربا تقطع. SSD و HDD والأقراص والتايب مش كده.</p></div></details></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/interactive.js"></script>
+</body>
+</html>
