@@ -1463,3 +1463,36 @@ html[data-theme="light"] .chip .n{color:#8f5300}
 html[data-theme="light"] .chip.t{background:rgba(11,127,114,.10); border-color:rgba(11,127,114,.30); color:#0a5f56}
 html[data-theme="light"] .chip.v{background:rgba(83,68,201,.10); border-color:rgba(83,68,201,.30); color:#3f34a8}
 html[data-theme="light"] .hero{box-shadow:0 18px 40px -30px rgba(15,26,43,.5)}
+
+/* light theme: tables and sidebar */
+html[data-theme="light"] .tbl th{background:#e6edf7; color:#0f1a2b; border-color:rgba(15,26,43,.12)}
+html[data-theme="light"] .tbl tbody th{background:#f1f6fc; color:#0f1a2b}
+html[data-theme="light"] .tbl td{color:#1d2b42}
+html[data-theme="light"] .tbl tbody tr:hover td{background:rgba(15,26,43,.045)}
+html[data-theme="light"] .tbl-wrap{background:#ffffff; border-color:rgba(15,26,43,.1)}
+html[data-theme="light"] .sidebar{background:#eef3fa; border-inline-end:1px solid rgba(15,26,43,.1)}
+html[data-theme="light"] .side-head{color:#33415c}
+html[data-theme="light"] .side-foot{color:#5a6b85; border-top:1px solid rgba(15,26,43,.1)}
+html[data-theme="light"] .nav-link{color:#1d2b42}
+html[data-theme="light"] .nav-link .tag{background:rgba(15,26,43,.06); color:#33415c; border-color:rgba(15,26,43,.12)}
+html[data-theme="light"] .nav-link.active{background:rgba(168,100,0,.10); color:#0f1a2b}
+html[data-theme="light"] .nav-sub a{color:#33415c}
+
+/* light theme: headings and bold text */
+html[data-theme="light"] .sec h2,
+html[data-theme="light"] .sec h3,
+html[data-theme="light"] .sec h4,
+html[data-theme="light"] .sec strong,
+html[data-theme="light"] .sec b,
+html[data-theme="light"] .card h3,
+html[data-theme="light"] .card p,
+html[data-theme="light"] .mm-node > summary,
+html[data-theme="light"] .mm-leaf b,
+html[data-theme="light"] .recap li b,
+html[data-theme="light"] .onething b,
+html[data-theme="light"] .qa b,
+html[data-theme="light"] .mi-body b,
+html[data-theme="light"] .lec .t b,
+html[data-theme="light"] .qbox .en-q,
+html[data-theme="light"] .qa-box summary,
+html[data-theme="light"] details.qa-box summary{color:#0f1a2b}
