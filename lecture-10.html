@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>مراجعة الفاينل · السؤالين المقاليين محلولين | مراجعة OS</title>
 <meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالعامية، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=07920f4a">
+<link rel="stylesheet" href="assets/style.css?v=f49f0d8d">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-10">
@@ -73,11 +73,11 @@
 
   <main class="content">
 <div class="hero" id="top"><span class="eyebrow">FINAL REVISION</span><h1>مراجعة الفاينل</h1><p class="lead">دي محاضرة مراجعة من الدكتور، مش محاضرة شرح. محتواها ملف واحد: <b>Review of essay questions and multiple-choice questions for the final exam</b>. الصفحة دي بتحل السؤالين المقاليين اللي في الملف <b>كاملين</b>، وبتوصلك لبنك الـ MCQ كله.</p><div class="chips"><span class="chip"><span class="n">15</span> درجة مقالي</span><span class="chip t"><span class="n">2</span> سؤال</span><span class="chip v"><span class="n">35</span> MCQ</span></div><div class="pbar" data-pagebar="lecture-10"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
-<section class="sec" id="l10-paper"><div class="sec-head"><span class="sec-num">01</span><h2>الورقة شكلها إيه</h2><button class="mark" data-mark="lecture-10#l10-paper" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<section class="sec" id="l10-paper"><div class="sec-head"><span class="sec-num">01</span><h2>الورقة شكلها إيه</h2></div>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>البند</th><th>التفاصيل</th></tr></thead><tbody><tr><th class="txt">الدرجة الكلية</th><td><b>50 درجة</b></td></tr><tr><th class="txt">المقالي</th><td><b>15 درجة</b> في سؤالين بس</td></tr><tr><th class="txt">السؤال الأول</th><td><span class="en">Banker's Algorithm</span> · <b>6 درجات</b></td></tr><tr><th class="txt">السؤال التاني</th><td><span class="en">Page Replacement</span> (<span class="en">FIFO</span> · <span class="en">Optimal</span> · <span class="en">LRU</span>) · <b>9 درجات</b></td></tr><tr><th class="txt">الاختيار من متعدد</th><td><b>35 درجة</b></td></tr></tbody></table></div><div class="tip" data-label="إزاي تستخدم الصفحة دي">
 <p>السؤالين محلولين تحت <b>خطوة خطوة</b> بنفس أرقام الملف. حلّهم على ورقة الأول، وبعدين قارن. وبنك الـ MCQ كله متوزع على صفحات المحاضرات، وكل إجابة فيه محسوبة بالكود.</p>
-</div></section>
-<section class="sec" id="l10-q1a"><div class="sec-head"><span class="sec-num">02</span><h2>سؤال 1 · الجزء الأول: 4 عمليات</h2><button class="mark" data-mark="lecture-10#l10-q1a" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+</div><div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-paper" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-q1a"><div class="sec-head"><span class="sec-num">02</span><h2>سؤال 1 · الجزء الأول: 4 عمليات</h2></div>
 <p>السؤال: <b>حدد إذا كان النظام safe أو unsafe باستخدام Banker's Algorithm</b>.</p>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Max A B C</th><th>Allocation A B C</th></tr></thead><tbody><tr><th class="txt"><span class="en">P0</span></th><td class="num">0 0 1</td><td class="num">0 0 1</td></tr><tr><th class="txt"><span class="en">P1</span></th><td class="num">1 7 5</td><td class="num">1 0 0</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">2 3 5</td><td class="num">1 3 5</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">0 6 5</td><td class="num">0 6 3</td></tr></tbody></table></div><p class="tbl-cap"><span class="en">Available</span> = <span class="en">(1, 5, 2)</span> · مجموع الـ <span class="en">Allocation</span> = <span class="en">(2, 9, 9)</span></p>
 <h3>الخطوة 1: الـ Need</h3>
@@ -90,8 +90,8 @@
 <p>ولو بدأت بـ P1 بدل P3 بعد P2، هتوصل لنفس النتيجة: النظام فيه أكتر من safe sequence، والمهم إن فيه واحدة على الأقل.</p>
 </div><div class="warn" data-label="اللي بياخد الدرجة">
 <p>اكتب <b>الـ Need</b> والـ <b>Work بعد كل خطوة</b>. الدرجة على التسلسل مش على كلمة safe.</p>
-</div></section>
-<section class="sec" id="l10-q1b"><div class="sec-head"><span class="sec-num">03</span><h2>سؤال 1 · الجزء التاني: 5 عمليات</h2><button class="mark" data-mark="lecture-10#l10-q1b" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+</div><div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-q1a" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-q1b"><div class="sec-head"><span class="sec-num">03</span><h2>سؤال 1 · الجزء التاني: 5 عمليات</h2></div>
 <p>نفس السؤال ببيانات تانية (ودي نفس بيانات سلايدات محاضرة 7):</p>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Allocation A B C</th><th>Max A B C</th></tr></thead><tbody><tr><th class="txt"><span class="en">P0</span></th><td class="num">0 1 0</td><td class="num">7 5 3</td></tr><tr><th class="txt"><span class="en">P1</span></th><td class="num">2 0 0</td><td class="num">3 2 2</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">3 0 2</td><td class="num">9 0 2</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">2 1 1</td><td class="num">2 2 2</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">0 0 2</td><td class="num">4 3 3</td></tr></tbody></table></div><p class="tbl-cap"><span class="en">Available</span> = <span class="en">(3, 3, 2)</span></p>
 <h3>الـ Need</h3>
@@ -101,8 +101,8 @@
 <p><b>النظام safe</b>، والتسلسل <span class="op">&lt;P1, P3, P0, P2, P4&gt;</span></p>
 </div><div class="warn" data-label="تصحيح صغير في الملف">
 <p>في إجابة الملف، الـ Work بعد P0 مكتوب <span class="op">7 4 5</span>. الصح <span class="op"><span class="en">(7,5,3)</span></span>، لأن Allocation بتاع P0 = <span class="en">(0,1,0)</span> وبتتضاف على <span class="en">(7,4,3)</span>. لو كتبتها زي الملف هتتلخبط في الخطوة اللي بعدها. الرقم النهائي في الملف صح: <span class="op"><span class="en">(10,5,7)</span></span>.</p>
-</div></section>
-<section class="sec" id="l10-q2a"><div class="sec-head"><span class="sec-num">04</span><h2>سؤال 2 · الجزء الأول: الـ string بتاع الدكتور</h2><button class="mark" data-mark="lecture-10#l10-q2a" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+</div><div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-q1b" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-q2a"><div class="sec-head"><span class="sec-num">04</span><h2>سؤال 2 · الجزء الأول: الـ string بتاع الدكتور</h2></div>
 <p>السؤال: احسب عدد الـ page faults بـ FIFO و Optimal و LRU <b>بـ 3 فريمات</b>.</p>
 <div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
 <p><span class="op wrap">7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</span></p>
@@ -112,8 +112,8 @@
 <p>الجداول الكاملة (22 خطوة لكل خوارزمية، بالقواعد والـ victim في كل خطوة) موجودة في صفحة المحاضرة 8 و9، وفيها كمان <b>stepper</b> تجرّب عليه الـ string بنفسك.</p>
 <div class="tip" data-label="إزاي تكسب الـ 9 درجات">
 <p>3 درجات لكل خوارزمية: الجدول الصح + العدّ الصح + الرقم النهائي. ابدأ بـ FIFO (أسهل)، وبعدها LRU، وسيب Optimal آخر واحدة.</p>
-</div></section>
-<section class="sec" id="l10-q2b"><div class="sec-head"><span class="sec-num">05</span><h2>سؤال 2 · الجزء التاني: من فريم واحد لـ 7</h2><button class="mark" data-mark="lecture-10#l10-q2b" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+</div><div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-q2a" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-q2b"><div class="sec-head"><span class="sec-num">05</span><h2>سؤال 2 · الجزء التاني: من فريم واحد لـ 7</h2></div>
 <p>السؤال: نفس الـ string، بس احسب عدد الـ faults لكل خوارزمية عند 1، 2، 3، 4، 5، 6، و7 فريمات. وكل الفريمات فاضية في الأول، فأول وصول لأي صفحة جديدة = fault.</p>
 <div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
 <p><span class="op wrap">1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6</span></p>
@@ -125,25 +125,25 @@
   <li><b>FIFO</b> بيسوء عند 4 و5 و6 فريمات (14 · 10 · 10) بدل ما يتحسن باستمرار: ده <b>Belady's anomaly</b>.</li>
   <li><b>Optimal</b> دايمًا الأقل أو يساوي، لأنه بيشوف المستقبل.</li>
 </ul>
-</section>
-<section class="sec" id="l10-mcq"><div class="sec-head"><span class="sec-num">06</span><h2>بنك الـ MCQ (35 درجة)</h2><button class="mark" data-mark="lecture-10#l10-mcq" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-q2b" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-mcq"><div class="sec-head"><span class="sec-num">06</span><h2>بنك الـ MCQ (35 درجة)</h2></div>
 <p>ملف المراجعة فيه بنك أسئلة اختيار من متعدد مجمّع بالمحاضرة. كل مجموعة موجودة بالكامل في صفحة محاضرتها، بنفس صياغة الدكتور، وتحتها سطر عربي، والإجابة مع سببها:</p>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>المحاضرة</th><th>الموضوع</th><th>عدد الأسئلة على الموقع</th></tr></thead><tbody><tr><th class="txt">محاضرة 1</th><td class="txt">أساسيات الـ <span class="en">OS</span></td><td class="num">20</td></tr><tr><th class="txt">محاضرة 2</th><td class="txt">أنواع الأنظمة و <span class="en">Dual-mode</span></td><td class="num">20</td></tr><tr><th class="txt">محاضرة 3</th><td class="txt">خدمات النظام و <span class="en">System Calls</span></td><td class="num">20</td></tr><tr><th class="txt">محاضرة 4</th><td class="txt">العمليات و <span class="en">PCB</span></td><td class="num">20</td></tr><tr><th class="txt">محاضرة 5</th><td class="txt"><span class="en">CPU Scheduling</span></td><td class="num">19</td></tr><tr><th class="txt">محاضرة 7</th><td class="txt"><span class="en">Deadlocks</span> و <span class="en">Banker</span></td><td class="num">20</td></tr></tbody></table></div>
 <p>وفي كل صفحة محاضرة، الأسئلة تحت بعضها في قسم «أسئلة الامتحان بإجاباتها»: تقدر تجاوب الأول وتفتح الإجابة بعدين.</p>
 <div class="warn" data-label="ملاحظة أمانة">
 <p>كل إجابة على الموقع <b>اتحسبت أو اتراجعت</b>. في سؤال واحد في محاضرة 5 (عدّ الـ context switches في Round Robin) إجابة الملف تعتمد على طريقة العد، فالصفحة هناك بتقول كده صريح بدل ما تختار رقم.</p>
-</div></section>
-<section class="sec" id="l10-plan"><div class="sec-head"><span class="sec-num">07</span><h2>خطة ليلة الامتحان</h2><button class="mark" data-mark="lecture-10#l10-plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+</div><div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-mcq" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-plan"><div class="sec-head"><span class="sec-num">07</span><h2>خطة ليلة الامتحان</h2></div>
 <ol>
   <li><b>Banker:</b> حل السؤالين اللي فوق على ورقة من غير ما تبص. لو طلعت الـ Need والتسلسل صح، الـ 6 درجات في جيبك.</li>
   <li><b>Page Replacement:</b> اعمل الـ 3 جداول على الـ string بتاع الدكتور. لو الأرقام طلعت 15 و9 و12، خلاص.</li>
   <li><b>الـ MCQ:</b> امشي على صفحات المحاضرات سؤال سؤال. أي سؤال غلط، ارجع للقسم اللي بيتكلم عنه في نفس الصفحة.</li>
   <li><b>آخر ساعة:</b> اقرأ «لو مش فاكر غير حاجة واحدة» في كل صفحة، والأخطاء الشائعة. دول اللي بينقذوا الدرجة لما الوقت يضيق.</li>
 </ol>
-<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>السؤالين معروفين قبل ما تدخل: <b>Banker</b> · <span class="ltr">Need = Max − Allocation</span> وبعدها الـ safety sequence. و<b>Page Replacement</b> · <span class="ltr">FIFO 15 · Optimal 9 · LRU 12</span> على الـ string بتاع الدكتور. لو عملت الجدولين صح، الـ 15 درجة كاملة.</p></div></section>
-<section class="sec" id="l10-dl"><div class="sec-head"><span class="sec-num">08</span><h2>ملف المراجعة والفيديوهات</h2><button class="mark" data-mark="lecture-10#l10-dl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>السؤالين معروفين قبل ما تدخل: <b>Banker</b> · <span class="ltr">Need = Max − Allocation</span> وبعدها الـ safety sequence. و<b>Page Replacement</b> · <span class="ltr">FIFO 15 · Optimal 9 · LRU 12</span> على الـ string بتاع الدكتور. لو عملت الجدولين صح، الـ 15 درجة كاملة.</p></div><div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
+<section class="sec" id="l10-dl"><div class="sec-head"><span class="sec-num">08</span><h2>ملف المراجعة والفيديوهات</h2></div>
 <div class="media-wrap"><div class="mat-h doc"><span class="mat-ic">◆</span>مواد الدكتور<span class="mat-note">الفيديو والملخصات والأسئلة زي ما هو عملها</span></div><div class="media"><div class="media-item"><span class="mi-ic">✎</span><span class="mi-body"><span class="mat-badge">أسئلة الدكتور</span><b>أسئلة ومراجعة الفاينل</b><span>PDF · 922 KB · السؤالين + بنك الـ MCQ</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1kn5OyN2HuVIk6AyWIsz-thQNOs1o1kaN&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1kn5OyN2HuVIk6AyWIsz-thQNOs1o1kaN/view" target="_blank" rel="noopener">فتح</a></span></div></div></div>
-</section><section class="sec" id="lecture-10-video"><div class="sec-head"><span class="sec-num">▶</span><h2>فيديو الشرح كامل</h2></div><div class="vplayer vp-local"><div class="vp-bar"><button class="btn vp-full" type="button">▶ الفيديو كامل</button></div><div class="vp-frame" hidden><video playsinline controls preload="none" title="مراجعة الفاينل كاملة"><source src="videos/final-revision.mp4" type="video/mp4"></video></div></div></section>
+<div class="sec-foot"><button class="mark" data-mark="lecture-10#l10-dl" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section><section class="sec" id="lecture-10-video"><div class="sec-head"><span class="sec-num">▶</span><h2>فيديو الشرح كامل</h2></div><div class="vplayer vp-local"><div class="vp-bar"><button class="btn vp-full" type="button">▶ الفيديو كامل</button></div><div class="vp-frame" hidden><video playsinline controls preload="none" title="مراجعة الفاينل كاملة"><source src="videos/final-revision.mp4" type="video/mp4"></video></div></div></section>
   </main>
 </div>
 
