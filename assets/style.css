@@ -1686,3 +1686,11 @@ html[data-theme="light"] .paper .ltr{color:#0f1a2b}
 @media (max-width:980px){
   #sideBtn{display:none}
 }
+
+/* accordion rows: clearer at rest (both themes) */
+.mm-node > summary{background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.16); color:#f2f6ff; font-size:13.8px}
+.mm-node > summary::before{background:rgba(255,181,69,.24); border-color:rgba(255,181,69,.58); font-weight:700}
+.mm-leaf{color:#cdd8ea}
+:root[data-theme="light"] .mm-node > summary{background:#ffffff; border-color:rgba(15,26,43,.16); color:#0f1a2b}
+:root[data-theme="light"] .mm-node > summary::before{background:rgba(168,100,0,.12); border-color:rgba(168,100,0,.45); color:#8a5200}
+:root[data-theme="light"] .mm-leaf{color:#1d2b42}
