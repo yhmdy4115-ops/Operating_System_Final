@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 2 · أنواع الأنظمة و Dual-mode | مراجعة OS</title>
+<meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالمصري، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(JSON.parse(localStorage.getItem('osfinal.v1.en'))){document.documentElement.className+=' pre-en';}}catch(e){}</script>
+</head>
+<body data-page="lecture-2">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">OS</span>
+    <span class="bt"><b>مراجعة OS</b><span>OPERATING SYSTEMS · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="enBtn" aria-label="إخفاء الشرح العربي" aria-pressed="false" style="font-family:var(--f-la);font-size:12px;font-weight:700">EN</button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · الأساسيات</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link active" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · الأنواع والـ Dual-mode</span><span class="tag">20 MCQ</span></a>
+<span class="nav-link dim"><span class="n">3</span><span class="nm" style="padding-inline-start:2px">خدمات النظام و System Calls</span><span class="tag soon">قريبًا</span></span>
+<span class="nav-link dim"><span class="n">4</span><span class="nm" style="padding-inline-start:2px">العمليات و PCB</span><span class="tag soon">قريبًا</span></span>
+<span class="nav-link dim"><span class="n">5</span><span class="nm" style="padding-inline-start:2px">CPU Scheduling</span><span class="tag soon">قريبًا</span></span>
+<a class="nav-link" href="https://drive.google.com/file/d/10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es/view" target="_blank" rel="noopener"><span class="n">6</span><span class="nm" style="padding-inline-start:2px">مراجعة الميدتيرم</span><span class="tag">مراجعة</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 · الذاكرة</span><span class="tag">8 أسئلة</span></a>
+<a class="nav-link" href="lecture-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 9 · Page Replacement</span><span class="tag">9 درجات</span></a>
+<a class="nav-link" href="https://drive.google.com/file/d/1kn5OyN2HuVIk6AyWIsz-thQNOs1o1kaN/view" target="_blank" rel="noopener"><span class="n">10</span><span class="nm" style="padding-inline-start:2px">مراجعة الفاينل</span><span class="tag">مراجعة</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l2-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l2-map">المحاضرة في نظرة واحدة</a>
+<a href="#l2-modes">Uni و Multi و Multitasking: الفرق في سطر</a>
+<a href="#l2-mt">Swapping و Virtual Memory</a>
+<a href="#l2-dual">Dual-mode: إزاي النظام يحمي نفسه</a>
+<a href="#l2-prot">Protection مقابل Security</a>
+<a href="#l2-virt">Virtualization: تشغيل نظام جوه نظام</a>
+<a href="#l2-arch">معماريات الحاسب: معالج واحد ولا أكتر</a>
+<a href="#l2-cluster">Clustered Systems</a>
+<a href="#l2-env">بيئات التشغيل الستة</a>
+<a href="#l2-cloud">Cloud Computing: امتداد للـ virtualization</a>
+<a href="#l2-recap">ملخص المحاضرة قبل ما تقفل</a>
+<a href="#l2-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. وائل وملفات الـ Summary والـ MCQs وملف المراجعة النهائي.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">LECTURE 2 · BASIC CONCEPTS (2)</span><h1>أنواع الأنظمة و Dual-mode</h1><p class="lead">تكملة محاضرة 1: إزاي أكتر من برنامج يشتغلوا مع بعض، وإزاي النظام يحمي نفسه بـ <b>user mode</b> و<b>kernel mode</b>، وبعدين الـ <b>virtualization</b> و<b>الـ cloud</b> وأنواع معماريات الحاسب. المحاضرة دي كلها <b>مفاهيم وفروق</b>.</p><div class="chips"><span class="chip"><span class="n">20</span> MCQ</span><span class="chip t"><span class="n">11</span> قسم</span><span class="chip v"><span class="n">13</span> فيديو شرح</span></div><div class="pbar" data-pagebar="lecture-2"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="l2-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2><button class="mark" data-mark="lecture-2#l2-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>زي محاضرة 1: مفيش حسابات، كله <b>تعريفات وفروق</b>. أهم الفروق اللي بتتسأل:</p>
+<ul>
+  <li><b>Uniprogramming</b> مقابل <b>multiprogramming</b> مقابل <b>multitasking</b>.</li>
+  <li><b>Protection</b> مقابل <b>security</b> (أشهر لبس في المحاضرة).</li>
+  <li><b>Emulation</b> مقابل <b>interpretation</b> مقابل <b>virtualization</b>.</li>
+  <li><b>Asymmetric</b> مقابل <b>symmetric</b> multiprocessing.</li>
+  <li><b>SaaS</b> مقابل <b>PaaS</b> مقابل <b>IaaS</b>.</li>
+</ul>
+<div class="tip" data-label="الطريقة الأسرع">
+<p>كل سؤال في المحاضرة دي تقريباً «الفرق بين اتنين». لو حافظت <b>جملة واحدة</b> لكل مصطلح، هتجاوب من غير تفكير.</p>
+</div></section>
+<section class="sec" id="l2-map"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرة في نظرة واحدة</h2><button class="mark" data-mark="lecture-2#l2-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">محاضرة 2 · مفاهيم أساسية (2)</div><div class="mm-tree"><details class="mm-node" open><summary>Uniprogramming · Multiprogramming · Multitasking</summary><div class="mm-kids"><span class="mm-leaf">Uni: عملية واحدة في الذاكرة</span><span class="mm-leaf">Multi: subset من الشغل + الـ CPU بياخد شغل تاني لما الأول يستنى I/O</span><span class="mm-leaf">Multitasking = Timesharing: response time أقل من ثانية</span><a class="mm-leaf" href="#l2-mt">Swapping و virtual memory</a></div></details><details class="mm-node"><summary>Dual-mode Operation</summary><div class="mm-kids"><span class="mm-leaf">User mode و kernel mode · mode bit من الـ hardware</span><span class="mm-leaf">System call بتحوّل لـ kernel، والرجوع بيرجّعها user</span><span class="mm-leaf">Privileged instructions في kernel بس</span></div></details><details class="mm-node"><summary>Protection و Security</summary><div class="mm-kids"><span class="mm-leaf">Protection: التحكم في الوصول للموارد</span><span class="mm-leaf">Security: الدفاع ضد الهجمات</span><span class="mm-leaf">User ID · Group ID · privilege escalation</span></div></details><details class="mm-node"><summary>Virtualization</summary><div class="mm-kids"><span class="mm-leaf">Emulation لما نوع الـ CPU مختلف (أبطأ طريقة)</span><span class="mm-leaf">Interpretation لما الكود مش مترجم لـ native</span><span class="mm-leaf">VMM بيدي خدمات الـ virtualization</span></div></details><details class="mm-node"><summary>Computer System Architecture</summary><div class="mm-kids"><span class="mm-leaf">Multiprocessors = parallel = tightly-coupled</span><span class="mm-leaf">Asymmetric: كل معالج مهمة مخصوصة · Symmetric: كلهم كل المهام</span><a class="mm-leaf" href="#l2-cluster">Clustered: أنظمة متعددة على SAN + DLM</a></div></details><details class="mm-node"><summary>Computing Environments</summary><div class="mm-kids"><span class="mm-leaf">Traditional · Mobile · Client–Server · P2P</span><span class="mm-leaf">Cloud · Real-Time Embedded</span></div></details><details class="mm-node"><summary>Cloud Computing</summary><div class="mm-kids"><span class="mm-leaf">امتداد منطقي للـ virtualization</span><span class="mm-leaf">Public · Private · Hybrid</span><span class="mm-leaf">SaaS · PaaS · IaaS</span></div></details></div></div>
+<h3>مواد المحاضرة الأصلية</h3>
+<div class="media"><div class="media-item"><span class="mi-ic">▶</span><span class="mi-body"><b>فيديو محاضرة 2</b><span>MP4 · 228 MB · تنزيل مباشر</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1MtjHuB7lLhBTOl__czLt8NPVr1MjxP1s&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1MtjHuB7lLhBTOl__czLt8NPVr1MjxP1s/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▤</span><span class="mi-body"><b>سلايدات محاضرة 2</b><span>PowerPoint · 2.9 MB · المرجع الأساسي</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1J8uBAh3U_8Z3GPteWxIP_kLlXcUETL8s&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1J8uBAh3U_8Z3GPteWxIP_kLlXcUETL8s/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▥</span><span class="mi-body"><b>ملخص د. وائل + MCQs · محاضرة 2</b><span>PDF · 20 سؤال بإجاباتهم</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1gHZszApxQwr0srNJ1-VSZBP8-p5LauYd&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1gHZszApxQwr0srNJ1-VSZBP8-p5LauYd/view" target="_blank" rel="noopener">فتح</a></span></div></div><div class="vlist-wrap"><div class="vlist-head"><b>فيديوهات الشرح، جزء جزء</b><a class="open-btn" href="https://drive.google.com/drive/folders/1kuWqjBlu1mFLjVItGnPNLa_YLoZIzrb1" target="_blank" rel="noopener">فتح الفولدر كله</a></div><div class="vlist"><div class="vrow"><span class="vn">01</span><span class="vt">مقدمة المحاضرة<span class="vm">MP4 · 6.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1jBj-ONW7cHzsFf8myXhCJ9F_UHo6pvsn&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">02</span><span class="vt">Uniprogramming و Multiprogramming<span class="vm">MP4 · 8.0 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=15Q4QwcVk9TRjmswt4ynqJunckPLglMPh&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">03</span><span class="vt">Multitasking و Timesharing<span class="vm">MP4 · 9.0 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1F0g4h6BmAN6NluT8PiUt_m4lah19afM5&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">04</span><span class="vt">الـ response time والـ swapping<span class="vm">MP4 · 12.1 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1OvX4hCpn_sm6LskhnxWhPrjRAoNnv5fw&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">05</span><span class="vt">Dual-mode: user و kernel<span class="vm">MP4 · 15.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1VNQCAP4h1s2BFIXSb4TLl3948MFupCzC&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">06</span><span class="vt">الـ mode bit والـ privileged instructions<span class="vm">MP4 · 16.4 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1967JkUNHHM8GVgzeMqZxnSHbnbKB1ftg&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">07</span><span class="vt">الـ system call والتحويل بين المودين<span class="vm">MP4 · 13.5 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1fG9gG-FdTkiebY0SRaJbEy9jjNeWgjPy&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">08</span><span class="vt">Protection مقابل Security<span class="vm">MP4 · 15.5 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1abY1cZy3Oh5q3IS6bnlzsCP3hfM8uN1Y&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">09</span><span class="vt">User ID و Group ID و privilege escalation<span class="vm">MP4 · 12.8 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1D3aQzmGwMdH0RUg_pc95HUCeiD0auEyj&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">10</span><span class="vt">Virtualization و Emulation و VMM<span class="vm">MP4 · 12.1 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=19PWzfC1VwKGTXrqJodsd-vZ-FwwyDat2&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">11</span><span class="vt">معماريات الحاسب و الـ clusters<span class="vm">MP4 · 15.1 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1504qJLIboMoYEQ-675OPCtpXLccnDzCc&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">12</span><span class="vt">بيئات التشغيل و الـ Cloud<span class="vm">MP4 · 13.1 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1KmbKEh5B8kljv5sZXqXoDI600IzF7KbJ&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">13</span><span class="vt">مراجعة سريعة للمحاضرة<span class="vm">MP4 · 11.5 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=12Lwo2ktYk9uCRUh4YY3aR1xYlPD2Z66j&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div></div><p class="vhint">كل جزء بيتنزّل لوحده، تشوفه على الموبايل في أي وقت من غير إنترنت.</p></div></section>
+<section class="sec" id="l2-modes"><div class="sec-head"><span class="sec-num">03</span><h2>Uni و Multi و Multitasking: الفرق في سطر</h2><button class="mark" data-mark="lecture-2#l2-modes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>التلاتة بيتكلموا عن <b>كام شغل في الذاكرة ومين بياخد الـ CPU</b>:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النظام</th><th>كام عملية في الذاكرة</th><th>الفكرة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Uniprogramming</span></th><td class="txt">عملية واحدة</td><td>عملية واحدة بس في الذاكرة، والموارد كلها ليها. كان شائع في أول الأجهزة والموبايلات</td></tr><tr><th class="txt"><span class="en">Multiprogramming</span> (<span class="en">Batch</span>)</th><td class="txt">مجموعة جزئية</td><td>بينظّم الشغل بحيث الـ <span class="en">CPU</span> دايمًا يلاقي حاجة ينفذها. لو شغل استنى <span class="en">I</span>/<span class="en">O</span>، الـ <span class="en">OS</span> يحوّل لشغل تاني</td></tr><tr><th class="txt"><span class="en">Multitasking</span> (<span class="en">Timesharing</span>)</th><td class="txt">مجموعة + تفاعل</td><td>امتداد منطقي للـ <span class="en">batch</span>: الـ <span class="en">CPU</span> بينقل بين الشغل بسرعة، فالمستخدم بيتفاعل مع كل شغل وهو شغال</td></tr></tbody></table></div><div class="warn" data-label="أهم فرق">
+<p><b>Multiprogramming</b> هدفه إن الـ CPU ما يقفش (كفاءة). <b>Multitasking</b> هدفه إن <b>المستخدم</b> يتفاعل (زمن استجابة أقل من ثانية). الاتنين بيشغّلوا أكتر من عملية، بس الهدف مختلف.</p>
+</div></section>
+<section class="sec" id="l2-mt"><div class="sec-head"><span class="sec-num">04</span><h2>Swapping و Virtual Memory</h2><button class="mark" data-mark="lecture-2#l2-mt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>في الـ multitasking كل مستخدم عنده برنامج على الأقل في الذاكرة (عملية). ولو فيه كذا شغل جاهز في نفس الوقت، محتاجين <b>CPU scheduling</b> يقرر مين يشتغل.</p>
+<p>ولو العمليات مش داخلة في الذاكرة كلها:</p>
+<ul>
+  <li><b>Swapping:</b> بينقل العمليات من وإلى الذاكرة عشان تشتغل.</li>
+  <li><b>Virtual memory:</b> بيسمح بتشغيل عمليات <b>مش كلها</b> في الذاكرة.</li>
+</ul>
+<div class="warn" data-label="الفرق اللي بيتسأل">
+<p>السؤال بيقول «إيه اللي بيسمح بتشغيل عمليات مش كلها في الذاكرة؟» الإجابة <b>virtual memory</b>. الـ swapping هو <b>آلية النقل</b>، بس اللي بيسمح بالتنفيذ الجزئي هو الـ virtual memory.</p>
+</div></section>
+<section class="sec" id="l2-dual"><div class="sec-head"><span class="sec-num">05</span><h2>Dual-mode: إزاي النظام يحمي نفسه</h2><button class="mark" data-mark="lecture-2#l2-dual" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الـ dual-mode بيخلي الـ OS يحمي نفسه وباقي مكونات النظام. فيه مودين:</p>
+<ul>
+  <li><b>User mode:</b> كود المستخدم.</li>
+  <li><b>Kernel mode:</b> كود النظام.</li>
+</ul>
+<p>واللي بيفرّق بينهم هو <b>mode bit</b>، وبيوفره <b>الـ hardware</b>، عشان المستخدم ما يقدرش يزوّره.</p>
+<h3>مين بيغيّر الـ mode bit؟</h3>
+<ul>
+  <li><b>System call</b> بتحوّل من user لـ kernel.</li>
+  <li><b>الرجوع من الـ system call</b> بيرجّعها لـ user.</li>
+</ul>
+<p>وفيه تعليمات اسمها <b>privileged instructions</b>، دي تتنفذ في <b>kernel mode</b> بس، ولو حاولت تنفذها في user mode بتحصل حماية.</p>
+<div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
+<p>الترتيب: user code <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> <b>system call</b> <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> mode bit = kernel <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> تنفيذ الطلب <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> <b>return</b> <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> mode bit = user.</p>
+</div></section>
+<section class="sec" id="l2-prot"><div class="sec-head"><span class="sec-num">06</span><h2>Protection مقابل Security</h2><button class="mark" data-mark="lecture-2#l2-prot" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th></th><th>Protection</th><th>Security</th></tr></thead><tbody><tr><th class="txt">التعريف</th><td class="txt">آلية للتحكم في وصول العمليات أو المستخدمين للموارد اللي حددها الـ <span class="en">OS</span></td><td class="txt">الدفاع عن النظام ضد الهجمات الداخلية والخارجية</td></tr><tr><th class="txt">بيغطي</th><td class="txt">مين يقدر يوصل لإيه</td><td class="txt"><span class="en">DoS</span> · <span class="en">worms</span> · <span class="en">viruses</span> · <span class="en">identity theft</span> · <span class="en">theft of service</span></td></tr><tr><th class="txt">أدواته</th><td class="txt"><span class="en">User ID</span> · <span class="en">Group ID</span> · <span class="en">access control</span></td><td class="txt">حماية الشبكة والنظام والحسابات</td></tr></tbody></table></div>
+<h3>الهويات</h3>
+<ul>
+  <li><b>User ID</b> (أو security ID): اسم ورقم لكل مستخدم، وبيتربط بكل ملفات وعمليات المستخدم عشان يتحدد الوصول.</li>
+  <li><b>Group ID</b>: بيجمع مجموعة مستخدمين، والتحكم بيتعمل للمجموعة كلها، وبيتربط بكل عملية وملف.</li>
+  <li><b>Privilege escalation</b>: بيسمح للمستخدم يغيّر لـ effective ID بصلاحيات أكتر.</li>
+</ul>
+<div class="warn" data-label="أشهر لبس في المحاضرة">
+<p><b>Protection</b> = التحكم في الوصول (مين يشوف إيه). <b>Security</b> = الدفاع ضد الهجوم (حد بيحاول يخترق). لو السؤال قال «defense against attacks» يبقى security.</p>
+</div></section>
+<section class="sec" id="l2-virt"><div class="sec-head"><span class="sec-num">07</span><h2>Virtualization: تشغيل نظام جوه نظام</h2><button class="mark" data-mark="lecture-2#l2-virt" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الـ virtualization بتسمح لنظام تشغيل يشغّل تطبيقات جوه أنظمة تانية. وفيه تلات طرق مختلفة، والفرق بينهم في <b>طريقة التنفيذ</b>:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الطريقة</th><th>إمتى تستخدمها</th><th>ملاحظة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Emulation</span></th><td class="txt">لما نوع الـ <span class="en">CPU</span> المصدر مختلف عن الهدف (<span class="en">PowerPC</span> <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> <span class="en">Intel x86</span>)</td><td><b>أبطأ طريقة</b></td></tr><tr><th class="txt"><span class="en">Interpretation</span></th><td class="txt">لما لغة الكمبيوتر مش مترجمة لـ <span class="en">native code</span></td><td>تنفيذ تعليمة تعليمة</td></tr><tr><th class="txt"><span class="en">Virtualization</span></th><td class="txt">الـ <span class="en">OS</span> مترجم <span class="en">native</span> لنفس الـ <span class="en">CPU</span>، والـ <span class="en">guest OS</span> برضه <span class="en">native</span></td><td>زي <span class="en">VMware</span> بتشغّل <span class="en">WinXP guests</span> على <span class="en">WinXP host</span></td></tr></tbody></table></div>
+<p>الـ <b>VMM</b> (Virtual Machine Manager) هو اللي بيوفر خدمات الـ virtualization. وممكن يشتغل native، وساعتها بيبقى هو نفسه الـ host (زي VMware ESX و Citrix XenServer)، يعني مفيش host OS عادي.</p>
+<h3>ليه بنستخدمها؟</h3>
+<ul>
+  <li>لابتوب Mac بيشغّل Windows كـ guest.</li>
+  <li>تطوير تطبيقات لأنظمة مختلفة من غير أجهزة مختلفة.</li>
+  <li>اختبار الجودة (QA) من غير أجهزة كتير.</li>
+  <li>إدارة بيئات الحوسبة جوه الـ data centers.</li>
+</ul>
+</section>
+<section class="sec" id="l2-arch"><div class="sec-head"><span class="sec-num">08</span><h2>معماريات الحاسب: معالج واحد ولا أكتر</h2><button class="mark" data-mark="lecture-2#l2-arch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>أغلب الأنظمة فيها <b>معالج واحد</b> عام الغرض، وفيه كمان معالجات مخصوصة. والـ <b>multiprocessors</b> (اسمها كمان parallel systems أو tightly-coupled) بتزيد:</p>
+<ul>
+  <li><b>Throughput</b> أعلى.</li>
+  <li><b>Economy of scale</b> (توفير في التكلفة).</li>
+  <li><b>Reliability</b> أعلى: graceful degradation أو fault tolerance.</li>
+</ul>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>النوع</th><th>الفكرة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Asymmetric Multiprocessing</span></th><td>كل معالج ليه <b>مهمة مخصوصة</b></td></tr><tr><th class="txt"><span class="en">Symmetric Multiprocessing</span></th><td>كل معالج بيعمل <b>كل</b> المهام</td></tr></tbody></table></div>
+<h3>Dual-core و multicore</h3>
+<p>الـ multicore أن كل الرقائق (chips) في شاسيه واحد. الـ multiprocessor ممكن يكون كذا شريحة، أو كذا نظام منفصل في نفس الشاسيه.</p>
+</section>
+<section class="sec" id="l2-cluster"><div class="sec-head"><span class="sec-num">09</span><h2>Clustered Systems</h2><button class="mark" data-mark="lecture-2#l2-cluster" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>زي الـ multiprocessor، بس <b>أنظمة كاملة</b> بتشتغل مع بعض، وبتشارك التخزين عبر <b>SAN</b> (storage-area network).</p>
+<ul>
+  <li>بتدي خدمة <b>high-availability</b> بتنجو من الأعطال.</li>
+  <li><b>Asymmetric clustering:</b> جهاز واحد في وضع <b>hot standby</b>.</li>
+  <li><b>Symmetric clustering:</b> كذا عقدة بتشغّل تطبيقات وتراقب بعضها.</li>
+  <li>بعض الـ clusters للـ <b>HPC</b> (high-performance computing)، والتطبيقات لازم تكون مكتوبة بـ <b>parallelization</b>.</li>
+  <li>وبعضها فيه <b>DLM</b> (distributed lock manager) يمنع العمليات المتعارضة.</li>
+</ul>
+</section>
+<section class="sec" id="l2-env"><div class="sec-head"><span class="sec-num">10</span><h2>بيئات التشغيل الستة</h2><button class="mark" data-mark="lecture-2#l2-env" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>البيئة</th><th>الفكرة</th></tr></thead><tbody><tr><th class="txt"><span class="en">Traditional Computing</span></th><td class="txt">ديسكتوب أو <span class="en">workstation</span> مستقل، تخزين ومعالجة محلية، اعتماد محدود على الشبكة</td></tr><tr><th class="txt"><span class="en">Mobile Computing</span></th><td class="txt">موبايلات وتابلت ولابتوب، اتصال لاسلكي، بطارية وتنقّل</td></tr><tr><th class="txt"><span class="en">Client</span>–<span class="en">Server</span></th><td class="txt">سيرفر مركزي بيقدم الخدمات، والعملاء بيطلبوها ويستخدموها</td></tr><tr><th class="txt"><span class="en">Peer-to-Peer</span> (<span class="en">P2P</span>)</th><td class="txt"><b>مفيش سيرفر مركزي</b>: كل عقدة تقدر تكون <span class="en">client</span> و <span class="en">server</span></td></tr><tr><th class="txt"><span class="en">Cloud Computing</span></th><td class="txt">خدمات عند الطلب عبر الإنترنت، قابلة للتوسّع، وبدفع حسب الاستخدام</td></tr><tr><th class="txt"><span class="en">Real-Time Embedded</span></th><td class="txt">جوه أجهزة (عربيات، أجهزة منزلية، أجهزة طبية)، وظائف مخصصة، وقيود توقيت صارمة</td></tr></tbody></table></div></section>
+<section class="sec" id="l2-cloud"><div class="sec-head"><span class="sec-num">11</span><h2>Cloud Computing: امتداد للـ virtualization</h2><button class="mark" data-mark="lecture-2#l2-cloud" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الـ cloud computing هي توصيل خدمات الحوسبة (سيرفرات، تخزين، قواعد بيانات، شبكات، سوفت وير) عبر الإنترنت بدل ما تكون على أجهزة محلية. وهي <b>امتداد منطقي للـ virtualization</b>، لأنها بتستخدمها كأساس.</p>
+<h3>خصائصها</h3>
+<ul>
+  <li>وصول عند الطلب (on-demand).</li>
+  <li>موارد قابلة للتوسّع.</li>
+  <li>دفع حسب الاستخدام (pay-as-you-go).</li>
+  <li>متاحة من أي مكان، ومُدارة من مزوّد الخدمة.</li>
+</ul>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>التقسيم</th><th>الأنواع</th></tr></thead><tbody><tr><th class="txt">حسب النشر</th><td><b><span class="en">Public</span></b>: متاحة للكل مقابل فلوس · <b><span class="en">Private</span></b>: لشركة واحدة · <b><span class="en">Hybrid</span></b>: الاتنين مع بعض</td></tr><tr><th class="txt">حسب الخدمة</th><td><b><span class="en">SaaS</span></b>: تطبيق جاهز عبر الإنترنت · <b><span class="en">PaaS</span></b>: <span class="en">software stack</span> جاهز (زي <span class="en">database server</span>) · <b><span class="en">IaaS</span></b>: سيرفرات أو تخزين (زي تخزين للنسخ الاحتياطي)</td></tr></tbody></table></div>
+<p>بيئات الـ cloud بتتكون من أنظمة تشغيل تقليدية + <b>VMMs</b> + أدوات إدارة الـ cloud. والاتصال بالإنترنت محتاج أمان زي الـ firewalls، و<b>load balancers</b> بتوزّع الترافيك على التطبيقات.</p>
+<div class="warn" data-label="SaaS و PaaS و IaaS">
+<p>سؤال مضمون. اللي بيدي <b>software stack</b> جاهز للتطبيقات = <b>PaaS</b>. اللي بيدي <b>تطبيق</b> جاهز للمستخدم = SaaS. اللي بيدي <b>سيرفر أو تخزين</b> = IaaS.</p>
+</div></section>
+<section class="sec" id="l2-recap"><div class="sec-head"><span class="sec-num">12</span><h2>ملخص المحاضرة قبل ما تقفل</h2><button class="mark" data-mark="lecture-2#l2-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="recap"><h4>الصورة الكبيرة في 5 سطور</h4>
+<ol>
+  <li>من <b>عملية واحدة</b> في الذاكرة، لـ <b>مجموعة</b>، لـ <b>تفاعل</b> المستخدم: uni <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> multiprogramming <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> multitasking.</li>
+  <li>الـ <b>dual-mode</b> بيحمي الـ OS بـ mode bit من الـ hardware، والـ system call هي البوابة بين المودين.</li>
+  <li><b>Protection</b> تحكم في الوصول، و<b>security</b> دفاع ضد الهجوم، والهوية user ID و group ID.</li>
+  <li><b>Virtualization</b> بتشغّل أنظمة جوه أنظمة (VMM)، والـ emulation أبطأ طريقة.</li>
+  <li>المعماريات: <b>symmetric</b> و<b>asymmetric</b> multiprocessing، و<b>clusters</b> على SAN، والـ <b>cloud</b> امتداد للـ virtualization.</li>
+</ol>
+</div>
+<h3>كل فكرة في المحاضرة، وليه مهمة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الفكرة</th><th>ليه مهمة، وفين بتظهر</th></tr></thead><tbody><tr><th class="txt"><span class="en">Uniprogramming</span></th><td class="txt">عملية واحدة في الذاكرة<span class="where"><span class="en">MCQ</span> 1</span></td></tr><tr><th class="txt"><span class="en">Multiprogramming</span></th><td class="txt"><span class="en">subset</span> من الشغل + تحويل عند الـ <span class="en">I</span>/<span class="en">O</span><span class="where"><span class="en">MCQ</span> 2 و 3</span></td></tr><tr><th class="txt"><span class="en">Multitasking</span> = <span class="en">timesharing</span></th><td class="txt"><span class="en">response time</span> أقل من ثانية<span class="where"><span class="en">MCQ</span> 4 و 5</span></td></tr><tr><th class="txt"><span class="en">Swapping</span> و <span class="en">virtual memory</span></th><td class="txt">تنفيذ عمليات مش كلها في الذاكرة<span class="where"><span class="en">MCQ</span> 6</span></td></tr><tr><th class="txt"><span class="en">Dual-mode</span> و <span class="en">mode bit</span></th><td class="txt">حماية الـ <span class="en">OS</span>، والـ <span class="en">mode bit</span> من الهاردوير<span class="where"><span class="en">MCQ</span> 7 و 8</span></td></tr><tr><th class="txt"><span class="en">System call</span></th><td class="txt">التحويل والرجوع<span class="where"><span class="en">MCQ</span> 9</span></td></tr><tr><th class="txt"><span class="en">Protection</span> مقابل <span class="en">Security</span></th><td class="txt">أشهر لبس<span class="where"><span class="en">MCQ</span> 10 و 11</span></td></tr><tr><th class="txt"><span class="en">User ID</span> · <span class="en">Group ID</span> · <span class="en">privilege escalation</span></th><td class="txt">مين يقدر يعمل إيه<span class="where"><span class="en">MCQ</span> 12</span></td></tr><tr><th class="txt"><span class="en">Emulation</span> · <span class="en">interpretation</span> · <span class="en">VMM</span></th><td class="txt">الفروق وخدمات الـ <span class="en">virtualization</span><span class="where"><span class="en">MCQ</span> 13 و 14</span></td></tr><tr><th class="txt"><span class="en">Symmetric</span> و <span class="en">asymmetric</span></th><td class="txt">كل معالج مهمة ولا كل المهام<span class="where"><span class="en">MCQ</span> 15</span></td></tr><tr><th class="txt"><span class="en">Clusters</span> و <span class="en">SAN</span> و <span class="en">DLM</span></th><td class="txt">التخزين المشترك ومنع التعارض<span class="where"><span class="en">MCQ</span> 16 و 17</span></td></tr><tr><th class="txt"><span class="en">P2P</span></th><td class="txt">مفيش سيرفر مركزي<span class="where"><span class="en">MCQ</span> 18</span></td></tr><tr><th class="txt"><span class="en">Cloud</span> و <span class="en">SaaS</span>/<span class="en">PaaS</span>/<span class="en">IaaS</span></th><td class="txt">امتداد الـ <span class="en">virtualization</span> ونماذج الخدمة<span class="where"><span class="en">MCQ</span> 19 و 20</span></td></tr></tbody></table></div>
+<h3>الفروق اللي بتيجي في الأسئلة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الاتنين</th><th>الفرق في سطر</th></tr></thead><tbody><tr><th class="txt"><span class="en">Multiprogramming</span> مقابل <span class="en">Multitasking</span></th><td>الأول هدفه كفاءة الـ <span class="en">CPU</span> · التاني هدفه تفاعل المستخدم (أقل من ثانية)</td></tr><tr><th class="txt"><span class="en">Protection</span> مقابل <span class="en">Security</span></th><td>تحكم في الوصول · دفاع ضد الهجمات</td></tr><tr><th class="txt"><span class="en">Emulation</span> مقابل <span class="en">Virtualization</span></th><td>نوع <span class="en">CPU</span> مختلف وأبطأ · نفس النوع و<span class="en">native</span></td></tr><tr><th class="txt"><span class="en">Asymmetric</span> مقابل <span class="en">Symmetric</span></th><td>كل معالج مهمة مخصوصة · كل معالج كل المهام</td></tr><tr><th class="txt"><span class="en">SaaS</span> مقابل <span class="en">PaaS</span> مقابل <span class="en">IaaS</span></th><td>تطبيق جاهز · <span class="en">software stack</span> · سيرفرات وتخزين</td></tr></tbody></table></div>
+<h3>أسئلة استرجاع سريع (جاوب قبل ما تفتح)</h3>
+<details class="recall"><summary>1. يعني إيه uniprogramming؟</summary><div class="ans">عملية واحدة بس في الذاكرة، والموارد كلها ليها.</div></details><details class="recall"><summary>2. الـ multiprogramming بيعمل إيه لما شغل يستنى I/O؟</summary><div class="ans">بيحوّل الـ CPU لشغل تاني، فالـ CPU ما يقفش.</div></details><details class="recall"><summary>3. الـ multitasking اسمه التاني إيه، و response time كام؟</summary><div class="ans"><b>Timesharing</b>، والاستجابة أقل من ثانية.</div></details><details class="recall"><summary>4. إيه اللي بيسمح بتشغيل عملية مش كلها في الذاكرة؟</summary><div class="ans"><b>Virtual memory</b>. الـ swapping بينقل، بس الـ virtual memory هي اللي بتسمح.</div></details><details class="recall"><summary>5. الـ dual-mode بيحمي إيه، ومين بيوفر الـ mode bit؟</summary><div class="ans">بيحمي الـ OS نفسه ومكوناته، والـ mode bit من <b>الهاردوير</b>.</div></details><details class="recall"><summary>6. إيه اللي بيرجّع الـ mode bit لـ user؟</summary><div class="ans">الرجوع من الـ system call.</div></details><details class="recall"><summary>7. الفرق بين protection و security؟</summary><div class="ans">Protection تحكم في الوصول للموارد · security دفاع ضد الهجمات.</div></details><details class="recall"><summary>8. إيه هو privilege escalation؟</summary><div class="ans">إن المستخدم يغيّر لـ effective ID بصلاحيات أكبر.</div></details><details class="recall"><summary>9. إمتى نستخدم emulation؟</summary><div class="ans">لما نوع الـ CPU المصدر يختلف عن الهدف، وهي أبطأ طريقة.</div></details><details class="recall"><summary>10. مين بيوفر خدمات الـ virtualization؟</summary><div class="ans"><b>VMM</b>، وممكن يشتغل native ويبقى هو الـ host.</div></details><details class="recall"><summary>11. الفرق بين asymmetric و symmetric multiprocessing؟</summary><div class="ans">الأول كل معالج مهمة مخصوصة · التاني كل معالج بيعمل كل المهام.</div></details><details class="recall"><summary>12. الـ clusters بتشارك إيه، وإيه اللي بيمنع التعارض؟</summary><div class="ans">بتشارك <b>التخزين عبر SAN</b>، و<b>DLM</b> بيمنع التعارض.</div></details><details class="recall"><summary>13. أنهي بيئة مفيش فيها سيرفر مركزي؟</summary><div class="ans"><b>Peer-to-peer</b>: كل عقدة client و server.</div></details><details class="recall"><summary>14. الـ cloud امتداد لإيه، وإيه الفرق بين SaaS و PaaS و IaaS؟</summary><div class="ans">امتداد للـ <b>virtualization</b>. SaaS تطبيق · PaaS منصة · IaaS سيرفرات وتخزين.</div></details>
+<h3>أخطاء بتضيع الدرجة</h3>
+<ul>
+  <li><b>تخلط protection بـ security.</b> واحد وصول، وواحد هجوم.</li>
+  <li><b>تقول الـ mode bit من السوفت وير.</b> هو من <b>الهاردوير</b>، وده اللي بيمنع التلاعب.</li>
+  <li><b>تحسب الـ swapping هو اللي بيسمح بالتنفيذ الجزئي.</b> الـ virtual memory هي.</li>
+  <li><b>تخلط PaaS بـ SaaS.</b> اللي بيدي software stack = PaaS.</li>
+  <li><b>تنسى إن الـ emulation أبطأ طريقة</b>، لأنها بتترجم لكل تعليمة.</li>
+</ul>
+<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>المحاضرة دي كلها <b>فروق</b>: uni <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> multi <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> multitasking (كفاءة <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> تفاعل)، <b>user mode/kernel mode</b> بحماية الـ hardware، <b>protection</b> وصول و<b>security</b> دفاع، <b>VMM</b> للـ virtualization، <b>symmetric/asymmetric</b> للمعالجات، و<b>cloud</b> امتداد للـ virtualization بـ SaaS و PaaS و IaaS.</p></div></section>
+<section class="sec" id="l2-qa"><div class="sec-head"><span class="sec-num">13</span><h2>أسئلة الامتحان بإجاباتها</h2><button class="mark" data-mark="lecture-2#l2-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><p>أسئلة د. وائل على المحاضرة دي، بنفس صياغته، وتحتها سطر عربي، والإجابة الصحيحة مع سببها.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">20 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">Which term means only one process sits in memory at a time?</span><span class="ar-q">أنهي مصطلح معناه عملية واحدة بس في الذاكرة في نفس الوقت؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Multitasking</span></li><li class="opt right"><span class="ltr">B) Uniprogramming</span></li><li class="opt"><span class="ltr">C) Multiprocessing</span></li><li class="opt"><span class="ltr">D) Virtualization</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Uniprogramming</b>: عملية واحدة في الذاكرة، والموارد كلها ليها، وكان شائع في أول الأجهزة والموبايلات.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">What does multiprogramming keep in memory?</span><span class="ar-q">الـ multiprogramming بيحفظ إيه في الذاكرة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) A single job</span></li><li class="opt"><span class="ltr">B) No jobs</span></li><li class="opt right"><span class="ltr">C) A subset of jobs</span></li><li class="opt"><span class="ltr">D) All user IDs</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>مجموعة جزئية من الشغل</b> (a subset of jobs)، عشان الـ CPU دايمًا يلاقي حاجة ينفذها.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">What happens when a job must wait for I/O in multiprogramming?</span><span class="ar-q">لما شغل يستنى I/O في الـ multiprogramming بيحصل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) OS shuts down</span></li><li class="opt right"><span class="ltr">B) OS switches jobs</span></li><li class="opt"><span class="ltr">C) OS deletes the job</span></li><li class="opt"><span class="ltr">D) OS ignores I/O</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ OS بيحوّل الـ CPU لشغل تاني، فالـ CPU مايقفش مستني: ده أساس الـ multiprogramming.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">What is multitasking also known as?</span><span class="ar-q">الـ multitasking بيتسمى كمان إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Timesharing</span></li><li class="opt"><span class="ltr">B) Clustering</span></li><li class="opt"><span class="ltr">C) Virtualization</span></li><li class="opt"><span class="ltr">D) Emulation</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Timesharing</b>: الـ CPU بينقل بين الشغل بسرعة كبيرة لدرجة إن المستخدم بيتفاعل مع كل واحد وهو شغال.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">What should the response time be in multitasking?</span><span class="ar-q">الـ response time في الـ multitasking لازم يكون كام؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Over 10 seconds</span></li><li class="opt"><span class="ltr">B) Over 1 minute</span></li><li class="opt right"><span class="ltr">C) Less than 1 second</span></li><li class="opt"><span class="ltr">D) Undefined</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>أقل من ثانية واحدة</b>، وده اللي بيخلي الحس تفاعلي.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">What allows execution of processes not fully in memory?</span><span class="ar-q">إيه اللي بيسمح بتشغيل عمليات مش كلها في الذاكرة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Swapping</span></li><li class="opt right"><span class="ltr">B) Virtual memory</span></li><li class="opt"><span class="ltr">C) Clustering</span></li><li class="opt"><span class="ltr">D) Emulation</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Virtual memory</b>. الـ swapping بينقل العمليات من وإلى الذاكرة، بس اللي بيسمح بالتنفيذ الجزئي هو الـ virtual memory.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">What does dual-mode operation protect?</span><span class="ar-q">الـ dual-mode بيحمي إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Network cables</span></li><li class="opt right"><span class="ltr">B) The OS itself</span></li><li class="opt"><span class="ltr">C) User passwords</span></li><li class="opt"><span class="ltr">D) Cloud servers</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>بيحمي <b>الـ OS نفسه</b> وباقي مكونات النظام: كود المستخدم مايقدرش ينفّذ تعليمات الـ kernel.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">What provides the mode bit?</span><span class="ar-q">مين اللي بيوفر الـ mode bit؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Software</span></li><li class="opt right"><span class="ltr">B) Hardware</span></li><li class="opt"><span class="ltr">C) The user</span></li><li class="opt"><span class="ltr">D) The network</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p>الـ <b>hardware</b>، وده اللي بيمنع المستخدم إنه يغيّره بنفسه.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">What resets the mode bit to user?</span><span class="ar-q">إيه اللي بيرجّع الـ mode bit لـ user؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) A system call return</span></li><li class="opt"><span class="ltr">B) A power reset</span></li><li class="opt"><span class="ltr">C) A new process</span></li><li class="opt"><span class="ltr">D) A privilege escalation</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>الرجوع من system call</b>. الـ system call بتحوّل لـ kernel، والرجوع منها بيرجّعها user.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">What term covers mechanisms controlling access to resources?</span><span class="ar-q">أنهي مصطلح بيغطي آليات التحكم في الوصول للموارد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Security</span></li><li class="opt right"><span class="ltr">B) Protection</span></li><li class="opt"><span class="ltr">C) Virtualization</span></li><li class="opt"><span class="ltr">D) Scheduling</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Protection</b>: آلية للتحكم في وصول العمليات أو المستخدمين للموارد.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">What term covers defense against attacks?</span><span class="ar-q">أنهي مصطلح بيغطي الدفاع ضد الهجمات؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Protection</span></li><li class="opt right"><span class="ltr">B) Security</span></li><li class="opt"><span class="ltr">C) Clustering</span></li><li class="opt"><span class="ltr">D) Emulation</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Security</b>: دفاع النظام ضد الهجمات الداخلية والخارجية (DoS، فيروسات، سرقة هوية).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">What allows a user to gain more rights?</span><span class="ar-q">إيه اللي بيخلي المستخدم ياخد صلاحيات أكتر؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Group ID</span></li><li class="opt"><span class="ltr">B) User ID</span></li><li class="opt right"><span class="ltr">C) Privilege escalation</span></li><li class="opt"><span class="ltr">D) Mode bit</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Privilege escalation</b>: بيخلي المستخدم يغيّر لـ effective ID بصلاحيات أكبر.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">What method is used when CPU types differ?</span><span class="ar-q">لما نوع الـ CPU مختلف بنستخدم إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Interpretation</span></li><li class="opt right"><span class="ltr">B) Emulation</span></li><li class="opt"><span class="ltr">C) Clustering</span></li><li class="opt"><span class="ltr">D) Scheduling</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Emulation</b>: لما نوع المعالج المصدر يختلف عن الهدف (PowerPC لـ Intel x86)، وهي أبطأ طريقة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">What provides virtualization services?</span><span class="ar-q">مين اللي بيوفر خدمات الـ virtualization؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) VMM</span></li><li class="opt"><span class="ltr">B) DLM</span></li><li class="opt"><span class="ltr">C) SAN</span></li><li class="opt"><span class="ltr">D) ISR</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>VMM</b> (Virtual Machine Manager): بيدي خدمات الـ virtualization للـ guest OSes.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">What type of multiprocessing assigns each processor a special task?</span><span class="ar-q">أنهي نوع multiprocessing بيدي كل معالج مهمة مخصوصة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Symmetric</span></li><li class="opt right"><span class="ltr">B) Asymmetric</span></li><li class="opt"><span class="ltr">C) Clustered</span></li><li class="opt"><span class="ltr">D) Virtual</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Asymmetric</b>: كل معالج ليه مهمة مخصوصة. الـ symmetric كل معالج بيعمل كل المهام.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">What do clustered systems usually share via a SAN?</span><span class="ar-q">أنظمة الـ cluster بتشارك إيه عادةً عبر SAN؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Processors</span></li><li class="opt right"><span class="ltr">B) Storage</span></li><li class="opt"><span class="ltr">C) Mode bits</span></li><li class="opt"><span class="ltr">D) Interrupts</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>التخزين</b> (storage-area network)، وده اللي بيدي خدمة high-availability.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">What avoids conflicting operations in clusters?</span><span class="ar-q">إيه اللي بيمنع تعارض العمليات في الـ clusters؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) VMM</span></li><li class="opt"><span class="ltr">B) Mode bit</span></li><li class="opt right"><span class="ltr">C) DLM</span></li><li class="opt"><span class="ltr">D) Emulator</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>DLM</b> (distributed lock manager): بيمنع العمليات المتعارضة في الـ cluster.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">Which environment has no central server?</span><span class="ar-q">أنهي بيئة مفيش فيها سيرفر مركزي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Client–server</span></li><li class="opt right"><span class="ltr">B) Peer-to-peer</span></li><li class="opt"><span class="ltr">C) Cloud computing</span></li><li class="opt"><span class="ltr">D) Mobile computing</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Peer-to-peer (P2P)</b>: كل عقدة تقدر تكون client و server في نفس الوقت.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 19</span><span class="qs"><span class="en-q">What is cloud computing a logical extension of?</span><span class="ar-q">الـ cloud computing امتداد منطقي لإيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Clustering</span></li><li class="opt right"><span class="ltr">B) Virtualization</span></li><li class="opt"><span class="ltr">C) Multitasking</span></li><li class="opt"><span class="ltr">D) Emulation</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Virtualization</b>، لأنه بيستخدمها كأساس لعمله.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 20</span><span class="qs"><span class="en-q">Which service model provides a software stack for applications?</span><span class="ar-q">أنهي نموذج خدمة بيقدم software stack جاهز للتطبيقات؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) SaaS</span></li><li class="opt right"><span class="ltr">B) PaaS</span></li><li class="opt"><span class="ltr">C) IaaS</span></li><li class="opt"><span class="ltr">D) DLM</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>PaaS</b> (Platform as a Service): software stack جاهز للاستخدام، زي database server. الـ SaaS تطبيق جاهز، والـ IaaS سيرفرات وتخزين.</p></div></details></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/interactive.js"></script>
+</body>
+</html>
