@@ -1496,3 +1496,102 @@ html[data-theme="light"] .lec .t b,
 html[data-theme="light"] .qbox .en-q,
 html[data-theme="light"] .qa-box summary,
 html[data-theme="light"] details.qa-box summary{color:#0f1a2b}
+
+/* light theme: accents, chips and dark surfaces */
+html[data-theme="light"]{--dim:#55637c; --muted:#4f5f78}
+html[data-theme="light"] .pv,
+html[data-theme="light"] .c-badge,
+html[data-theme="light"] .lec .n,
+html[data-theme="light"] .dl-btn,
+html[data-theme="light"] .btn.pri,
+html[data-theme="light"] .btn.pri.sm,
+html[data-theme="light"] .seg-b.on,
+html[data-theme="light"] .mono,
+html[data-theme="light"] .arrow,
+html[data-theme="light"] .mat-h.doc,
+html[data-theme="light"] .qtag,
+html[data-theme="light"] .sec-num,
+html[data-theme="light"] .vn,
+html[data-theme="light"] .qn,
+html[data-theme="light"] .lbl,
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .mi-ic,
+html[data-theme="light"] .pn,
+html[data-theme="light"] .pg-n{color:#8a5200}
+html[data-theme="light"] .st,
+html[data-theme="light"] a.st{color:#0b6b4a; border-color:rgba(11,107,74,.30); background:rgba(11,107,74,.08)}
+html[data-theme="light"] .v,
+html[data-theme="light"] .big{color:#4536b8}
+html[data-theme="light"] .play-tag{color:#0a6b62; border-color:rgba(10,107,98,.30); background:rgba(10,107,98,.08)}
+html[data-theme="light"] .en,
+html[data-theme="light"] .badge.f{color:#b02a3a}
+html[data-theme="light"] .mm-leaf,
+html[data-theme="light"] .op{color:#0d5f52}
+html[data-theme="light"] .qbox{background:#f7f9fd; border-color:rgba(15,26,43,.12); color:#0f1a2b}
+html[data-theme="light"] .qbox .en-q,
+html[data-theme="light"] .qbox .ar-q,
+html[data-theme="light"] .qbox .src{color:#0f1a2b}
+html[data-theme="light"] .qt{color:#0f1a2b}
+html[data-theme="light"] .q{background:#f4f7fc; border-color:rgba(15,26,43,.12)}
+html[data-theme="light"] .tbl td.num{color:#0f1a2b}
+html[data-theme="light"] .tbl td.num.ok{color:#0b6b4a}
+html[data-theme="light"] .tbl td.num.dim{color:#55637c}
+html[data-theme="light"] .ck{color:#1d2b42}
+html[data-theme="light"] .fb-v{color:#0f1a2b}
+html[data-theme="light"] .fb-k{color:#4f5f78}
+
+/* light theme: final contrast pass */
+:root[data-theme="light"]{--dim:#55637c; --muted:#4f5f78}
+html[data-theme="light"] .side-scroll,
+html[data-theme="light"] .vm,
+html[data-theme="light"] .sub,
+html[data-theme="light"] .gl,
+html[data-theme="light"] .mm-hint,
+html[data-theme="light"] .u,
+html[data-theme="light"] .src,
+html[data-theme="light"] .scroll-hint,
+html[data-theme="light"] .av-in,
+html[data-theme="light"] .pr-ref,
+html[data-theme="light"] .cnt.dim,
+html[data-theme="light"] .pgs-why,
+html[data-theme="light"] .fb-k,
+html[data-theme="light"] .arrow{color:#55637c}
+html[data-theme="light"] .lec .st,
+html[data-theme="light"] .lec a.st,
+html[data-theme="light"] .lec .st.link{color:#0b6b4a; border-color:rgba(11,107,74,.30); background:rgba(11,107,74,.08)}
+html[data-theme="light"] .paper .num,
+html[data-theme="light"] .refstring span,
+html[data-theme="light"] .pgs-flow .num{color:#0f1a2b}
+html[data-theme="light"] .examcell .big{color:#4536b8}
+html[data-theme="light"] .qtag{color:#7d4a00}
+
+/* light theme: correct-answer option text and borderline chips */
+html[data-theme="light"] .opt.right,
+html[data-theme="light"] .opt.right span{color:#08351f}
+html[data-theme="light"] .opt.wrong,
+html[data-theme="light"] .opt.wrong span{color:#7d1520}
+html[data-theme="light"] .qtag{color:#6d4000}
+
+/* light theme: last pass */
+html[data-theme="light"] .qtag{color:#5f3700}
+html[data-theme="light"] .opt.right .ltr,
+html[data-theme="light"] .opt.wrong .ltr{color:#ffffff}
+html[data-theme="light"] .qa,
+html[data-theme="light"] .qa-body p,
+html[data-theme="light"] .qa-body,
+html[data-theme="light"] .recall p{color:#1d2b42}
+html[data-theme="light"] .v{color:#4536b8}
+html[data-theme="light"] .pg-verdict,
+html[data-theme="light"] .pg-verdict *,
+html[data-theme="light"] .pr-verdict,
+html[data-theme="light"] .pr-verdict *{color:#1d2b42}
+html[data-theme="light"] .pg-verdict b,
+html[data-theme="light"] .pr-verdict b{color:#0b6b4a}
+
+/* light theme: onething, qtag specificity, stat, paper ltr */
+html[data-theme="light"] .onething,
+html[data-theme="light"] .onething p,
+html[data-theme="light"] .onething span{color:#1d2b42}
+html[data-theme="light"] details.qa-box summary .qtag{color:#5f3700}
+html[data-theme="light"] .stat .v{color:#4536b8}
+html[data-theme="light"] .paper .ltr{color:#0f1a2b}

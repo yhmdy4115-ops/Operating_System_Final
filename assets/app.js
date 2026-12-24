@@ -236,7 +236,24 @@
     'تم': 'Done',
     'تحميل': 'Download',
     'فتح': 'Open',
-    'بحث في المحتوى': 'Search'
+    'بحث في المحتوى': 'Search',
+    'شرح بالعامية': 'Colloquial explanation',
+    'المصدر:': 'Source:',
+    'في الفولدر': 'in the folder',
+    'ملف المراجعة': 'Revision file',
+    'الصفحة الرئيسية': 'Home',
+    'المنهج': 'Curriculum',
+    'ملف المراجعة والفيديوهات': 'Revision file and videos',
+    'بنك الـ MCQ': 'MCQ bank',
+    'خطة ليلة الامتحان': 'Exam-eve plan',
+    'خريطة المراجعة': 'Revision map',
+    'الملف ده إيه': 'What this file is',
+    'الورقة شكلها إيه': 'What the paper looks like',
+    'خريطة الامتحان': 'Exam map',
+    'ابدأ من هنا': 'Start here',
+    'إزاي تستخدم الموقع': 'How to use the site',
+    'قبل ما تعتمد على أي حاجة هنا': 'Before you rely on anything here',
+    'المنهج · إيه اللي في الفاينل': 'Curriculum · what is in the final'
   };
 
   function swapText(el, on) {
@@ -260,7 +277,7 @@
       enBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       enBtn.setAttribute('aria-label', on ? 'التبديل للعربي' : 'إخفاء الشرح العربي');
     }
-    var targets = $$('.gl, .nav-link .nm, .mark, .dl-btn, .open-btn, .mm-btn, .mm-hint, .vhint, #searchBtn');
+    var targets = $$('.gl, .nav-link .nm, .mark, .dl-btn, .open-btn, .mm-btn, .mm-hint, .vhint, #searchBtn, .chip, .nav-sub a, .sr-foot, .side-foot');
     targets.forEach(function (el) { swapText(el, on); });
     var si = $('#searchInput');
     if (si) si.placeholder = on ? 'Search the pages…' : 'دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)';
