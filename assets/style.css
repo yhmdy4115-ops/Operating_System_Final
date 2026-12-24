@@ -1465,3 +1465,7 @@ html[data-theme="light"] .recall[open]{border-color:rgba(11,127,114,.32); backgr
   border:1px solid var(--line-2); background:var(--panel); color:var(--ink); cursor:pointer; white-space:nowrap}
 .vplayer .vp-play:hover{background:var(--panel-2)}
 html[data-theme="light"] .vplayer .vrow.playing{background:rgba(168,100,0,.10); border-color:rgba(168,100,0,.35)}
+
+/* mark-done sits at the end of the card, after the content */
+.sec-foot{display:flex; justify-content:flex-end; margin-top:16px; padding-top:2px}
+.sec-foot .mark{height:32px; padding:0 12px}
