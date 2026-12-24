@@ -198,6 +198,27 @@
   });
   paintProgress();
 
+  /* ---------------- lecture video player ---------------- */
+  $$('.vplayer').forEach(function (vp) {
+    var full = vp.querySelector('.vp-full');
+    var parts = vp.querySelector('.vp-parts');
+    var frame = vp.querySelector('.vp-frame');
+    var ifr = frame && frame.querySelector('iframe');
+    var list = vp.querySelector('.vp-parts-list');
+    var hint = vp.querySelector('.vp-hint');
+    if (full && frame && ifr) full.addEventListener('click', function () {
+      if (!ifr.getAttribute('src')) ifr.setAttribute('src', vp.getAttribute('data-src'));
+      frame.hidden = false;
+      if (hint) hint.hidden = false;
+      full.setAttribute('aria-pressed', 'true');
+    });
+    if (parts && list) parts.addEventListener('click', function () {
+      var open = list.hidden;
+      list.hidden = !open;
+      parts.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
   /* ---------------- collapsible sidebar ---------------- */
   var LS_SIDE = 'osfinal.v1.side';
   var sideBtn = $('#sideBtn'), sideHandle = $('#sideHandle');
