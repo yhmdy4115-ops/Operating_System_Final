@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a13">
+<title>محاضرة 4 · العمليات و PCB | مراجعة OS</title>
+<meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالمصري، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(JSON.parse(localStorage.getItem('osfinal.v1.en'))){document.documentElement.className+=' pre-en';}}catch(e){}</script>
+</head>
+<body data-page="lecture-4">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="index.html">
+    <span class="logo">OS</span>
+    <span class="bt"><b>مراجعة OS</b><span>OPERATING SYSTEMS · FINAL</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="بحث في المحتوى"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon-btn" id="enBtn" aria-label="إخفاء الشرح العربي" aria-pressed="false" style="font-family:var(--f-la);font-size:12px;font-weight:700">EN</button>
+  <div class="prog-pill" title="نسبة اللي خلصته"><span class="ring"></span><span class="pv">0%</span></div>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="دوّر في محتوى الصفحات… (Belady، safe sequence، LRU)" autocomplete="off" spellcheck="false">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="sr-foot">البحث بيدوّر جوه الشرح والجداول، مش في العناوين بس.</div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>MENU</span>
+      <button class="icon-btn" id="closeMenu" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="side-scroll"><div class="nav-group"><p class="gl">الصفحات</p>
+<a class="nav-link" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="nm">الرئيسية</span></a>
+</div>
+<div class="nav-group"><p class="gl">المحاضرات</p>
+<a class="nav-link" href="lecture-1.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 1 · الأساسيات</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link" href="lecture-2.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 2 · الأنواع والـ Dual-mode</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link" href="lecture-3.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 3 · خدمات النظام</span><span class="tag">20 MCQ</span></a>
+<a class="nav-link active" href="lecture-4.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 4 · العمليات</span><span class="tag">20 MCQ</span></a>
+<span class="nav-link dim"><span class="n">5</span><span class="nm" style="padding-inline-start:2px">CPU Scheduling</span><span class="tag soon">قريبًا</span></span>
+<a class="nav-link" href="https://drive.google.com/file/d/10e46EyVVgY2CfBeTaRHnwmIzgpjwe2es/view" target="_blank" rel="noopener"><span class="n">6</span><span class="nm" style="padding-inline-start:2px">مراجعة الميدتيرم</span><span class="tag">مراجعة</span></a>
+<a class="nav-link" href="lecture-7.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nm">محاضرة 7 · Deadlocks</span><span class="tag">6 درجات</span></a>
+<a class="nav-link" href="lecture-8.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 8 · الذاكرة</span><span class="tag">8 أسئلة</span></a>
+<a class="nav-link" href="lecture-9.html"><span class="ic"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="nm">محاضرة 9 · Page Replacement</span><span class="tag">9 درجات</span></a>
+<a class="nav-link" href="https://drive.google.com/file/d/1kn5OyN2HuVIk6AyWIsz-thQNOs1o1kaN/view" target="_blank" rel="noopener"><span class="n">10</span><span class="nm" style="padding-inline-start:2px">مراجعة الفاينل</span><span class="tag">مراجعة</span></a>
+</div>
+<div class="nav-group"><p class="gl">في الصفحة دي</p><nav class="nav-sub">
+<a href="#l4-why">المحاضرة دي بتتسأل إزاي</a>
+<a href="#l4-map">المحاضرة في نظرة واحدة</a>
+<a href="#l4-concept">الـ Process يعني إيه</a>
+<a href="#l4-mem">الـ Process في الذاكرة: أربع أقسام</a>
+<a href="#l4-states">الحالات الخمسة للعملية</a>
+<a href="#l4-rw">Ready مقابل Waiting: الفرق اللي بيتسأل</a>
+<a href="#l4-pcb">الـ PCB: بطاقة العملية</a>
+<a href="#l4-sched">Scheduling و Queues</a>
+<a href="#l4-ctx">Context Switch</a>
+<a href="#l4-create">إنشاء العمليات: fork و exec</a>
+<a href="#l4-end">إنهاء العمليات: exit و abort</a>
+<a href="#l4-recap">ملخص المحاضرة قبل ما تقفل</a>
+<a href="#l4-qa">أسئلة الامتحان بإجاباتها</a>
+</nav></div></div>
+    <div class="side-foot"><b>المصدر:</b> سلايدز د. وائل وملفات الـ Summary والـ MCQs وملف المراجعة النهائي.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="content">
+<div class="hero" id="top"><span class="eyebrow">LECTURE 4 · PROCESSES</span><h1>العمليات و PCB</h1><p class="lead">من البرنامج الساكن على الديسك، للعملية الشغالة في الذاكرة: أقسامها، حالاتها الخمسة، الـ <b>PCB</b> اللي بيحفظ كل حاجة عنها، الـ <b>context switch</b>، وإزاي عملية بتتعمل (<b>fork/exec</b>) وبتنهي (<b>exit/wait</b>).</p><div class="chips"><span class="chip"><span class="n">20</span> MCQ</span><span class="chip t"><span class="n">13</span> قسم</span><span class="chip v"><span class="n">12</span> فيديو شرح</span></div><div class="pbar" data-pagebar="lecture-4"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
+<section class="sec" id="l4-why"><div class="sec-head"><span class="sec-num">01</span><h2>المحاضرة دي بتتسأل إزاي</h2><button class="mark" data-mark="lecture-4#l4-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>أسئلتها كلها <b>تعريفات وأقسام وحالات</b>:</p>
+<ul>
+  <li>إيه الـ process، وإمتى البرنامج يبقى process.</li>
+  <li>أقسام الذاكرة الأربعة، وكل قسم فيه إيه.</li>
+  <li>الحالات الخمسة، وأهم فرق: <b>Ready</b> مقابل <b>Waiting</b>.</li>
+  <li>محتويات الـ PCB.</li>
+  <li>الـ queues والـ context switch.</li>
+  <li>الـ system calls: <b>fork · exec · wait · exit · abort</b>، و<b>zombie</b> مقابل <b>orphan</b>.</li>
+</ul>
+<div class="tip" data-label="أهم فرق في المحاضرة">
+<p><b>Ready</b> = مستنية المعالج. <b>Waiting</b> = مستنية <b>حدث</b> (زي I/O). الاتنين مش شغالين، بس السبب مختلف، والسؤال بيلعب على ده.</p>
+</div></section>
+<section class="sec" id="l4-map"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرة في نظرة واحدة</h2><button class="mark" data-mark="lecture-4#l4-map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="mm"><div class="mm-bar"><span class="mm-hint">اضغط على أي عقدة تفتحها</span><button class="btn mm-btn" data-mm="open">افتح الكل</button><button class="btn mm-btn" data-mm="close">اقفل الكل</button></div><div class="mm-root">محاضرة 4 · العمليات</div><div class="mm-tree"><details class="mm-node" open><summary>مفهوم الـ Process</summary><div class="mm-kids"><span class="mm-leaf">برنامج في حالة تنفيذ، والتنفيذ تسلسلي مش متوازي</span><span class="mm-leaf">برنامج passive · process active</span><span class="mm-leaf">برنامج واحد ممكن يبقى كذا process</span></div></details><details class="mm-node"><summary>الـ Process في الذاكرة</summary><div class="mm-kids"><span class="mm-leaf">Text · Data · Heap · Stack</span><span class="mm-leaf">Heap بيتحجز وقت التشغيل · Stack للدوال</span></div></details><details class="mm-node"><summary>حالات العملية الخمسة</summary><div class="mm-kids"><span class="mm-leaf">New · Ready · Running · Waiting · Terminated</span><a class="mm-leaf" href="#l4-rw">الفرق بين Ready و Waiting</a></div></details><details class="mm-node"><summary>PCB</summary><div class="mm-kids"><span class="mm-leaf">state · program counter · CPU registers</span><span class="mm-leaf">scheduling info · memory info · accounting · I/O status</span></div></details><details class="mm-node"><summary>Scheduling و Queues</summary><div class="mm-kids"><span class="mm-leaf">Ready queue · Wait queues</span><span class="mm-leaf">Process scheduler بيعظم استخدام الـ CPU</span></div></details><details class="mm-node"><summary>Context Switch</summary><div class="mm-kids"><span class="mm-leaf">حفظ حالة القديمة وتحميل الجديدة من الـ PCB</span><span class="mm-leaf">وقت التبديل = pure overhead</span></div></details><details class="mm-node"><summary>إنشاء وإنهاء العمليات</summary><div class="mm-kids"><span class="mm-leaf">fork · exec · wait · exit · abort</span><a class="mm-leaf" href="#l4-end">Zombie و Orphan و cascading termination</a></div></details></div></div>
+<h3>مواد المحاضرة الأصلية</h3>
+<div class="media"><div class="media-item"><span class="mi-ic">▶</span><span class="mi-body"><b>فيديو محاضرة 4</b><span>MP4 · 169 MB · تنزيل مباشر</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1gAgenAOmoEUv6n9W4k9W1mPJJRnPxagL&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1gAgenAOmoEUv6n9W4k9W1mPJJRnPxagL/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▤</span><span class="mi-body"><b>سلايدات محاضرة 4</b><span>PowerPoint · 3.0 MB · المرجع الأساسي</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1KwYNrHrC4HTyim2uQCFQUJbc0WE4SC7g&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1KwYNrHrC4HTyim2uQCFQUJbc0WE4SC7g/view" target="_blank" rel="noopener">فتح</a></span></div><div class="media-item"><span class="mi-ic">▥</span><span class="mi-body"><b>ملخص د. وائل + MCQs · محاضرة 4</b><span>PDF · 20 سؤال بإجاباتهم</span></span><span class="mi-actions"><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1WNYH5xX4oEeehXV6bNC-s7zzJA0Z4EXV&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a><a class="open-btn" href="https://drive.google.com/file/d/1WNYH5xX4oEeehXV6bNC-s7zzJA0Z4EXV/view" target="_blank" rel="noopener">فتح</a></span></div></div><div class="vlist-wrap"><div class="vlist-head"><b>فيديوهات الشرح، جزء جزء</b><a class="open-btn" href="https://drive.google.com/drive/folders/1kuWqjBlu1mFLjVItGnPNLa_YLoZIzrb1" target="_blank" rel="noopener">فتح الفولدر كله</a></div><div class="vlist"><div class="vrow"><span class="vn">01</span><span class="vt">مقدمة المحاضرة<span class="vm">MP4 · 2.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=11y1Wy_Fkhv1LKCB1XK0yn3T16WD687e_&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">02</span><span class="vt">مفهوم الـ Process<span class="vm">MP4 · 13.8 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=149qZ4omSXznp66O7CN3XDUyOOtf7uj-r&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">03</span><span class="vt">الـ Process في الذاكرة: Text و Data<span class="vm">MP4 · 7.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1Qt3eOr0RVVyR_xMjC1SVOP3UEN7lIH5F&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">04</span><span class="vt">الـ Heap والـ Stack<span class="vm">MP4 · 8.8 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1UN4aptsMqyMTZ93h9wL_8cFkqA1kXyCQ&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">05</span><span class="vt">حالات العملية<span class="vm">MP4 · 11.7 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1d0RBqcwHCmjcigRKHCz3zX8ZkpEEGGKu&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">06</span><span class="vt">Ready مقابل Waiting<span class="vm">MP4 · 9.6 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1N2UEzB9F3IiYPQWhnOK8b1SEtiWNbMuf&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">07</span><span class="vt">الـ PCB: المحتويات<span class="vm">MP4 · 9.3 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=15A5p7eKyIzJ1Amqi8EqDF5yAvJhhwCzU&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">08</span><span class="vt">Process Scheduling والـ queues<span class="vm">MP4 · 9.6 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1xghfwIMugytqN_-Bsb5wgnf7rcP60P8r&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">09</span><span class="vt">Context Switch<span class="vm">MP4 · 7.8 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1dS0eb705-YSLwoqIUgKVB7A-0Mr7lBec&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">10</span><span class="vt">إنشاء العمليات: fork و exec<span class="vm">MP4 · 11.9 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1rkTuW7S9ZYrBOMRoEFJ5LCHOnfmV1oOg&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">11</span><span class="vt">إنهاء العمليات: exit و abort<span class="vm">MP4 · 8.6 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=11DXLUUL3uXRtgeLsE3FUyvqlpYjqVmwj&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div><div class="vrow"><span class="vn">12</span><span class="vt">مراجعة سريعة للمحاضرة<span class="vm">MP4 · 7.8 MB</span></span><a class="dl-btn" href="https://drive.usercontent.google.com/download?id=1IXeAHq5omLd91AUCDtnR4MJd_FVxMENJ&export=download&confirm=t" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>تحميل</a></div></div><p class="vhint">كل جزء بيتنزّل لوحده، تشوفه على الموبايل في أي وقت من غير إنترنت.</p></div></section>
+<section class="sec" id="l4-concept"><div class="sec-head"><span class="sec-num">03</span><h2>الـ Process يعني إيه</h2><button class="mark" data-mark="lecture-4#l4-concept" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>النظام بيشغّل برامج كتير، وكل واحد بيشتغل كـ <b>process</b>:</p>
+<div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
+<p><b>Process</b> = program in execution. والتنفيذ لازم يمشي <b>تسلسلياً</b>: مفيش تنفيذ متوازي لتعليمات عملية واحدة.</p>
+</div>
+<p>والعملية ليها أجزاء:</p>
+<ul>
+  <li><b>Text section</b>: كود البرنامج.</li>
+  <li><b>Program counter</b> و<b>processor registers</b>: النشاط الحالي.</li>
+  <li><b>Stack</b>: بيانات مؤقتة (parameters · return addresses · local variables).</li>
+  <li><b>Data section</b>: المتغيرات العامة.</li>
+  <li><b>Heap</b>: الذاكرة اللي بتتحجز أثناء التشغيل.</li>
+</ul>
+<h3>برنامج مقابل عملية</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th></th><th>البرنامج</th><th>العملية</th></tr></thead><tbody><tr><th class="txt">طبيعته</th><td class="txt"><b><span class="en">passive</span></b> (سلبي)، ملف تنفيذي على الديسك</td><td class="txt"><b><span class="en">active</span></b> (نشط)</td></tr><tr><th class="txt">إمتى يبقى عملية</th><td class="txt">لما يتحمّل في الذاكرة ويبدأ تنفيذه</td><td class="txt">من أول تحميله</td></tr><tr><th class="txt">العدد</th><td class="txt">برنامج واحد</td><td class="txt">ممكن يبقى <b>كذا عملية</b> (مستخدمين مختلفين بيشغلوا نفس البرنامج)</td></tr></tbody></table></div></section>
+<section class="sec" id="l4-mem"><div class="sec-head"><span class="sec-num">04</span><h2>الـ Process في الذاكرة: أربع أقسام</h2><button class="mark" data-mark="lecture-4#l4-mem" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>القسم</th><th>فيه إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Text section</span></th><td>الكود التنفيذي (<span class="en">executable code</span>)</td></tr><tr><th class="txt"><span class="en">Data section</span></th><td>المتغيرات العامة (<span class="en">global variables</span>)</td></tr><tr><th class="txt"><span class="en">Heap section</span></th><td>الذاكرة اللي بتتحجز <b>ديناميكياً</b> وقت تشغيل البرنامج</td></tr><tr><th class="txt"><span class="en">Stack section</span></th><td>تخزين مؤقت عند نداء الدوال: <b><span class="en">function parameters</span> · <span class="en">return addresses</span> · <span class="en">local variables</span></b></td></tr></tbody></table></div><div class="warn" data-label="الأسئلة بتيجي مباشرة">
+<p>«فين المتغيرات العامة؟» data · «فين باراميترات الدوال؟» stack · «فين الذاكرة الديناميكية؟» heap · «فين الكود؟» text. أربع أسئلة سهلة لو الفرق واضح.</p>
+</div></section>
+<section class="sec" id="l4-states"><div class="sec-head"><span class="sec-num">05</span><h2>الحالات الخمسة للعملية</h2><button class="mark" data-mark="lecture-4#l4-states" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>وأثناء تنفيذها، العملية بتغيّر حالتها:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الحالة</th><th>معناها</th></tr></thead><tbody><tr><th class="txt"><span class="en">New</span></th><td>العملية بتتعمل (<span class="en">being created</span>)</td></tr><tr><th class="txt"><span class="en">Ready</span></th><td>جاهزة ومستنية تتحول للمعالج (<span class="en">waiting to be assigned to a processor</span>)</td></tr><tr><th class="txt"><span class="en">Running</span></th><td>التعليمات بتتنفذ</td></tr><tr><th class="txt"><span class="en">Waiting</span></th><td>مستنية <b>حدث</b> يحصل (زي <span class="en">I</span>/<span class="en">O</span>)</td></tr><tr><th class="txt"><span class="en">Terminated</span></th><td>خلصت التنفيذ</td></tr></tbody></table></div>
+<h3>الانتقالات</h3>
+<ul>
+  <li>New <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> Ready (بعد ما تتقبل).</li>
+  <li>Ready <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> Running (الـ scheduler اختارها).</li>
+  <li>Running <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> Waiting (طلبت حدث، زي I/O).</li>
+  <li>Waiting <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> Ready (الحدث حصل).</li>
+  <li>Running <span class="op" dir="ltr"><span class="op" dir="ltr">←</span></span> Terminated (خلصت).</li>
+</ul>
+</section>
+<section class="sec" id="l4-rw"><div class="sec-head"><span class="sec-num">06</span><h2>Ready مقابل Waiting: الفرق اللي بيتسأل</h2><button class="mark" data-mark="lecture-4#l4-rw" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th></th><th>Ready</th><th>Waiting</th></tr></thead><tbody><tr><th class="txt">مستنية إيه</th><td class="txt"><b>المعالج</b></td><td class="txt"><b>حدث</b> (<span class="en">I</span>/<span class="en">O</span> مثلاً)</td></tr><tr><th class="txt">تقدر تتنفذ لو المعالج فضي</th><td class="txt">أيوة على طول</td><td class="txt">لأ، لازم الحدث يحصل الأول</td></tr><tr><th class="txt">بتروح فين</th><td class="txt"><span class="en">Ready queue</span></td><td class="txt"><span class="en">Wait queue</span></td></tr></tbody></table></div>
+<p>الحالتين مش شغالين، بس <b>السبب مختلف</b>. وده بالظبط الفرق اللي بيفصل بين السؤالين في الامتحان.</p>
+<div class="tip" data-label="جملة واحدة">
+<p>«Waiting for a processor» = <b>Ready</b> · «Waiting for an event» = <b>Waiting</b>.</p>
+</div></section>
+<section class="sec" id="l4-pcb"><div class="sec-head"><span class="sec-num">07</span><h2>الـ PCB: بطاقة العملية</h2><button class="mark" data-mark="lecture-4#l4-pcb" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الـ <b>Process Control Block</b> هو المعلومات المرتبطة بكل عملية:</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المعلومة</th><th>بتخزن إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Process state</span></th><td><span class="en">running</span> · <span class="en">waiting</span> · وغيرها</td></tr><tr><th class="txt"><span class="en">Program counter</span></th><td>مكان التعليمة اللي تتنفذ بعد كده</td></tr><tr><th class="txt"><span class="en">CPU registers</span></th><td>محتويات كل ريجسترات العملية</td></tr><tr><th class="txt"><span class="en">CPU scheduling information</span></th><td>الأولويات ومؤشرات طوابير الـ <span class="en">scheduling</span></td></tr><tr><th class="txt"><span class="en">Memory-management information</span></th><td>الذاكرة المخصصة للعملية</td></tr><tr><th class="txt"><span class="en">Accounting information</span></th><td>الـ <span class="en">CPU</span> المستخدم · الوقت من البداية · الحدود الزمنية</td></tr><tr><th class="txt"><span class="en">I</span>/<span class="en">O status information</span></th><td>أجهزة الـ <span class="en">I</span>/<span class="en">O</span> المخصصة · قائمة الملفات المفتوحة</td></tr></tbody></table></div><div class="warn" data-label="الخلط الشائع">
+<p>«الملفات المفتوحة» = <b>I/O status</b> · «الـ CPU المستخدم والحدود الزمنية» = <b>accounting</b> · «مكان التعليمة الجاية» = <b>program counter</b>.</p>
+</div></section>
+<section class="sec" id="l4-sched"><div class="sec-head"><span class="sec-num">08</span><h2>Scheduling و Queues</h2><button class="mark" data-mark="lecture-4#l4-sched" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>الـ <b>process scheduler</b> بيختار من العمليات المتاحة اللي تتنفذ بعد كده على الـ CPU. وهدفه: <b>تعظيم استخدام الـ CPU</b> والتبديل السريع للعمليات عليه.</p>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الطابور</th><th>فيه إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Ready queue</span></th><td>كل العمليات اللي في الذاكرة <b>وجاهزة ومستنية</b> تتنفذ</td></tr><tr><th class="txt"><span class="en">Wait queues</span></th><td>العمليات المستنية <b>حدث</b> (زي <span class="en">I</span>/<span class="en">O</span>)</td></tr></tbody></table></div>
+<p>والعمليات بتتنقل بين الطوابير دي (migrate).</p>
+</section>
+<section class="sec" id="l4-ctx"><div class="sec-head"><span class="sec-num">09</span><h2>Context Switch</h2><button class="mark" data-mark="lecture-4#l4-ctx" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>لما الـ CPU ينتقل من عملية لتانية، النظام لازم:</p>
+<ol>
+  <li><b>يحفظ</b> حالة العملية القديمة.</li>
+  <li><b>يحمّل</b> الحالة المحفوظة للعملية الجديدة.</li>
+</ol>
+<p>والحالة دي (context) ممثلة في الـ <b>PCB</b>.</p>
+<div class="paper"><span class="lbl">✎ اللي تكتبه في الورقة</span>
+<p><b>وقت الـ context switch = pure overhead</b>: النظام مش بيعمل شغل مفيد وهو بيبدّل.</p>
+<p>وكل ما الـ OS والـ PCB أعقد ⇒ التبديل يطول. والوقت بيعتمد على دعم الهاردوير: بعض المعالجات بتوفر أكتر من مجموعة ريجسترات، يعني أكتر من context في نفس الوقت.</p>
+</div></section>
+<section class="sec" id="l4-create"><div class="sec-head"><span class="sec-num">10</span><h2>إنشاء العمليات: fork و exec</h2><button class="mark" data-mark="lecture-4#l4-create" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>النظام لازم يوفر آليات لـ <b>creation</b> و<b>termination</b>. والعملية الأب (<b>parent</b>) بتعمل عمليات <b>children</b>، واللي بدورها بتعمل غيرها، فبيتكوّن <b>شجرة عمليات</b>. وكل عملية بتتعرف بـ <b>pid</b>.</p>
+<h3>خيارات المشاركة والتنفيذ</h3>
+<ul>
+  <li><b>المشاركة:</b> الأب والأبناء يشاركوا كل الموارد · الأبناء ياخدوا جزء من موارد الأب · مفيش مشاركة خالص.</li>
+  <li><b>التنفيذ:</b> الأب والأبناء يشتغلوا مع بعض (concurrently) · أو الأب يستنى لحد ما الأبناء تخلص.</li>
+</ul>
+<h3>مساحة العنوان</h3>
+<ul>
+  <li>الابن نسخة من الأب (duplicate).</li>
+  <li>أو الابن يتحمّل فيه برنامج جديد.</li>
+</ul>
+<h3>مثال UNIX</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الـ system call</th><th>بتعمل إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">fork</span>()</th><td>بتعمل عملية جديدة</td></tr><tr><th class="txt"><span class="en">exec</span>()</th><td>بتتستخدم بعد <span class="en">fork</span>() عشان <b>تستبدل</b> مساحة ذاكرة العملية ببرنامج جديد</td></tr><tr><th class="txt"><span class="en">wait</span>()</th><td>الأب بيناديها عشان <b>يستنى</b> لحد ما الابن يخلص</td></tr></tbody></table></div></section>
+<section class="sec" id="l4-end"><div class="sec-head"><span class="sec-num">11</span><h2>إنهاء العمليات: exit و abort</h2><button class="mark" data-mark="lecture-4#l4-end" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div>
+<p>العملية بتنفذ آخر تعليمة وبعدين تطلب من النظام يحذفها بـ <b>exit()</b>:</p>
+<ul>
+  <li>بترجّع <b>status data</b> من الابن للأب (عن طريق <b>wait()</b>).</li>
+  <li>موارد العملية بتتحرر بواسطة النظام.</li>
+</ul>
+<h3>الأب بيوقف ابنه بـ abort()</h3>
+<ul>
+  <li>الابن استهلك موارد أكتر من المسموح.</li>
+  <li>المهمة اللي اتعملت من أجله بقت مش مطلوبة.</li>
+  <li>الأب نفسه بيخرج.</li>
+</ul>
+<h3>Cascading termination</h3>
+<p>بعض الأنظمة ما بتسمحش لابن إنه يفضل موجود لو أبوه انتهى. لو العملية انتهت، كل أبنائها لازم ينتهوا كمان: ده اسمه <b>cascading termination</b> (كل الأبناء والأحفاد)، والنظام هو اللي بيبدأه.</p>
+<h3>Zombie و Orphan</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>المصطلح</th><th>معناه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Zombie</span></th><td>العملية خلصت تنفيذها، بس الأب لسه ما استلمش حالتها</td></tr><tr><th class="txt"><span class="en">Orphan</span></th><td>الأب انتهى من غير ما ينادي <span class="en">wait</span>()، فالعملية فضلت من غير أب</td></tr></tbody></table></div>
+<p>والأب ممكن يستنى انتهاء الابن بـ <span class="op">pid = wait(&amp;status);</span> والاستدعاء بيرجّع حالة الانتهاء ورقم العملية.</p>
+</section>
+<section class="sec" id="l4-recap"><div class="sec-head"><span class="sec-num">12</span><h2>ملخص المحاضرة قبل ما تقفل</h2><button class="mark" data-mark="lecture-4#l4-recap" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><div class="recap"><h4>الصورة الكبيرة في 5 سطور</h4>
+<ol>
+  <li>الـ <b>process</b> = برنامج في حالة تنفيذ، والبرنامج نفسه كيان <b>passive</b> على الديسك.</li>
+  <li>في الذاكرة أربع أقسام: <b>Text · Data · Heap · Stack</b>.</li>
+  <li>خمس حالات: <b>New · Ready · Running · Waiting · Terminated</b>، والفرق المهم Ready (معالج) مقابل Waiting (حدث).</li>
+  <li>الـ <b>PCB</b> بيحفظ كل حاجة عن العملية، والـ <b>context switch</b> بيحفظ ويحمّل الحالة ووقته <b>overhead</b>.</li>
+  <li>الإنشاء والإنهاء بـ <b>fork · exec · wait · exit · abort</b>، وفيه <b>zombie</b> و<b>orphan</b> و<b>cascading termination</b>.</li>
+</ol>
+</div>
+<h3>كل فكرة في المحاضرة، وليه مهمة</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الفكرة</th><th>ليه مهمة، وفين بتظهر</th></tr></thead><tbody><tr><th class="txt">تعريف الـ <span class="en">process</span></th><td class="txt">برنامج في حالة تنفيذ<span class="where"><span class="en">MCQ</span> 1</span></td></tr><tr><th class="txt">أقسام الذاكرة</th><td class="txt"><span class="en">text</span> · <span class="en">data</span> · <span class="en">stack</span> · <span class="en">heap</span><span class="where"><span class="en">MCQ</span> 2-5</span></td></tr><tr><th class="txt">إمتى البرنامج يبقى <span class="en">process</span></th><td class="txt">لما يتحمّل في الذاكرة<span class="where"><span class="en">MCQ</span> 6</span></td></tr><tr><th class="txt">الحالات الخمسة</th><td class="txt"><span class="en">new</span> · <span class="en">running</span> · <span class="en">waiting</span> · <span class="en">ready</span><span class="where"><span class="en">MCQ</span> 7-10</span></td></tr><tr><th class="txt">الـ <span class="en">PCB</span></th><td class="txt"><span class="en">program counter</span> · <span class="en">accounting</span> · <span class="en">I</span>/<span class="en">O</span><span class="where"><span class="en">MCQ</span> 11 و 12</span></td></tr><tr><th class="txt"><span class="en">Process scheduler</span></th><td class="txt">بيختار مين يشتغل<span class="where"><span class="en">MCQ</span> 13</span></td></tr><tr><th class="txt"><span class="en">Ready queue</span> و <span class="en">Wait queue</span></th><td class="txt">جاهزة للمعالج مقابل مستنية حدث<span class="where"><span class="en">MCQ</span> 14 و 15</span></td></tr><tr><th class="txt"><span class="en">Context switch</span></th><td class="txt">حفظ وتحميل الحالة + <span class="en">overhead</span><span class="where"><span class="en">MCQ</span> 16 و 17</span></td></tr><tr><th class="txt"><span class="en">fork</span> و <span class="en">exec</span></th><td class="txt">إنشاء عملية واستبدال برنامجها<span class="where"><span class="en">MCQ</span> 18 و 19</span></td></tr><tr><th class="txt"><span class="en">Orphan</span> و <span class="en">Zombie</span></th><td class="txt">الأب انتهى من غير <span class="en">wait</span>، أو لسه ما استلمش الحالة<span class="where"><span class="en">MCQ</span> 20</span></td></tr></tbody></table></div>
+<h3>الـ system calls جنب بعض</h3>
+<div class="tbl-wrap"><table class="tbl "><thead><tr><th>الـ call</th><th>بتعمل إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">fork</span>()</th><td>تعمل عملية جديدة (<span class="en">child</span>) من الحالية</td></tr><tr><th class="txt"><span class="en">exec</span>()</th><td>تستبدل مساحة ذاكرة العملية ببرنامج جديد</td></tr><tr><th class="txt"><span class="en">wait</span>()</th><td>الأب يستنى الابن ويرجّع حالته و <span class="en">pid</span></td></tr><tr><th class="txt"><span class="en">exit</span>()</th><td>العملية تنهي نفسها وترجّع <span class="en">status</span> للأب</td></tr><tr><th class="txt"><span class="en">abort</span>()</th><td>الأب يوقف الابن (موارد زيادة · مهمة مش مطلوبة · الأب بيخرج)</td></tr></tbody></table></div>
+<h3>أسئلة استرجاع سريع (جاوب قبل ما تفتح)</h3>
+<details class="recall"><summary>1. إيه الفرق بين البرنامج والعملية؟</summary><div class="ans">البرنامج <b>passive</b> على الديسك · العملية <b>active</b> في الذاكرة وب تتنفذ.</div></details><details class="recall"><summary>2. إيه أقسام العملية في الذاكرة؟</summary><div class="ans"><b>Text</b> (الكود) · <b>Data</b> (global) · <b>Heap</b> (ديناميكي) · <b>Stack</b> (الدوال).</div></details><details class="recall"><summary>3. فين بتتحفظ باراميترات الدوال؟</summary><div class="ans"><b>Stack section</b>، مع عناوين الرجوع والمتغيرات المحلية.</div></details><details class="recall"><summary>4. الحالات الخمسة؟</summary><div class="ans">New · Ready · Running · Waiting · Terminated.</div></details><details class="recall"><summary>5. الفرق بين Ready و Waiting؟</summary><div class="ans">Ready مستنية <b>المعالج</b> · Waiting مستنية <b>حدث</b>.</div></details><details class="recall"><summary>6. إيه اللي بيحفظه الـ PCB؟</summary><div class="ans">state · program counter · CPU registers · scheduling info · memory info · accounting · I/O status.</div></details><details class="recall"><summary>7. الـ accounting فيه إيه؟</summary><div class="ans">الـ CPU المستخدم والوقت من البداية والحدود الزمنية.</div></details><details class="recall"><summary>8. الـ ready queue فيها إيه؟</summary><div class="ans">العمليات الجاهزة في الذاكرة والمستنية تتنفذ.</div></details><details class="recall"><summary>9. إيه هو الـ context switch؟</summary><div class="ans">حفظ حالة العملية القديمة وتحميل حالة الجديدة، والحالة متخزنة في الـ PCB.</div></details><details class="recall"><summary>10. ليه وقت الـ context switch مش مفيد؟</summary><div class="ans">لأنه <b>pure overhead</b>: النظام مش بيعمل شغل مفيد وقت التبديل.</div></details><details class="recall"><summary>11. fork() بتعمل إيه؟</summary><div class="ans">بتعمل عملية جديدة من العملية الحالية.</div></details><details class="recall"><summary>12. exec() بتعمل إيه؟</summary><div class="ans">بتستبدل مساحة ذاكرة العملية ببرنامج جديد (بتتستخدم بعد fork).</div></details><details class="recall"><summary>13. wait() بتعمل إيه؟</summary><div class="ans">الأب بيستنى الابن، والاستدعاء بيرجّع حالة الانتهاء و pid.</div></details><details class="recall"><summary>14. إيه هو الـ orphan؟</summary><div class="ans">عملية أبوها انتهى من غير ما ينادي wait(). الـ zombie حاجة تانية: خلصت بس حالتها ما اتقريتش.</div></details><details class="recall"><summary>15. إيه هو الـ cascading termination؟</summary><div class="ans">لو العملية انتهت، كل أبنائها وأحفادها بينتهوا كمان، والنظام هو اللي بيبدأه.</div></details>
+<h3>أخطاء بتضيع الدرجة</h3>
+<ul>
+  <li><b>تخلط Ready بـ Waiting.</b> معالج مقابل حدث.</li>
+  <li><b>تحسب الملفات المفتوحة في accounting.</b> دي I/O status.</li>
+  <li><b>تخلط fork بـ exec.</b> الأول يعمل عملية، والتاني يستبدل برنامج.</li>
+  <li><b>تخلط zombie بـ orphan.</b> واحد خلص وح حالته ما اتقريتش، والتاني أبوه مات.</li>
+  <li><b>تقول الـ context switch شغل مفيد.</b> ده overhead صافي.</li>
+</ul>
+<div class="onething"><span class="lbl">★ لو مش فاكر غير حاجة واحدة</span><p>العملية = <b>برنامج بيتنفذ</b>، ليها أربع أقسام في الذاكرة، وخمس حالات (أهم فرق: <b>Ready</b> مستنية معالج و<b>Waiting</b> مستنية حدث)، وكل حاجة عنها في <b>PCB</b>. والتبديل بينها <b>context switch</b> ووقته overhead، وإنشاؤها وإنهاؤها بـ <b>fork · exec · wait · exit</b>.</p></div></section>
+<section class="sec" id="l4-qa"><div class="sec-head"><span class="sec-num">13</span><h2>أسئلة الامتحان بإجاباتها</h2><button class="mark" data-mark="lecture-4#l4-qa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div><p>أسئلة د. وائل على المحاضرة دي، بنفس صياغته، وتحتها سطر عربي، والإجابة الصحيحة مع سببها.</p>
+<div class="qhead"><h3>اختيار من متعدد</h3><span class="qscore">20 سؤال</span></div>
+<details class="qa-box"><summary><span class="qtag">MCQ 1</span><span class="qs"><span class="en-q">What is a process?</span><span class="ar-q">إيه هو الـ process؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) A file on disk</span></li><li class="opt right"><span class="ltr">B) A program in execution</span></li><li class="opt"><span class="ltr">C) A hardware device</span></li><li class="opt"><span class="ltr">D) A storage unit</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>البرنامج في حالة تنفيذ</b>. البرنامج نفسه كيان سلبي (passive) على الديسك، والـ process هي الكيان النشط.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 2</span><span class="qs"><span class="en-q">Which section of a process contains the program code?</span><span class="ar-q">أنهي قسم فيه كود البرنامج؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Heap section</span></li><li class="opt"><span class="ltr">B) Data section</span></li><li class="opt right"><span class="ltr">C) Text section</span></li><li class="opt"><span class="ltr">D) Stack section</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Text section</b>: الكود التنفيذي (program code).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 3</span><span class="qs"><span class="en-q">Which section holds global variables?</span><span class="ar-q">أنهي قسم فيه المتغيرات العامة (global)؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Text section</span></li><li class="opt right"><span class="ltr">B) Data section</span></li><li class="opt"><span class="ltr">C) Stack section</span></li><li class="opt"><span class="ltr">D) Heap section</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Data section</b>: المتغيرات العامة.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 4</span><span class="qs"><span class="en-q">Which section stores function parameters and return addresses?</span><span class="ar-q">أنهي قسم فيه باراميترات الدوال وعناوين الرجوع؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Heap section</span></li><li class="opt"><span class="ltr">B) Text section</span></li><li class="opt"><span class="ltr">C) Data section</span></li><li class="opt right"><span class="ltr">D) Stack section</span></li></ol>
+<p class="ans"><b>الإجابة: D</b></p>
+<p><b>Stack section</b>: بيانات مؤقتة عند نداء الدوال (parameters · return addresses · local variables).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 5</span><span class="qs"><span class="en-q">Which section holds dynamically allocated memory?</span><span class="ar-q">أنهي قسم فيه الذاكرة المخصصة ديناميكياً؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Heap section</span></li><li class="opt"><span class="ltr">B) Stack section</span></li><li class="opt"><span class="ltr">C) Text section</span></li><li class="opt"><span class="ltr">D) Data section</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Heap section</b>: الذاكرة اللي بتتحجز أثناء تشغيل البرنامج.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 6</span><span class="qs"><span class="en-q">When does a program become a process?</span><span class="ar-q">البرنامج بيبقى process إمتى؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) When written</span></li><li class="opt"><span class="ltr">B) When compiled</span></li><li class="opt right"><span class="ltr">C) When loaded into memory</span></li><li class="opt"><span class="ltr">D) When saved to disk</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p>لما ملف تنفيذي <b>يتحمّل في الذاكرة</b>، والتنفيذ يبدأ من GUI أو سطر أوامر.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 7</span><span class="qs"><span class="en-q">Which state means the process is being created?</span><span class="ar-q">أنهي حالة معناها إن العملية بتتعمل دلوقتي؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Ready</span></li><li class="opt"><span class="ltr">B) Running</span></li><li class="opt right"><span class="ltr">C) New</span></li><li class="opt"><span class="ltr">D) Waiting</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>New</b>: العملية بتتخلق.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 8</span><span class="qs"><span class="en-q">Which state means instructions are being executed?</span><span class="ar-q">أنهي حالة معناها إن التعليمات بتتنفذ؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Running</span></li><li class="opt"><span class="ltr">B) Waiting</span></li><li class="opt"><span class="ltr">C) Ready</span></li><li class="opt"><span class="ltr">D) Terminated</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Running</b>: التعليمات بتتنفذ فعلاً على المعالج.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 9</span><span class="qs"><span class="en-q">Which state means the process is waiting for an event?</span><span class="ar-q">أنهي حالة معناها إن العملية مستنية حدث؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Running</span></li><li class="opt right"><span class="ltr">B) Waiting</span></li><li class="opt"><span class="ltr">C) Ready</span></li><li class="opt"><span class="ltr">D) New</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Waiting</b>: مستنية حدث يحصل (زي انتهاء I/O).</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 10</span><span class="qs"><span class="en-q">Which state means the process is waiting for a processor?</span><span class="ar-q">أنهي حالة معناها إن العملية مستنية المعالج؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) New</span></li><li class="opt right"><span class="ltr">B) Ready</span></li><li class="opt"><span class="ltr">C) Waiting</span></li><li class="opt"><span class="ltr">D) Terminated</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Ready</b>: جاهزة ومستنية تتحول للمعالج. الفرق عن waiting إنها مستنية <b>المعالج</b> مش حدث.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 11</span><span class="qs"><span class="en-q">What does the PCB store about the next instruction?</span><span class="ar-q">الـ PCB بيحفظ إيه عن التعليمة الجاية؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt right"><span class="ltr">A) Program counter</span></li><li class="opt"><span class="ltr">B) Process state</span></li><li class="opt"><span class="ltr">C) I/O status</span></li><li class="opt"><span class="ltr">D) Accounting info</span></li></ol>
+<p class="ans"><b>الإجابة: A</b></p>
+<p><b>Program counter</b>: مكان التعليمة اللي تتنفذ بعد كده.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 12</span><span class="qs"><span class="en-q">What does the PCB's accounting information include?</span><span class="ar-q">معلومات الـ accounting في الـ PCB فيها إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Open files</span></li><li class="opt right"><span class="ltr">B) CPU used and time limits</span></li><li class="opt"><span class="ltr">C) Registers</span></li><li class="opt"><span class="ltr">D) Scheduling queue pointers</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>CPU المستخدم والوقت من البداية والحدود الزمنية</b>. الملفات المفتوحة دي I/O status.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 13</span><span class="qs"><span class="en-q">What selects among processes for CPU execution?</span><span class="ar-q">مين بيختار العملية اللي تتنفذ على الـ CPU؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) PCB</span></li><li class="opt"><span class="ltr">B) Context switch</span></li><li class="opt right"><span class="ltr">C) Process scheduler</span></li><li class="opt"><span class="ltr">D) Fork</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>Process scheduler</b>: بيختار من العمليات المتاحة، وهدفه تعظيم استخدام الـ CPU والتبديل السريع.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 14</span><span class="qs"><span class="en-q">What holds processes ready and waiting to execute?</span><span class="ar-q">إيه اللي بيحمل العمليات الجاهزة للتنفيذ؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Wait queue</span></li><li class="opt right"><span class="ltr">B) Ready queue</span></li><li class="opt"><span class="ltr">C) Zombie queue</span></li><li class="opt"><span class="ltr">D) PCB table</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Ready queue</b>: كل العمليات في الذاكرة الجاهزة والمستنية تتنفذ.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 15</span><span class="qs"><span class="en-q">What holds processes waiting for an event like I/O?</span><span class="ar-q">إيه اللي بيحمل العمليات المستنية حدث زي I/O؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Ready queue</span></li><li class="opt right"><span class="ltr">B) Wait queue</span></li><li class="opt"><span class="ltr">C) PCB</span></li><li class="opt"><span class="ltr">D) Stack</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Wait queues</b>: العمليات المستنية حدث معين.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 16</span><span class="qs"><span class="en-q">What happens when the CPU switches from one process to another?</span><span class="ar-q">لما الـ CPU ينتقل من عملية لتانية بيحصل إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Fork</span></li><li class="opt right"><span class="ltr">B) Context switch</span></li><li class="opt"><span class="ltr">C) Termination</span></li><li class="opt"><span class="ltr">D) Scheduling queue</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Context switch</b>: حفظ حالة العملية القديمة وتحميل حالة الجديدة، والحالة دي متخزنة في الـ PCB.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 17</span><span class="qs"><span class="en-q">What is context-switch time considered?</span><span class="ar-q">وقت الـ context switch بيتحسب إيه؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Useful work</span></li><li class="opt right"><span class="ltr">B) Pure overhead</span></li><li class="opt"><span class="ltr">C) I/O time</span></li><li class="opt"><span class="ltr">D) Idle time</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Pure overhead</b>: النظام مش بيعمل شغل مفيد وقت التبديل، وكل ما الـ OS والـ PCB أعقد، التبديل يطول.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 18</span><span class="qs"><span class="en-q">Which UNIX system call creates a new process?</span><span class="ar-q">أنهي system call في UNIX بتعمل عملية جديدة؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) exec()</span></li><li class="opt"><span class="ltr">B) wait()</span></li><li class="opt right"><span class="ltr">C) fork()</span></li><li class="opt"><span class="ltr">D) exit()</span></li></ol>
+<p class="ans"><b>الإجابة: C</b></p>
+<p><b>fork()</b>: بتعمل عملية جديدة (child) من العملية الحالية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 19</span><span class="qs"><span class="en-q">Which system call replaces a process's memory space with a new program?</span><span class="ar-q">أنهي system call بتستبدل ذاكرة العملية ببرنامج جديد؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) fork()</span></li><li class="opt right"><span class="ltr">B) exec()</span></li><li class="opt"><span class="ltr">C) wait()</span></li><li class="opt"><span class="ltr">D) abort()</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>exec()</b>: بتتستخدم بعد fork() عشان تحط برنامج جديد في مساحة ذاكرة العملية.</p></div></details>
+<details class="qa-box"><summary><span class="qtag">MCQ 20</span><span class="qs"><span class="en-q">What is a process called if its parent terminated without calling wait()?</span><span class="ar-q">العملية اسمها إيه لو أبوها انتهى من غير ما ينادي wait()؟</span></span></summary>
+<div class="qa-body"><ol class="opts"><li class="opt"><span class="ltr">A) Zombie</span></li><li class="opt right"><span class="ltr">B) Orphan</span></li><li class="opt"><span class="ltr">C) Child</span></li><li class="opt"><span class="ltr">D) Parent</span></li></ol>
+<p class="ans"><b>الإجابة: B</b></p>
+<p><b>Orphan</b>. الـ zombie حاجة تانية: العملية خلصت بس الأب لسه ماخدش حالتها.</p></div></details></section>
+  </main>
+</div>
+
+<button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/interactive.js"></script>
+</body>
+</html>
