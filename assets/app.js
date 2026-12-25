@@ -393,50 +393,110 @@
     applyEn(!document.documentElement.classList.contains('lang-en'));
   });
 
-  /* ---------------- MCQs ---------------- */
+  /* ---------------- MCQs: nothing is revealed until an option is tapped ---------------- */
   var qs = $$('.q');
   var answered = 0, correct = 0;
   var scoreEl = $('#qScore');
+  var LETTER = 'ABCDEFGH';
 
   function paintScore() {
     if (!scoreEl) return;
     scoreEl.innerHTML = '<b>' + correct + '</b> / ' + qs.length + ' صح';
   }
 
+  function optLabel(o) {
+    var parts = o.querySelectorAll('span'), out = '';
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].className !== 'ltr') out += ' ' + parts[i].textContent;
+    }
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
+  function stateLine(afterEl) {
+    var el = document.createElement('p');
+    el.className = 'qstate';
+    el.hidden = true;
+    el.setAttribute('aria-live', 'polite');
+    afterEl.parentNode.insertBefore(el, afterEl.nextSibling);
+    return el;
+  }
+
+  function paintState(el, ok, ansIdx, ansText) {
+    el.hidden = false;
+    el.className = 'qstate ' + (ok ? 'ok' : 'no');
+    el.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = ok ? 'صح ✓' : 'غلط ✕';
+    el.appendChild(b);
+    var sub = document.createElement('span');
+    sub.className = 'sub';
+    sub.textContent = ok ? 'ده الاختيار الصح' :
+      'الإجابة الصح: ' + LETTER.charAt(ansIdx) + (ansText ? ' · ' + ansText : '');
+    el.appendChild(sub);
+  }
+
+  /* quiz blocks (buttons): a pick marks right/wrong, shows the explanation, and can be changed */
   qs.forEach(function (q) {
     var ans = parseInt(q.getAttribute('data-a'), 10);
     var opts = $$('.opt', q);
     var box = $('.qa', q);
-    opts.forEach(function (opt, i) {
-      opt.addEventListener('click', function () {
-        if (q.dataset.done) return;
-        q.dataset.done = '1';
-        q.classList.add('answered');
-        answered++;
-        if (i === ans) correct++;
-        opts.forEach(function (o, j) {
-          o.disabled = true;
-          if (j === ans) o.classList.add('right');
-          else if (j === i) o.classList.add('wrong');
-        });
-        if (box) box.classList.add('show');
-        paintScore();
+    if (!opts.length) return;
+    var state = stateLine(opts[opts.length - 1].parentNode);
+    var first = true;
+    function pick(i) {
+      opts.forEach(function (o, j) {
+        o.classList.remove('right', 'wrong');
+        if (j === ans) o.classList.add('right');
+        if (j === i && i !== ans) o.classList.add('wrong');
+        o.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      q.classList.add('answered');
+      if (box) box.classList.add('show');
+      paintState(state, i === ans, ans, optLabel(opts[ans]));
+      if (first) { answered++; if (i === ans) correct++; first = false; paintScore(); }
+    }
+    opts.forEach(function (o, i) { o.addEventListener('click', function () { pick(i); }); });
+  });
+  paintScore();
+
+  /* question cards (details): the answer and the reason stay hidden until an option is tapped */
+  $$('details.qa-box[data-mcq]').forEach(function (box) {
+    var opts = $$('.opt', box);
+    var ans = -1;
+    opts.forEach(function (o, i) { if (o.classList.contains('right')) ans = i; });
+    if (ans < 0 || !opts.length) return;
+    var state = stateLine(opts[opts.length - 1].parentNode);
+    function pick(i) {
+      box.classList.add('revealed');
+      opts.forEach(function (o, j) {
+        o.classList.remove('wrong');
+        if (j === i && i !== ans) o.classList.add('wrong');
+        o.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      paintState(state, i === ans, ans, optLabel(opts[ans]));
+    }
+    opts.forEach(function (o, i) {
+      o.setAttribute('role', 'button');
+      o.setAttribute('tabindex', '0');
+      o.addEventListener('click', function () { pick(i); });
+      o.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); }
       });
     });
   });
-  paintScore();
 
   var revealAll = $('#revealAll');
   if (revealAll) revealAll.addEventListener('click', function () {
     qs.forEach(function (q) {
       var ans = parseInt(q.getAttribute('data-a'), 10);
       $$('.opt', q).forEach(function (o, j) {
-        o.disabled = true;
+        o.classList.remove('wrong');
         if (j === ans) o.classList.add('right');
       });
       var box = $('.qa', q);
       if (box) box.classList.add('show');
     });
+    $$('details.qa-box[data-mcq]').forEach(function (b) { b.classList.add('revealed'); });
     $$('details.qa-box').forEach(function (d) { d.open = true; });
     if (scoreEl) scoreEl.innerHTML = '<b>' + correct + '</b> / ' + qs.length + ' صح';
     revealAll.disabled = true;

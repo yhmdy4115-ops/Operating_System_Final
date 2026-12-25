@@ -1495,3 +1495,52 @@ html[data-theme="light"] .vplayer .vrow.playing{background:rgba(168,100,0,.10); 
 .tv-lb-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.65);color:#fff;font-size:18px;cursor:pointer;line-height:1}
 .tv-lb-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.75);display:none}
 @media (orientation:portrait){.tv-lb-hint{display:block}}
+
+/* ==================== question intent line (added with the answer gate) ==================== */
+.qt-ask,
+details.qa-box summary .ask{
+  display:block; direction:rtl; text-align:right; font-family:var(--f-ar); font-weight:400;
+  font-size:12.2px; line-height:1.7; color:var(--dim); margin:7px 0 0;
+  padding-inline-start:9px; border-inline-start:2px solid rgba(53,214,196,.45);
+}
+.qt-ask b,
+details.qa-box summary .ask b{color:var(--teal); font-weight:700}
+.q .qt-ask{margin:6px 0 10px}
+
+/* ==================== answers stay hidden until a pick ==================== */
+details.qa-box[data-mcq] .opt{cursor:pointer}
+details.qa-box[data-mcq] .opt:focus-visible{outline:2px solid rgba(255,181,69,.55); outline-offset:2px}
+details.qa-box[data-mcq]:not(.revealed) .opt.right{
+  background:rgba(255,255,255,.028); border-color:rgba(255,255,255,.07); color:var(--ink-soft);
+}
+details.qa-box[data-mcq]:not(.revealed) .opt.right .ltr{background:rgba(255,255,255,.08); color:var(--muted)}
+details.qa-box[data-mcq]:not(.revealed) .qa-body > p:not(.qstate){display:none}
+
+/* right / wrong line under the options */
+.qstate{
+  margin:9px 0 0; padding:6px 10px; border-radius:9px; font-family:var(--f-ar);
+  font-size:12.4px; line-height:1.7; direction:rtl; text-align:right;
+  display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+}
+.qstate[hidden]{display:none}
+.qstate b{font-weight:700}
+.qstate .sub{font-weight:400}
+.qstate.ok{color:#d6ffee; background:rgba(61,220,151,.13); border:1px solid rgba(61,220,151,.4)}
+.qstate.no{color:#ffd9dc; background:rgba(255,100,112,.12); border:1px solid rgba(255,100,112,.38)}
+.qstate.ok .sub{color:#bfe9d5}
+.qstate.no .sub{color:#ffd9dc; opacity:.92}
+
+/* light theme */
+html[data-theme="light"] .qt-ask,
+html[data-theme="light"] details.qa-box summary .ask{color:#55637c}
+html[data-theme="light"] .qt-ask b,
+html[data-theme="light"] details.qa-box summary .ask b{color:#0b6b4a}
+html[data-theme="light"] details.qa-box[data-mcq]:not(.revealed) .opt.right,
+html[data-theme="light"] details.qa-box[data-mcq]:not(.revealed) .opt.right span{
+  background:rgba(255,255,255,.028); border-color:rgba(255,255,255,.07); color:var(--ink-soft);
+}
+html[data-theme="light"] details.qa-box[data-mcq]:not(.revealed) .opt.right .ltr{background:rgba(15,26,43,.08); color:#33415c}
+html[data-theme="light"] .qstate.ok{color:#08351f; background:rgba(11,107,74,.1); border-color:rgba(11,107,74,.3)}
+html[data-theme="light"] .qstate.ok .sub{color:#0b6b4a}
+html[data-theme="light"] .qstate.no{color:#7d1520; background:rgba(190,30,45,.07); border-color:rgba(190,30,45,.28)}
+html[data-theme="light"] .qstate.no .sub{color:#7d1520}
