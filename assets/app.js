@@ -518,3 +518,44 @@
   var t;
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sync, 180); });
 })();
+
+/* term video cards: nothing loads until the poster is tapped */
+(function () {
+  function wire() {
+    Array.prototype.forEach.call(document.querySelectorAll('.termvid[data-src]'), function (box) {
+      var card = box.querySelector('.tv-card');
+      var v = box.querySelector('.tv-video');
+      var ctl = box.querySelector('.tv-ctl');
+      if (!card || !v) return;
+      var replay = box.querySelector('.tv-replay');
+      var close = box.querySelector('.tv-close');
+      card.addEventListener('click', function () {
+        if (!v.getAttribute('src')) v.setAttribute('src', box.getAttribute('data-src'));
+        card.hidden = true;
+        ctl.hidden = true;
+        v.hidden = false;
+        v.muted = false;
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      });
+      v.addEventListener('ended', function () { ctl.hidden = false; });
+      if (replay) replay.addEventListener('click', function () {
+        ctl.hidden = true;
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      });
+      if (close) close.addEventListener('click', function () {
+        v.pause();
+        v.removeAttribute('src');
+        try { v.load(); } catch (e) {}
+        v.hidden = true;
+        ctl.hidden = true;
+        card.hidden = false;
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+})();
