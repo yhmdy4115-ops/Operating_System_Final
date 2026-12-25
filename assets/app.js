@@ -421,7 +421,7 @@
     return el;
   }
 
-  function paintState(el, ok, ansIdx, ansText) {
+  function paintState(el, ok, ansIdx, ansText, pickIdx, pickText) {
     el.hidden = false;
     el.className = 'qstate ' + (ok ? 'ok' : 'no');
     el.textContent = '';
@@ -430,8 +430,13 @@
     el.appendChild(b);
     var sub = document.createElement('span');
     sub.className = 'sub';
-    sub.textContent = ok ? 'ده الاختيار الصح' :
-      'الإجابة الصح: ' + LETTER.charAt(ansIdx) + (ansText ? ' · ' + ansText : '');
+    if (ok) {
+      sub.textContent = 'ده الاختيار الصح';
+    } else {
+      sub.textContent = 'انت اخترت ' + LETTER.charAt(pickIdx) +
+        (pickText ? ' · ' + pickText : '') + ' — الإجابة الصح ' +
+        LETTER.charAt(ansIdx) + (ansText ? ' · ' + ansText : '');
+    }
     el.appendChild(sub);
   }
 
@@ -452,7 +457,7 @@
       });
       q.classList.add('answered');
       if (box) box.classList.add('show');
-      paintState(state, i === ans, ans, optLabel(opts[ans]));
+      paintState(state, i === ans, ans, optLabel(opts[ans]), i, optLabel(opts[i]));
       if (first) { answered++; if (i === ans) correct++; first = false; paintScore(); }
     }
     opts.forEach(function (o, i) { o.addEventListener('click', function () { pick(i); }); });
@@ -473,7 +478,7 @@
         if (j === i && i !== ans) o.classList.add('wrong');
         o.setAttribute('aria-pressed', j === i ? 'true' : 'false');
       });
-      paintState(state, i === ans, ans, optLabel(opts[ans]));
+      paintState(state, i === ans, ans, optLabel(opts[ans]), i, optLabel(opts[i]));
     }
     opts.forEach(function (o, i) {
       o.setAttribute('role', 'button');
