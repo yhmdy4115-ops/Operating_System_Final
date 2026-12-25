@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 7 · Deadlocks و Banker's Algorithm | مراجعة OS</title>
 <meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالعامية، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=d98d14a1">
+<link rel="stylesheet" href="assets/style.css?v=713ed132">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-7">
@@ -78,6 +78,10 @@
   <main class="content">
 <div class="hero" id="top"><span class="eyebrow">LECTURE 7 · 6 MARKS</span><h1>Deadlocks &amp; Banker's Algorithm</h1><p class="lead">المحاضرة دي بتشرح إمتى العمليات تفضل مستنية بعض للأبد، وإزاي نمنع ده. والـ <b>Banker's Algorithm</b> اللي جواها هو السؤال المقالي الأول في الورقة: 6 درجات، وبيتحل بجدول مش بحفظ. تحت هتلاقي المحاضرة كاملة بخريطة، الأمثلة محلولة سطر بسطر، وملخص للمراجعة قبل الامتحان.</p><div class="chips"><span class="chip"><span class="n">6</span> درجات مقالي</span><span class="chip t"><span class="n">20</span> MCQ</span><span class="chip v"><span class="n">12</span> قسم</span></div><div class="pbar" data-pagebar="lecture-7"><i></i></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">خلصت <span data-pagelabel>0%</span> من الصفحة دي</p></div>
 <section class="sec" id="b-why"><div class="sec-head"><span class="sec-num">01</span><h2>السؤال ده ثابت كل سنة</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-deadlock-detection.mp4"><div class="vz-t">Deadlock Detection</div><p class="tv-def">بنسمح بالـ deadlock يحصل، وبعدين خوارزمية اكتشاف تشوف لو فيه دايرة وتحدد العمليات اللي فيها.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-deadlock-detection.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
+<div class="termvid" data-src="videos/term-clips/os-deadlock-prevention.mp4"><div class="vz-t">Deadlock Prevention</div><p class="tv-def">بنمنع واحد من شروط الـ deadlock الأربعة من الأساس، فالمشكلة مستحيلة تحصل.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-deadlock-prevention.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <p>في ورقة الفاينل، أول سؤال مقالي بيجيب لك 4 أو 5 عمليات و3 أو 4 أنواع موارد، وبعدين سطر واحد:</p>
 <div class="qbox">1- Determine whether the given system is in a safe or unsafe state using the Banker's Algorithm.
 <span class="ar-q">المطلوب: تقول النظام safe ولا unsafe باستخدام Banker's Algorithm.</span>
@@ -90,6 +94,8 @@
 </ol>
 <div class="sec-foot"><button class="mark" data-mark="lecture-7#b-why" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="b-map"><div class="sec-head"><span class="sec-num">02</span><h2>المحاضرة في نظرة واحدة</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-resource-allocation-graph.mp4"><div class="vz-t">Resource Allocation Graph</div><p class="tv-def">رسم للعمليات والموارد والأسهم بينهم: لو فيه دايرة (cycle) يبقى فيه احتمال deadlock.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-resource-allocation-graph.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <div class="termvid" data-src="videos/term-clips/os-mutual-exclusion.mp4"><div class="vz-t">Mutual Exclusion: مورد واحد لعملية واحدة في اللحظة</div><p class="tv-def">مورد واحد تستخدمه عملية واحدة بس في اللحظة، وده أول شرط من شروط الـ deadlock الأربعة.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-mutual-exclusion.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
 
 <p>خريطة المحاضرة كلها في شاشة واحدة. كل عقدة فيها أبناء بتفتحها بالضغط، والعقد اللي بلون مختلف بتوديك للشرح بتاعها تحت في الصفحة.</p>
@@ -324,7 +330,7 @@
 <button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 
 <script src="assets/search-index.js"></script>
-<script src="assets/app.js?v=079efd7b"></script>
+<script src="assets/app.js?v=b45f48a1"></script>
 <script src="assets/interactive.js?v=41406ab1"></script>
 </body>
 </html>

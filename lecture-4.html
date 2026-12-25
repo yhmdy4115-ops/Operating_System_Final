@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 4 · العمليات و PCB | مراجعة OS</title>
 <meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالعامية، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=f49f0d8d">
+<link rel="stylesheet" href="assets/style.css?v=713ed132">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-4">
@@ -111,6 +111,8 @@
 <h3>برنامج مقابل عملية</h3>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th></th><th>البرنامج</th><th>العملية</th></tr></thead><tbody><tr><th class="txt">طبيعته</th><td class="txt"><b><span class="en">passive</span></b> (سلبي)، ملف تنفيذي على الديسك</td><td class="txt"><b><span class="en">active</span></b> (نشط)</td></tr><tr><th class="txt">إمتى يبقى عملية</th><td class="txt">لما يتحمّل في الذاكرة ويبدأ تنفيذه</td><td class="txt">من أول تحميله</td></tr><tr><th class="txt">العدد</th><td class="txt">برنامج واحد</td><td class="txt">ممكن يبقى <b>كذا عملية</b> (مستخدمين مختلفين بيشغلوا نفس البرنامج)</td></tr></tbody></table></div><div class="sec-foot"><button class="mark" data-mark="lecture-4#l4-concept" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="l4-mem"><div class="sec-head"><span class="sec-num">04</span><h2>الـ Process في الذاكرة: أربع أقسام</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-process-in-memory.mp4"><div class="vz-t">الـ Process في الذاكرة: الأربع أقسام</div><p class="tv-def">الـ process في الذاكرة أربع أقسام: text للكود، data للمتغيرات العامة، heap للتحميل الديناميكي، وstack للاستدعاءات.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-process-in-memory.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>القسم</th><th>فيه إيه</th></tr></thead><tbody><tr><th class="txt"><span class="en">Text section</span></th><td>الكود التنفيذي (<span class="en">executable code</span>)</td></tr><tr><th class="txt"><span class="en">Data section</span></th><td>المتغيرات العامة (<span class="en">global variables</span>)</td></tr><tr><th class="txt"><span class="en">Heap section</span></th><td>الذاكرة اللي بتتحجز <b>ديناميكياً</b> وقت تشغيل البرنامج</td></tr><tr><th class="txt"><span class="en">Stack section</span></th><td>تخزين مؤقت عند نداء الدوال: <b><span class="en">function parameters</span> · <span class="en">return addresses</span> · <span class="en">local variables</span></b></td></tr></tbody></table></div><div class="warn" data-label="الأسئلة بتيجي مباشرة">
 <p>«فين المتغيرات العامة؟» data · «فين باراميترات الدوال؟» stack · «فين الذاكرة الديناميكية؟» heap · «فين الكود؟» text. أربع أسئلة سهلة لو الفرق واضح.</p>
 </div><div class="sec-foot"><button class="mark" data-mark="lecture-4#l4-mem" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
@@ -297,7 +299,7 @@
 <button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 
 <script src="assets/search-index.js"></script>
-<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/app.js?v=b45f48a1"></script>
 <script src="assets/interactive.js?v=41406ab1"></script>
 </body>
 </html>

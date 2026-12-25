@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 3 · خدمات النظام و System Calls | مراجعة OS</title>
 <meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالعامية، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=f49f0d8d">
+<link rel="stylesheet" href="assets/style.css?v=713ed132">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-3">
@@ -106,6 +106,8 @@
 <p><b>Logging</b> بيتابع <b>الاستخدام</b> (مين استخدم كام). <b>Protection</b> بيتحكم في <b>الوصول</b> (مين مسموح له). السؤال بيفرّق بينهم بكلمة واحدة.</p>
 </div><div class="sec-foot"><button class="mark" data-mark="lecture-3#l3-serv2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="l3-call"><div class="sec-head"><span class="sec-num">05</span><h2>System Calls: البرنامج بيطلب من النظام إزاي</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-system-call.mp4"><div class="vz-t">System Call: البرنامج بيطلب من الـ kernel</div><p class="tv-def">البرنامج بيطلب خدمة من الـ kernel عن طريق system call، وده اللي بينقله من user mode لـ kernel mode.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-system-call.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <p>الـ <b>system call</b> هي الواجهة البرمجية (programming interface) لخدمات الـ OS. بتتكتب عادةً بلغة عالية المستوى زي <b>C أو C++</b>.</p>
 <p>والبرامج في العادة بتستخدمها عن طريق <b>API</b> عالية المستوى، مش الـ system call مباشرة:</p>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>API</th><th>لأنهي نظام</th></tr></thead><tbody><tr><th class="txt"><span class="en">Win32 API</span></th><td>ويندوز</td></tr><tr><th class="txt"><span class="en">POSIX API</span></th><td>أنظمة <span class="en">POSIX</span>: كل نسخ <span class="en">UNIX</span> و <span class="en">Linux</span> و <span class="en">Mac OS X</span></td></tr><tr><th class="txt"><span class="en">Java API</span></th><td>الـ <span class="en">Java virtual machine</span> (<span class="en">JVM</span>)</td></tr></tbody></table></div>
@@ -277,7 +279,7 @@
 <button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 
 <script src="assets/search-index.js"></script>
-<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/app.js?v=b45f48a1"></script>
 <script src="assets/interactive.js?v=41406ab1"></script>
 </body>
 </html>

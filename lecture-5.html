@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060a13">
 <title>محاضرة 5 · CPU Scheduling | مراجعة OS</title>
 <meta name="description" content="مراجعة Operating Systems للفاينل: شرح بالعامية، أمثلة محلولة خطوة بخطوة، وأسئلة بإجاباتها.">
-<link rel="stylesheet" href="assets/style.css?v=f49f0d8d">
+<link rel="stylesheet" href="assets/style.css?v=713ed132">
 <script>try{var d=document.documentElement;try{localStorage.removeItem('osfinal.v1.en');}catch(e){}var t=localStorage.getItem('osfinal.v1.theme');if(t==='"light"'){d.setAttribute('data-theme','light');}if(localStorage.getItem('osfinal.v1.side')==='true'){d.className+=' side-hidden';}}catch(e){}</script>
 </head>
 <body data-page="lecture-5">
@@ -110,6 +110,8 @@
 <p>الـ <b>arrival</b> بيطرح في الـ TAT، مش بيتنسى. لو كل العمليات بتوصل في نفس الوقت (arrival = 0)، الـ TAT بيبقى هو الـ completion، وده اللي بيخلي الأمثلة السهلة سهلة.</p>
 </div><div class="sec-foot"><button class="mark" data-mark="lecture-5#l5-form" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="l5-fcfs"><div class="sec-head"><span class="sec-num">05</span><h2>FCFS: اللي يدخل الأول ياخد الـ CPU</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-fcfs.mp4"><div class="vz-t">FCFS: اللي يدخل الأول ياخد الـ CPU</div><p class="tv-def">اللي يدخل الـ ready queue الأول ياخد الـ CPU ويقعد عليها لحد ما يخلص، من غير استباق.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-fcfs.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <p><b>First Come First Served</b>: العملية اللي توصل الأول تاخد الـ CPU، وتفضل ماسكاه لحد ما تخلص أو تطلب I/O. يعني <b>non-preemptive</b>.</p>
 <h3>الحالة 1 (من السلايد): P1(24) · P2(3) · P3(3)</h3>
 <div class="gantt"><span class="gcell"><b>P1</b><i>0-24</i></span><span class="gcell"><b>P2</b><i>24-27</i></span><span class="gcell"><b>P3</b><i>27-30</i></span></div><div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P1</span></th><td class="num">0</td><td class="num">24</td><td class="num">24</td><td class="num">24</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">0</td><td class="num">3</td><td class="num">27</td><td class="num">27</td><td class="num">24</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">0</td><td class="num">3</td><td class="num">30</td><td class="num">30</td><td class="num">27</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 27 · متوسط الـ <span class="en">WT</span> = 17</p>
@@ -125,6 +127,8 @@
 <p>2) <b>convoy effect</b>: عملية طويلة بتعطّل اللي وراها، والمتوسط بيبقى سيء.</p>
 </div><div class="sec-foot"><button class="mark" data-mark="lecture-5#l5-convoy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="l5-sjf"><div class="sec-head"><span class="sec-num">07</span><h2>SJF: أقصر شغل الأول</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-sjf.mp4"><div class="vz-t">SJF: أقصر شغل الأول</div><p class="tv-def">بنختار أقصر عملية من اللي وصلوا: أقل burst time، وده بيقلل متوسط الانتظار.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-sjf.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <p><b>Shortest Job First</b>: لما الـ CPU يفضى، ياخده العملية اللي عندها <b>أصغر CPU burst</b> جاي. لو فيه تعادل، بنستخدم <b>FCFS</b>.</p>
 <ul>
   <li><b>Non-preemptive</b>: العملية تاخد الـ CPU وتخلص (مش بتتسحب).</li>
@@ -152,6 +156,8 @@
 </ol>
 <div class="tbl-wrap"><table class="tbl "><thead><tr><th>العملية</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT</th><th>WT</th></tr></thead><tbody><tr><th class="txt"><span class="en">P1</span></th><td class="num">0</td><td class="num">7</td><td class="num">16</td><td class="num">16</td><td class="num">9</td></tr><tr><th class="txt"><span class="en">P2</span></th><td class="num">2</td><td class="num">4</td><td class="num">7</td><td class="num">5</td><td class="num">1</td></tr><tr><th class="txt"><span class="en">P3</span></th><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">1</td><td class="num">0</td></tr><tr><th class="txt"><span class="en">P4</span></th><td class="num">5</td><td class="num">4</td><td class="num">11</td><td class="num">6</td><td class="num">2</td></tr></tbody></table></div><p class="tbl-cap">متوسط الـ <span class="en">TAT</span> = 7 · متوسط الـ <span class="en">WT</span> = 3 (أقل من <span class="en">SJF</span> غير الاستباقي)</p><div class="sec-foot"><button class="mark" data-mark="lecture-5#l5-srtf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="l5-rr"><div class="sec-head"><span class="sec-num">09</span><h2>Round Robin: كل واحد شريحة</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-round-robin.mp4"><div class="vz-t">Round Robin: شريحة وقت لكل عملية</div><p class="tv-def">كل عملية بتاخد شريحة وقت (quantum) وبعدها بترجع لآخر الطابور، فالاستجابة سريعة والعدل مضمون.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-round-robin.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <p>كل عملية بتاخد وحدة صغيرة من الـ CPU اسمها <b>time quantum</b> (عادة من 10 لـ 100 مللي ثانية). لما الوقت يخلص، العملية <b>بتتسحب</b> وتروح <b>آخر الـ ready queue</b>.</p>
 <p>ولو فيه <b>n</b> عملية والـ quantum = <b>q</b>، كل عملية بتاخد <b>1/n</b> من الـ CPU في شرائح أقصاها q، ومفيش عملية بتستنى أكتر من <b>(n−1)·q</b>.</p>
 <h3>المثال الكامل: q = 20</h3>
@@ -165,6 +171,8 @@
 <p>«إيه اللي بيحصل لو الـ time quantum صغير جداً؟» الإجابة: <b>context switch overhead</b> بيزيد. ولو كبير جداً: RR يبقى زي <b>FCFS</b>.</p>
 </div><div class="sec-foot"><button class="mark" data-mark="lecture-5#l5-q" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>تم</button></div></section>
 <section class="sec" id="l5-pri"><div class="sec-head"><span class="sec-num">11</span><h2>Priority Scheduling</h2></div>
+<div class="termvid" data-src="videos/term-clips/os-priority-scheduling.mp4"><div class="vz-t">Priority Scheduling و Starvation</div><p class="tv-def">بنختار صاحب الأولوية الأعلى، والعملية ذات الأولوية الواطية ممكن تتجوع، والحل aging.</p><button class="tv-card" type="button" aria-label="شغّل فيديو توضيح المصطلح"><img src="videos/term-clips/os-priority-scheduling.jpg" alt="" loading="lazy"><span class="tv-badge">فيديو توضيح للمصطلح</span><span class="tv-play"><span>▶</span></span></button><video class="tv-video" preload="none" playsinline controls hidden></video><div class="tv-ctl" hidden><button class="tv-replay" type="button">شغّله تاني</button><button class="tv-close" type="button">اقفل الفيديو</button></div></div>
+
 <p>كل عملية ليها <b>رقم أولوية</b> (integer)، والـ CPU بيتاخد للعملية صاحبة <b>أعلى أولوية</b>، والاصطلاح هنا: <b>أصغر رقم = أولوية أعلى</b>.</p>
 <ul>
   <li><b>Preemptive</b>: عملية جديدة بأولوية أعلى تسحب الـ CPU فورًا.</li>
@@ -291,7 +299,7 @@
 <button class="totop" id="toTop" aria-label="لفوق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 
 <script src="assets/search-index.js"></script>
-<script src="assets/app.js?v=d6042783"></script>
+<script src="assets/app.js?v=b45f48a1"></script>
 <script src="assets/interactive.js?v=41406ab1"></script>
 </body>
 </html>
