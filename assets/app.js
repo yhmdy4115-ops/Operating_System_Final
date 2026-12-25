@@ -519,41 +519,64 @@
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sync, 180); });
 })();
 
-/* term video cards: nothing loads until the poster is tapped */
+/* term video cards: nothing loads until the poster is tapped, and playback opens full width in a lightbox */
 (function () {
+  var lb = null, cur = null, curV = null;
+  function ensureLb() {
+    if (lb) return lb;
+    lb = document.createElement('div'); lb.className = 'tv-lb'; lb.hidden = true;
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'tv-lb-x'; x.textContent = '\u2715';
+    x.setAttribute('aria-label', '\u0627\u0642\u0641\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648');
+    x.addEventListener('click', close);
+    var hint = document.createElement('div'); hint.className = 'tv-lb-hint';
+    hint.textContent = '\u0644\u0641 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0628\u0627\u0644\u0639\u0631\u0636 \u0639\u0634\u0627\u0646 \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u064a\u0628\u0642\u0649 \u0623\u0643\u0628\u0631';
+    lb.appendChild(hint);
+    lb.appendChild(x);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb && !lb.hidden) close(); });
+    document.body.appendChild(lb);
+    return lb;
+  }
+  function open(box) {
+    ensureLb();
+    var v = box.querySelector('.tv-video');
+    if (!v.getAttribute('src')) v.setAttribute('src', box.getAttribute('data-src'));
+    v.hidden = false; v.muted = false; v.controls = true;
+    try { v.currentTime = 0; } catch (e) {}
+    lb.appendChild(v);
+    lb.hidden = false;
+    cur = box;
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    curV = v;
+    v.onended = function () {
+      var ctl = box.querySelector('.tv-ctl');
+      close();
+      if (ctl) ctl.hidden = false;
+    };
+  }
+  function close() {
+    var box = cur, v = curV; if (!box || !v) return;
+    v.pause(); v.onended = null;
+    v.removeAttribute('src');
+    try { v.load(); } catch (e) {}
+    v.hidden = true;
+    var ctl = box.querySelector('.tv-ctl');
+    box.insertBefore(v, ctl);
+    box.querySelector('.tv-card').hidden = false;
+    lb.hidden = true;
+    cur = null; curV = null;
+  }
   function wire() {
     Array.prototype.forEach.call(document.querySelectorAll('.termvid[data-src]'), function (box) {
       var card = box.querySelector('.tv-card');
-      var v = box.querySelector('.tv-video');
       var ctl = box.querySelector('.tv-ctl');
-      if (!card || !v) return;
+      if (!card) return;
       var replay = box.querySelector('.tv-replay');
-      var close = box.querySelector('.tv-close');
-      card.addEventListener('click', function () {
-        if (!v.getAttribute('src')) v.setAttribute('src', box.getAttribute('data-src'));
-        card.hidden = true;
-        ctl.hidden = true;
-        v.hidden = false;
-        v.muted = false;
-        try { v.currentTime = 0; } catch (e) {}
-        var pr = v.play();
-        if (pr && pr.catch) pr.catch(function () {});
-      });
-      v.addEventListener('ended', function () { ctl.hidden = false; });
-      if (replay) replay.addEventListener('click', function () {
-        ctl.hidden = true;
-        try { v.currentTime = 0; } catch (e) {}
-        var pr = v.play();
-        if (pr && pr.catch) pr.catch(function () {});
-      });
-      if (close) close.addEventListener('click', function () {
-        v.pause();
-        v.removeAttribute('src');
-        try { v.load(); } catch (e) {}
-        v.hidden = true;
-        ctl.hidden = true;
-        card.hidden = false;
-      });
+      var shut = box.querySelector('.tv-close');
+      card.addEventListener('click', function () { open(box); });
+      if (replay) replay.addEventListener('click', function () { open(box); });
+      if (shut) shut.addEventListener('click', function () { if (ctl) ctl.hidden = true; });
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
